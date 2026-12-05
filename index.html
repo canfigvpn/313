@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>مرتجی ۳۱۳ | تئاتر، فرهنگ و هنر</title>
+<meta name="description" content="مرتجی ۳۱۳ — خانه‌ی تئاتر، خرید بلیت اجراهای نمایشی، مجله فرهنگی و هنری، آرشیو اجراها و اخبار صحنه." />
+
+<!-- فونت فارسی وزیرمتن -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" />
+<!-- آیکون‌ها -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+/* ============================================================
+   ۱. متغیرها و پایه
+   ============================================================ */
+:root{
+  --bg:#08080b;
+  --bg-2:#0d0d12;
+  --surface:#13131a;
+  --surface-2:#1a1a23;
+  --surface-3:#22222e;
+  --border:rgba(255,255,255,.08);
+  --border-2:rgba(255,255,255,.14);
+  --text:#f3f3f7;
+  --muted:#9b9baa;
+  --muted-2:#6f6f80;
+  --wine:#8e1b3a;
+  --wine-2:#b3244b;
+  --wine-glow:rgba(179,36,75,.45);
+  --gold:#d8b26a;
+  --radius:18px;
+  --radius-sm:12px;
+  --shadow:0 20px 60px rgba(0,0,0,.55);
+  --ease:cubic-bezier(.2,.7,.2,1);
+  --container:1200px;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Vazirmatn',system-ui,-apple-system,sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  line-height:1.8;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+body.locked{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,textarea{font-family:inherit;color:inherit}
+button{cursor:pointer;border:none;background:none}
+ul{list-style:none}
+
+::selection{background:var(--wine-2);color:#fff}
+
+/* اسکرول‌بار */
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-track{background:var(--bg-2)}
+::-webkit-scrollbar-thumb{background:#2c2c3a;border-radius:10px}
+::-webkit-scrollbar-thumb:hover{background:var(--wine)}
+
+.container{width:min(100% - 40px,var(--container));margin-inline:auto}
+
+/* ============================================================
+   ۲. دکمه‌ها
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:9px;
+  padding:14px 26px;border-radius:100px;font-size:15px;font-weight:600;
+  transition:.3s var(--ease);white-space:nowrap;position:relative;overflow:hidden;
+}
+.btn i{font-size:13px;transition:.3s var(--ease)}
+.btn-wine{
+  background:linear-gradient(135deg,var(--wine),var(--wine-2));
+  color:#fff;box-shadow:0 10px 30px -8px var(--wine-glow);
+}
+.btn-wine:hover{transform:translateY(-3px);box-shadow:0 18px 40px -10px var(--wine-glow)}
+.btn-wine:hover i{transform:translateX(-4px)}
+.btn-ghost{
+  background:rgba(255,255,255,.04);color:var(--text);
+  border:1px solid var(--border-2);backdrop-filter:blur(10px);
+}
+.btn-ghost:hover{background:rgba(255,255,255,.09);border-color:rgba(255,255,255,.28);transform:translateY(-3px)}
+.btn-sm{padding:10px 18px;font-size:13.5px}
+.btn[disabled]{opacity:.45;cursor:not-allowed;transform:none!important}
+.btn-gold{background:linear-gradient(135deg,#c99a3f,var(--gold));color:#1a1305;font-weight:700}
+.btn-gold:hover{transform:translateY(-3px);box-shadow:0 16px 34px -12px rgba(216,178,106,.55)}
+
+/* ============================================================
+   ۳. هدر
+   ============================================================ */
+.header{
+  position:fixed;inset:0 0 auto 0;z-index:900;
+  transition:.4s var(--ease);padding:18px 0;
+}
+.header.scrolled{
+  padding:10px 0;background:rgba(8,8,11,.82);
+  backdrop-filter:blur(22px);border-bottom:1px solid var(--border);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:24px}
+
+.brand{display:flex;align-items:center;gap:12px}
+.brand-mark{
+  width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--wine),#5e0f24);
+  font-weight:800;font-size:15px;color:#fff;letter-spacing:-.5px;
+  box-shadow:0 8px 22px -8px var(--wine-glow),inset 0 1px 0 rgba(255,255,255,.22);
+  flex-shrink:0;
+}
+.brand-text{display:flex;flex-direction:column;line-height:1.25;font-weight:800;font-size:19px}
+.brand-text small{font-size:10.5px;font-weight:400;color:var(--muted-2);letter-spacing:1.6px;margin-top:2px}
+
+.menu{display:flex;align-items:center;gap:6px}
+.menu a{
+  padding:9px 15px;border-radius:100px;font-size:14.5px;font-weight:500;
+  color:var(--muted);transition:.25s var(--ease);position:relative;
+}
+.menu a:hover{color:var(--text);background:rgba(255,255,255,.05)}
+.menu a.active{color:#fff;background:rgba(179,36,75,.16)}
+.menu a.active::after{
+  content:'';position:absolute;bottom:2px;right:50%;transform:translateX(50%);
+  width:16px;height:2px;border-radius:2px;background:var(--wine-2);
+}
+
+.nav-actions{display:flex;align-items:center;gap:12px}
+.burger{
+  display:none;width:46px;height:46px;border-radius:13px;
+  background:var(--surface-2);border:1px solid var(--border);
+  font-size:17px;color:var(--text);place-items:center;
+}
+
+/* منوی موبایل */
+.mobile-menu{
+  position:fixed;inset:0;z-index:899;background:rgba(8,8,11,.97);
+  backdrop-filter:blur(20px);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;
+  opacity:0;visibility:hidden;transition:.35s var(--ease);
+}
+.mobile-menu.open{opacity:1;visibility:visible}
+.mobile-menu a{
+  font-size:21px;font-weight:600;padding:13px 30px;color:var(--muted);
+  transition:.25s var(--ease);
+}
+.mobile-menu a:hover,.mobile-menu a.active{color:#fff;background:rgba(179,36,75,.14);border-radius:100px}
+
+/* ============================================================
+   ۴. هیرو
+   ============================================================ */
+.hero{
+  position:relative;min-height:100vh;display:flex;align-items:center;
+  padding:140px 0 90px;overflow:hidden;
+  background:
+    radial-gradient(900px 600px at 80% 10%,rgba(142,27,58,.22),transparent 60%),
+    radial-gradient(700px 500px at 10% 90%,rgba(90,20,45,.16),transparent 60%),
+    var(--bg);
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:url('https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=1800&auto=format&fit=crop') center/cover no-repeat;
+  opacity:.22;filter:saturate(.75) contrast(1.15);
+  animation:heroZoom 24s ease-in-out infinite alternate;
+}
+@keyframes heroZoom{from{transform:scale(1)}to{transform:scale(1.1)}}
+.hero::after{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(to top,var(--bg) 4%,rgba(8,8,11,.55) 45%,rgba(8,8,11,.75) 100%);
+}
+.hero-inner{position:relative;z-index:2;max-width:840px}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  padding:7px 16px;border-radius:100px;font-size:12.5px;font-weight:600;
+  background:rgba(179,36,75,.12);border:1px solid rgba(179,36,75,.32);
+  color:#ffb9cb;margin-bottom:26px;
+}
+.eyebrow .dot{
+  width:7px;height:7px;border-radius:50%;background:var(--wine-2);
+  box-shadow:0 0 0 0 var(--wine-glow);animation:pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(179,36,75,.6)}
+  70%{box-shadow:0 0 0 12px rgba(179,36,75,0)}
+  100%{box-shadow:0 0 0 0 rgba(179,36,75,0)}
+}
+
+.hero h1{
+  font-size:clamp(2rem,5.4vw,4rem);font-weight:800;line-height:1.28;
+  letter-spacing:-1px;margin-bottom:22px;
+}
+.hero h1 em{
+  font-style:normal;
+  background:linear-gradient(120deg,var(--wine-2),var(--gold));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero p{
+  font-size:clamp(15px,2vw,17.5px);color:var(--muted);max-width:600px;
+  margin-bottom:38px;line-height:2;
+}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:60px}
+
+.hero-stats{
+  display:flex;flex-wrap:wrap;gap:14px;
+}
+.stat{
+  flex:1 1 140px;padding:18px 22px;border-radius:var(--radius-sm);
+  background:rgba(255,255,255,.035);border:1px solid var(--border);
+  backdrop-filter:blur(12px);transition:.3s var(--ease);
+}
+.stat:hover{border-color:rgba(179,36,75,.45);background:rgba(179,36,75,.07);transform:translateY(-4px)}
+.stat b{display:block;font-size:26px;font-weight:800;color:#fff;line-height:1.2}
+.stat span{font-size:12.5px;color:var(--muted-2)}
+
+/* ============================================================
+   ۵. بخش‌ها و تیترها
+   ============================================================ */
+.section{padding:96px 0;position:relative}
+.section.alt{background:var(--bg-2)}
+.section-head{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  gap:24px;margin-bottom:46px;flex-wrap:wrap;
+}
+.section-title{font-size:clamp(1.5rem,3.4vw,2.35rem);font-weight:800;line-height:1.35;letter-spacing:-.5px}
+.section-title span{color:var(--wine-2)}
+.section-sub{color:var(--muted);font-size:14.5px;margin-top:10px;max-width:560px}
+.link-more{
+  display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:600;
+  color:var(--gold);transition:.25s var(--ease);
+}
+.link-more:hover{gap:14px;color:#f0cf94}
+
+/* ============================================================
+   ۶. کارت اجراها
+   ============================================================ */
+.shows-grid{
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+}
+.show-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:.4s var(--ease);position:relative;
+  display:flex;flex-direction:column;
+}
+.show-card:hover{
+  transform:translateY(-8px);border-color:rgba(179,36,75,.45);
+  box-shadow:0 26px 60px -22px rgba(0,0,0,.85);
+}
+.poster{
+  position:relative;aspect-ratio:4/5;overflow:hidden;
+}
+.poster img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s var(--ease);opacity:.9;
+}
+.show-card:hover .poster img{transform:scale(1.07);opacity:1}
+.poster-fade{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,var(--surface) 2%,rgba(19,19,26,.25) 45%,transparent 75%);
+}
+.badge{
+  position:absolute;top:14px;right:14px;z-index:2;
+  padding:6px 13px;border-radius:100px;font-size:11.5px;font-weight:700;
+  background:rgba(8,8,11,.78);border:1px solid var(--border-2);
+  backdrop-filter:blur(10px);color:#fff;
+}
+.badge.hot{background:linear-gradient(135deg,var(--wine),var(--wine-2));border-color:transparent}
+.badge.gold{background:linear-gradient(135deg,#b98d34,var(--gold));color:#1a1305;border-color:transparent}
+.badge.soon{background:rgba(216,178,106,.16);color:var(--gold);border-color:rgba(216,178,106,.4)}
+.badge.archive{background:rgba(255,255,255,.08);color:var(--muted)}
+
+.show-body{padding:18px 20px 20px;display:flex;flex-direction:column;gap:8px;flex:1}
+.show-body h3{font-size:17.5px;font-weight:700;line-height:1.5}
+.show-meta{font-size:12.8px;color:var(--muted);display:flex;align-items:center;gap:7px}
+.show-meta i{color:var(--wine-2);font-size:11px;width:14px;text-align:center}
+.show-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--border);
+}
+.price{font-size:16px;font-weight:800;color:var(--gold);line-height:1.3}
+.price small{font-size:11px;font-weight:400;color:var(--muted-2)}
+
+/* فیلترها */
+.filters{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:34px}
+.filter{
+  padding:9px 20px;border-radius:100px;font-size:13.5px;font-weight:600;
+  background:var(--surface);border:1px solid var(--border);color:var(--muted);
+  transition:.25s var(--ease);
+}
+.filter:hover{color:#fff;border-color:var(--border-2)}
+.filter.active{
+  background:linear-gradient(135deg,var(--wine),var(--wine-2));
+  color:#fff;border-color:transparent;box-shadow:0 10px 26px -12px var(--wine-glow);
+}
+
+/* ============================================================
+   ۷. مجله
+   ============================================================ */
+.mag-grid{display:grid;gap:24px;grid-template-columns:repeat(auto-fill,minmax(290px,1fr))}
+.mag-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);
+  overflow:hidden;transition:.4s var(--ease);display:flex;flex-direction:column;
+}
+.mag-card:hover{transform:translateY(-7px);border-color:rgba(216,178,106,.4);box-shadow:0 24px 55px -24px rgba(0,0,0,.85)}
+.mag-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.mag-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);opacity:.88}
+.mag-card:hover .mag-img img{transform:scale(1.08);opacity:1}
+.mag-cat{
+  position:absolute;bottom:12px;right:12px;z-index:2;
+  padding:5px 13px;border-radius:100px;font-size:11px;font-weight:700;
+  background:rgba(8,8,11,.82);border:1px solid var(--border-2);
+  backdrop-filter:blur(10px);color:var(--gold);
+}
+.mag-body{padding:20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.mag-body h3{font-size:16.5px;font-weight:700;line-height:1.6;transition:.25s}
+.mag-card:hover h3{color:var(--gold)}
+.mag-body p{font-size:13.3px;color:var(--muted);line-height:1.9;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mag-foot{
+  margin-top:auto;padding-top:14px;border-top:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  font-size:11.8px;color:var(--muted-2);
+}
+.mag-foot span{display:inline-flex;align-items:center;gap:6px}
+
+/* ============================================================
+   ۸. آرشیو
+   ============================================================ */
+.archive-grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(320px,1fr))}
+.archive-item{
+  display:flex;align-items:center;gap:16px;padding:16px;
+  background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-sm);
+  transition:.3s var(--ease);
+}
+.archive-item:hover{border-color:rgba(179,36,75,.4);background:var(--surface-2);transform:translateX(-6px)}
+.archive-thumb{
+  width:74px;height:74px;border-radius:14px;flex-shrink:0;overflow:hidden;
+  display:grid;place-items:center;font-size:22px;color:rgba(255,255,255,.6);
+  border:1px solid var(--border);
+}
+.archive-thumb img{width:100%;height:100%;object-fit:cover}
+.archive-info{flex:1;min-width:0}
+.archive-info h4{font-size:15px;font-weight:700;margin-bottom:4px}
+.archive-info p{font-size:12px;color:var(--muted-2);display:flex;gap:14px;flex-wrap:wrap}
+.archive-year{
+  font-size:12px;font-weight:700;color:var(--gold);
+  background:rgba(216,178,106,.1);border:1px solid rgba(216,178,106,.28);
+  padding:5px 12px;border-radius:100px;flex-shrink:0;
+}
+
+/* ============================================================
+   ۹. سالن‌ها
+   ============================================================ */
+.halls-grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.hall-card{
+  padding:28px 24px;border-radius:var(--radius);
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);transition:.35s var(--ease);position:relative;overflow:hidden;
+}
+.hall-card::before{
+  content:'';position:absolute;top:-50%;left:-30%;width:180px;height:180px;
+  border-radius:50%;background:radial-gradient(circle,var(--wine-glow),transparent 70%);
+  opacity:0;transition:.5s;filter:blur(20px);
+}
+.hall-card:hover::before{opacity:.65}
+.hall-card:hover{transform:translateY(-6px);border-color:rgba(179,36,75,.4)}
+.hall-icon{
+  width:52px;height:52px;border-radius:15px;display:grid;place-items:center;
+  background:rgba(179,36,75,.14);border:1px solid rgba(179,36,75,.3);
+  color:#ff9fb8;font-size:20px;margin-bottom:18px;position:relative;z-index:2;
+}
+.hall-card h4{font-size:16.5px;font-weight:700;margin-bottom:8px;position:relative;z-index:2}
+.hall-card p{font-size:13px;color:var(--muted);line-height:1.9;position:relative;z-index:2}
+.hall-card .cap{margin-top:14px;font-size:12px;color:var(--gold);position:relative;z-index:2}
+
+/* ============================================================
+   ۱۰. درباره / تماس
+   ============================================================ */
+.about-wrap{
+  display:grid;gap:40px;grid-template-columns:1.1fr .9fr;align-items:center;
+}
+.about-text h2{font-size:clamp(1.5rem,3.2vw,2.2rem);font-weight:800;margin-bottom:20px;line-height:1.4}
+.about-text p{color:var(--muted);font-size:14.5px;line-height:2.1;margin-bottom:16px}
+.about-features{display:grid;gap:12px;margin-top:26px;grid-template-columns:1fr 1fr}
+.feature{display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.feature i{color:var(--wine-2);font-size:12px}
+
+.contact-card{
+  padding:34px;border-radius:var(--radius);
+  background:linear-gradient(160deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border);box-shadow:var(--shadow);
+}
+.contact-card h3{font-size:18px;margin-bottom:6px}
+.contact-card > p{font-size:13px;color:var(--muted-2);margin-bottom:22px}
+.field{margin-bottom:14px}
+.field label{display:block;font-size:12.5px;color:var(--muted);margin-bottom:7px;font-weight:500}
+.input{
+  width:100%;padding:13px 16px;border-radius:var(--radius-sm);
+  background:var(--bg-2);border:1px solid var(--border);
+  color:var(--text);font-size:14px;transition:.25s var(--ease);
+  outline:none;
+}
+.input::placeholder{color:var(--muted-2)}
+.input:focus{border-color:var(--wine-2);box-shadow:0 0 0 3px rgba(179,36,75,.16)}
+textarea.input{resize:vertical;min-height:96px;line-height:1.9}
+
+/* ============================================================
+   ۱۱. خبرنامه + فوتر
+   ============================================================ */
+.newsletter{
+  padding:56px 40px;border-radius:26px;text-align:center;position:relative;overflow:hidden;
+  background:linear-gradient(135deg,#1d0a12,#120710 60%,#0f0f16);
+  border:1px solid rgba(179,36,75,.28);
+}
+.newsletter::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(600px 200px at 50% 0%,rgba(179,36,75,.28),transparent 70%);
+  pointer-events:none;
+}
+.newsletter h3{font-size:clamp(1.2rem,3vw,1.7rem);font-weight:800;margin-bottom:12px;position:relative}
+.newsletter p{color:var(--muted);font-size:14px;margin-bottom:26px;position:relative}
+.news-form{
+  display:flex;gap:10px;max-width:480px;margin-inline:auto;position:relative;
+}
+.news-form .input{border-radius:100px;padding-inline:22px}
+.news-form .btn{border-radius:100px;flex-shrink:0}
+
+.footer{
+  background:var(--bg-2);border-top:1px solid var(--border);
+  padding:64px 0 0;margin-top:96px;
+}
+.footer-grid{
+  display:grid;gap:40px;grid-template-columns:1.6fr 1fr 1fr 1.2fr;
+  padding-bottom:48px;
+}
+.footer-brand p{font-size:13.3px;color:var(--muted);line-height:2;margin:18px 0 22px;max-width:320px}
+.socials{display:flex;gap:10px}
+.socials a{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--surface-2);border:1px solid var(--border);
+  color:var(--muted);font-size:14px;transition:.28s var(--ease);
+}
+.socials a:hover{background:var(--wine);color:#fff;border-color:transparent;transform:translateY(-4px)}
+.footer h5{font-size:14.5px;font-weight:700;margin-bottom:20px;position:relative;padding-bottom:12px}
+.footer h5::after{
+  content:'';position:absolute;bottom:0;right:0;width:26px;height:2px;
+  border-radius:2px;background:var(--wine-2);
+}
+.footer ul li{margin-bottom:12px}
+.footer ul a{
+  font-size:13.3px;color:var(--muted);transition:.25s var(--ease);
+  display:inline-flex;align-items:center;gap:8px;
+}
+.footer ul a:hover{color:var(--gold);transform:translateX(-4px)}
+.footer-contact li{display:flex;gap:10px;font-size:13.3px;color:var(--muted);margin-bottom:14px}
+.footer-contact i{color:var(--wine-2);margin-top:5px;font-size:12px}
+.footer-bottom{
+  border-top:1px solid var(--border);padding:22px 0;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted-2);
+}
+.footer-bottom a:hover{color:var(--gold)}
+
+/* ============================================================
+   ۱۲. مودال رزرو
+   ============================================================ */
+.modal{
+  position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;
+  padding:20px;opacity:0;visibility:hidden;transition:.3s var(--ease);
+}
+.modal.open{opacity:1;visibility:visible}
+.modal-backdrop{
+  position:absolute;inset:0;background:rgba(4,4,7,.82);backdrop-filter:blur(8px);
+}
+.modal-card{
+  position:relative;z-index:2;width:min(100%,660px);max-height:92vh;overflow-y:auto;
+  background:linear-gradient(170deg,var(--surface-2),var(--surface));
+  border:1px solid var(--border-2);border-radius:24px;
+  box-shadow:0 40px 100px rgba(0,0,0,.8);
+  transform:translateY(26px) scale(.97);transition:.4s var(--ease);
+}
+.modal.open .modal-card{transform:none}
+.modal-close{
+  position:absolute;top:16px;left:16px;z-index:5;
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:rgba(255,255,255,.06);border:1px solid var(--border);
+  color:var(--text);font-size:15px;transition:.25s;
+}
+.modal-close:hover{background:var(--wine);border-color:transparent;transform:rotate(90deg)}
+
+.booking-head{
+  padding:26px 28px 20px;border-bottom:1px solid var(--border);
+  background:linear-gradient(135deg,rgba(142,27,58,.22),transparent 70%);
+  border-radius:24px 24px 0 0;
+}
+.booking-head h3{font-size:19px;font-weight:800;margin-bottom:7px}
+.booking-head p{font-size:12.8px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.booking-head p span{display:inline-flex;align-items:center;gap:6px}
+.booking-head p i{color:var(--wine-2);font-size:11px}
+
+.bk-content{padding:24px 28px 8px}
+.bk-section{margin-bottom:26px}
+.bk-section h4{
+  font-size:14px;font-weight:700;margin-bottom:14px;
+  display:flex;align-items:center;gap:10px;
+}
+.bk-section h4 span{
+  width:24px;height:24px;border-radius:8px;display:grid;place-items:center;
+  background:rgba(179,36,75,.16);border:1px solid rgba(179,36,75,.34);
+  color:#ff9fb8;font-size:11.5px;font-weight:800;flex-shrink:0;
+}
+
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.chip{
+  padding:9px 17px;border-radius:100px;font-size:13px;font-weight:600;
+  background:var(--bg-2);border:1px solid var(--border);color:var(--muted);
+  transition:.22s var(--ease);
+}
+.chip:hover{border-color:var(--border-2);color:#fff}
+.chip.active{
+  background:linear-gradient(135deg,var(--wine),var(--wine-2));
+  border-color:transparent;color:#fff;box-shadow:0 8px 20px -10px var(--wine-glow);
+}
+
+/* نقشه صندلی */
+.stage-line{
+  text-align:center;margin-bottom:20px;
+}
+.stage-line span{
+  display:inline-block;padding:7px 46px;border-radius:0 0 100px 100px;
+  background:linear-gradient(to bottom,rgba(216,178,106,.28),rgba(216,178,106,.05));
+  border:1px solid rgba(216,178,106,.3);border-top:none;
+  font-size:11.5px;font-weight:700;color:var(--gold);letter-spacing:3px;
+}
+.seat-map{
+  display:flex;flex-direction:column;gap:7px;align-items:center;
+  overflow-x:auto;padding:4px 0 10px;
+}
+.seat-row{display:flex;gap:6px;align-items:center}
+.row-label{
+  width:20px;font-size:11px;font-weight:700;color:var(--muted-2);text-align:center;flex-shrink:0;
+}
+.seat{
+  width:26px;height:26px;border-radius:8px 8px 5px 5px;
+  background:var(--surface-3);border:1px solid rgba(255,255,255,.09);
+  transition:.2s var(--ease);flex-shrink:0;position:relative;
+}
+.seat:hover:not(.taken):not(.sel){
+  background:#33333f;transform:translateY(-3px);border-color:rgba(255,255,255,.24);
+}
+.seat.sel{
+  background:linear-gradient(160deg,var(--wine-2),var(--wine));
+  border-color:#e0466f;box-shadow:0 0 14px rgba(179,36,75,.65);transform:translateY(-2px);
+}
+.seat.taken{
+  background:#1c1c24;border-color:#242430;cursor:not-allowed;opacity:.45;
+}
+.legend{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  margin-top:16px;font-size:11.5px;color:var(--muted-2);
+}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.legend .l-free{background:var(--surface-3);border:1px solid rgba(255,255,255,.09)}
+.legend .l-sel{background:var(--wine-2)}
+.legend .l-taken{background:#1c1c24;border:1px solid #242430}
+
+/* فرم داخل مودال */
+.form-grid{display:grid;gap:12px;grid-template-columns:1fr 1fr}
+.form-grid .input{font-size:13.5px;padding:12px 15px}
+
+/* نوار خلاصه */
+.bk-summary{
+  position:sticky;bottom:0;
+  display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:18px 28px;margin-top:10px;
+  background:rgba(13,13,18,.95);backdrop-filter:blur(16px);
+  border-top:1px solid var(--border);border-radius:0 0 24px 24px;
+  flex-wrap:wrap;
+}
+.bk-summary .sum{font-size:13px;color:var(--muted)}
+.bk-summary .sum b{display:block;font-size:17px;color:var(--gold);font-weight:800;margin-top:3px}
+
+/* صفحه موفقیت */
+.success{padding:52px 30px;text-align:center}
+.success-icon{
+  width:82px;height:82px;border-radius:50%;margin:0 auto 24px;
+  display:grid;place-items:center;font-size:34px;color:#7ee2a8;
+  background:rgba(126,226,168,.1);border:1px solid rgba(126,226,168,.3);
+  animation:pop .5s var(--ease);
+}
+@keyframes pop{0%{transform:scale(.5);opacity:0}100%{transform:scale(1);opacity:1}}
+.success h3{font-size:20px;font-weight:800;margin-bottom:10px}
+.success > p{font-size:13.5px;color:var(--muted);margin-bottom:26px}
+
+.ticket{
+  background:linear-gradient(160deg,#1c1017,#12121a);
+  border:1px solid rgba(179,36,75,.35);border-radius:18px;
+  padding:22px;text-align:right;position:relative;overflow:hidden;
+}
+.ticket::before,.ticket::after{
+  content:'';position:absolute;width:26px;height:26px;border-radius:50%;
+  background:var(--surface);top:50%;transform:translateY(-50%);
+}
+.ticket::before{right:-13px}
+.ticket::after{left:-13px}
+.ticket-row{
+  display:flex;justify-content:space-between;gap:12px;padding:9px 0;
+  font-size:12.8px;border-bottom:1px dashed rgba(255,255,255,.09);
+}
+.ticket-row:last-child{border-bottom:none}
+.ticket-row span{color:var(--muted-2)}
+.ticket-row b{color:var(--text);font-weight:700}
+.ticket-code{
+  margin-top:16px;padding-top:16px;border-top:1px dashed rgba(255,255,255,.13);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
+}
+.qr{
+  width:64px;height:64px;display:grid;grid-template-columns:repeat(8,1fr);
+  gap:2px;padding:6px;background:#fff;border-radius:9px;flex-shrink:0;
+}
+.qr i{background:#0a0a0d;border-radius:1px}
+.qr i.off{background:transparent}
+
+/* ============================================================
+   ۱۳. انیمیشن ورود
+   ============================================================ */
+.reveal{opacity:0;transform:translateY(26px);transition:.75s var(--ease)}
+.reveal.in{opacity:1;transform:none}
+
+/* دکمه بازگشت به بالا */
+.to-top{
+  position:fixed;bottom:26px;left:26px;z-index:800;
+  width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--wine),var(--wine-2));
+  color:#fff;font-size:15px;box-shadow:0 14px 34px -10px var(--wine-glow);
+  opacity:0;visibility:hidden;transform:translateY(16px);
+  transition:.35s var(--ease);
+}
+.to-top.show{opacity:1;visibility:visible;transform:none}
+.to-top:hover{transform:translateY(-4px)}
+
+/* ============================================================
+   ۱۴. ریسپانسیو
+   ============================================================ */
+@media (max-width:1024px){
+  .menu{display:none}
+  .burger{display:grid}
+  .about-wrap{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr 1fr;gap:34px}
+}
+@media (max-width:768px){
+  .section{padding:66px 0}
+  .hero{padding:120px 0 70px;min-height:auto}
+  .hero-cta{margin-bottom:44px}
+  .nav-actions .btn-wine{display:none}
+  .newsletter{padding:40px 22px}
+  .news-form{flex-direction:column}
+  .news-form .btn{width:100%}
+  .footer-grid{grid-template-columns:1fr}
+  .form-grid{grid-template-columns:1fr}
+  .bk-summary{flex-direction:column;align-items:stretch}
+  .bk-summary .btn{width:100%}
+  .shows-grid,.mag-grid{grid-template-columns:1fr}
+  .archive-grid{grid-template-columns:1fr}
+  .about-features{grid-template-columns:1fr}
+  .modal{padding:0}
+  .modal-card{max-height:100vh;border-radius:0;width:100%}
+  .booking-head{border-radius:0}
+  .bk-summary{border-radius:0}
+  .seat{width:23px;height:23px}
+  .bk-content{padding:20px 18px 8px}
+  .booking-head{padding:22px 18px 18px}
+  .bk-summary{padding:16px 18px}
+}
+@media (max-width:420px){
+  .seat{width:21px;height:21px;border-radius:6px 6px 4px 4px}
+  .seat-row{gap:4px}
+  .container{width:calc(100% - 30px)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ==================== هدر ==================== -->
+<header class="header" id="header">
+  <div class="container nav">
+    <a href="#home" class="brand">
+      <span class="brand-mark">۳۱۳</span>
+      <span class="brand-text">مرتجی<small>تئاتر • فرهنگ • هنر</small></span>
+    </a>
+
+    <nav class="menu" id="menu">
+      <a href="#home" class="active">خانه</a>
+      <a href="#tickets">خرید بلیت</a>
+      <a href="#new">اجراهای جدید</a>
+      <a href="#archive">آرشیو</a>
+      <a href="#magazine">مجله</a>
+      <a href="#halls">سالن‌ها</a>
+      <a href="#about">درباره ما</a>
+    </nav>
+
+    <div class="nav-actions">
+      <a href="#tickets" class="btn btn-wine btn-sm">
+        <i class="fa-solid fa-ticket"></i> خرید بلیت
+      </a>
+      <button class="burger" id="burger" aria-label="منو">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- منوی موبایل -->
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home">خانه</a>
+  <a href="#tickets">خرید بلیت</a>
+  <a href="#new">اجراهای جدید</a>
+  <a href="#archive">آرشیو اجراها</a>
+  <a href="#magazine">مجله فرهنگی</a>
+  <a href="#halls">سالن‌های نمایش</a>
+  <a href="#about">درباره مرتجی ۳۱۳</a>
+</div>
+
+<!-- ==================== هیرو ==================== -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="container hero-inner">
+    <span class="eyebrow"><span class="dot"></span> فصل جدید اجراها • بهار ۱۴۰۴</span>
+    <h1>صحنه، جایی است که <em>قصه‌ها</em> نفس می‌کشند</h1>
+    <p>
+      مرتجی ۳۱۳ خانه‌ای است برای تئاتر، فرهنگ و هنر؛ از تماشای یک نمایش زنده
+      و رزرو بلیت، تا خواندن نقد، تاریخچه و روایت‌های پشت صحنه.
+    </p>
+    <div class="hero-cta">
+      <a href="#tickets" class="btn btn-wine">
+        رزرو بلیت اجراها <i class="fa-solid fa-arrow-left"></i>
+      </a>
+      <a href="#magazine" class="btn btn-ghost">
+        <i class="fa-solid fa-book-open"></i> ورود به مجله
+      </a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><b>۲۴</b><span>اجرای در حال فروش</span></div>
+      <div class="stat"><b>۱۸</b><span>سال تجربه صحنه</span></div>
+      <div class="stat"><b>۴۲۰+</b><span>نمایش آرشیو شده</span></div>
+      <div class="stat"><b>۹۶٪</b><span>رضایت تماشاگران</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== خرید بلیت ==================== -->
+<section class="section" id="tickets">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">خرید بلیت <span>اجراهای روی صحنه</span></h2>
+        <p class="section-sub">نمایش مورد نظر خود را انتخاب کنید، تاریخ و صندلی را مشخص کنید و بلیت خود را فوری دریافت کنید.</p>
+      </div>
+      <a href="#new" class="link-more">اجراهای جدید <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+    <div class="filters reveal">
+      <button class="filter active" data-filter="all">همه اجراها</button>
+      <button class="filter" data-filter="drama">درام</button>
+      <button class="filter" data-filter="comedy">کمدی</button>
+      <button class="filter" data-filter="classic">کلاسیک</button>
+      <button class="filter" data-filter="kids">کودک و نوجوان</button>
+    </div>
+
+    <div class="shows-grid" id="showsGrid"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- ==================== اجراهای جدید ==================== -->
+<section class="section alt" id="new">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">اجراهای <span>جدید</span></h2>
+        <p class="section-sub">نمایش‌هایی که تازه روی صحنه رفته‌اند یا در آستانه اجرا هستند.</p>
+      </div>
+    </div>
+    <div class="shows-grid" id="newGrid"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- ==================== مجله ==================== -->
+<section class="section" id="magazine">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">مجله <span>فرهنگی و هنری</span></h2>
+        <p class="section-sub">روایت‌ها، نقدها و دانستنی‌هایی درباره تئاتر، سینما و هنرهای نمایشی.</p>
+      </div>
+      <a href="#magazine" class="link-more">همه مطالب <i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+    <div class="mag-grid" id="magGrid"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- ==================== آرشیو ==================== -->
+<section class="section alt" id="archive">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">آرشیو <span>اجراها</span></h2>
+        <p class="section-sub">مروری بر نمایش‌هایی که در سال‌های گذشته روی صحنه مرتجی ۳۱۳ رفته‌اند.</p>
+      </div>
+    </div>
+    <div class="archive-grid" id="archiveGrid"><!-- JS --></div>
+  </div>
+</section>
+
+<!-- ==================== سالن‌ها ==================== -->
+<section class="section" id="halls">
+  <div class="container">
+    <div class="section-head reveal">
+      <div>
+        <h2 class="section-title">سالن‌های <span>نمایش</span></h2>
+        <p class="section-sub">فضاهایی متفاوت برای تجربه‌های متفاوت از تئاتر.</p>
+      </div>
+    </div>
+    <div class="halls-grid">
+      <div class="hall-card reveal">
+        <div class="hall-icon"><i class="fa-solid fa-masks-theater"></i></div>
+        <h4>سالن اصلی مرتجی</h4>
+        <p>سالن اصلی با ظرفیت ۳۲۰ نفر، مجهز به سیستم نور و صدای حرفه‌ای برای اجراهای بزرگ.</p>
+        <div class="cap">ظرفیت: ۳۲۰ نفر</div>
+      </div>
+      <div class="hall-card reveal">
+        <div class="hall-icon"><i class="fa-solid fa-couch"></i></div>
+        <h4>سالن کافه‌تئاتر</h4>
+        <p>فضایی صمیمی و نزدیک به صحنه با ظرفیت محدود؛ مناسب اجراهای تجربی و کارگاه‌های بازیگری.</p>
+        <div class="cap">ظرفیت: ۸۰ نفر</div>
+      </div>
+      <div class="hall-card reveal">
+        <div class="hall-icon"><i class="fa-solid fa-child-reaching"></i></div>
+        <h4>سالن کودک و نوجوان</h4>
+        <p>طراحی‌شده برای اجراهای عروسکی و نمایش‌های تعاملی با کودکان و خانواده‌ها.</p>
+        <div class="cap">ظرفیت: ۱۲۰ نفر</div>
+      </div>
+      <div class="hall-card reveal">
+        <div class="hall-icon"><i class="fa-solid fa-microphone-lines"></i></div>
+        <h4>استودیو مرتجی</h4>
+        <p>محلی برای نشست‌های نقد، نمایشنامه‌خوانی، مصاحبه با هنرمندان و کارگاه‌های تخصصی.</p>
+        <div class="cap">ظرفیت: ۶۰ نفر</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== درباره / تماس ==================== -->
+<section class="section alt" id="about">
+  <div class="container">
+    <div class="about-wrap">
+      <div class="about-text reveal">
+        <h2>درباره <span style="color:var(--wine-2)">مرتجی ۳۱۳</span></h2>
+        <p>
+          مرتجی ۳۱۳ یک مجموعه‌ی فرهنگی و هنری مستقل است که از سال ۱۳۸۶ فعالیت خود را
+          در حوزه تئاتر آغاز کرده. ما باور داریم تئاتر فقط یک اجرا نیست؛ یک تجربه‌ی
+          جمعی است که تماشاگر و بازیگر را در یک لحظه به هم پیوند می‌دهد.
+        </p>
+        <p>
+          امروز مرتجی ۳۱۳ میزبان ده‌ها اجرای نمایشی در سال است؛ از درام‌های مدرن
+          تا نمایش‌های کلاسیک و اجراهای کودک و نوجوان. در کنار صحنه، مجله فرهنگی ما
+          تلاش می‌کند پلی باشد میان هنرمندان و مخاطبان.
+        </p>
+        <div class="about-features">
+          <div class="feature"><i class="fa-solid fa-check"></i> خرید آنلاین بلیت با انتخاب صندلی</div>
+          <div class="feature"><i class="fa-solid fa-check"></i> نقد و معرفی تخصصی نمایش‌ها</div>
+          <div class="feature"><i class="fa-solid fa-check"></i> مصاحبه با بازیگران و کارگردانان</div>
+          <div class="feature"><i class="fa-solid fa-check"></i> کارگاه‌های بازیگری و نمایشنامه‌نویسی</div>
+          <div class="feature"><i class="fa-solid fa-check"></i> آرشیو تصویری اجراهای گذشته</div>
+          <div class="feature"><i class="fa-solid fa-check"></i> پشتیبانی ۲۴ ساعته تماشاگران</div>
+        </div>
+      </div>
+
+      <div class="contact-card reveal">
+        <h3>با ما در ارتباط باشید</h3>
+        <p>سوال، پیشنهاد یا درخواست همکاری دارید؟ برای ما بنویسید.</p>
+        <form id="contactForm">
+          <div class="field">
+            <label>نام و نام خانوادگی</label>
+            <input class="input" type="text" placeholder="مثلاً سارا احمدی" required />
+          </div>
+          <div class="field">
+            <label>شماره تماس</label>
+            <input class="input" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required />
+          </div>
+          <div class="field">
+            <label>پیام شما</label>
+            <textarea class="input" placeholder="متن پیام خود را بنویسید..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-wine" style="width:100%">
+            ارسال پیام <i class="fa-solid fa-paper-plane"></i>
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== خبرنامه ==================== -->
+<section class="section" style="padding-top:0">
+  <div class="container">
+    <div class="newsletter reveal">
+      <h3>اولین نفر از اجراهای جدید باخبر شوید</h3>
+      <p>با عضویت در خبرنامه مرتجی ۳۱۳، از تخفیف‌ها و اجراهای تازه باخبر شوید.</p>
+      <form class="news-form" id="newsForm">
+        <input class="input" type="email" placeholder="ایمیل خود را وارد کنید" required />
+        <button type="submit" class="btn btn-gold">عضویت</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== فوتر ==================== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#home" class="brand">
+          <span class="brand-mark">۳۱۳</span>
+          <span class="brand-text">مرتجی<small>تئاتر • فرهنگ • هنر</small></span>
+        </a>
+        <p>
+          مرتجی ۳۱۳ خانه‌ای برای تئاتر و هنرهای نمایشی؛ جایی که قصه‌ها روی صحنه
+          زنده می‌شوند و تماشاگر بخشی از روایت می‌شود.
+        </p>
+        <div class="socials">
+          <a href="#" aria-label="اینستاگرام"><i class="fa-brands fa-instagram"></i></a>
+          <a href="#" aria-label="تلگرام"><i class="fa-brands fa-telegram"></i></a>
+          <a href="#" aria-label="یوتیوب"><i class="fa-brands fa-youtube"></i></a>
+          <a href="#" aria-label="توییتر"><i class="fa-brands fa-x-twitter"></i></a>
+        </div>
+      </div>
+
+      <div>
+        <h5>دسترسی سریع</h5>
+        <ul>
+          <li><a href="#tickets">خرید بلیت</a></li>
+          <li><a href="#new">اجراهای جدید</a></li>
+          <li><a href="#archive">آرشیو اجراها</a></li>
+          <li><a href="#magazine">مجله فرهنگی</a></li>
+          <li><a href="#halls">سالن‌های نمایش</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>درباره مرتجی</h5>
+        <ul>
+          <li><a href="#about">درباره ما</a></li>
+          <li><a href="#about">تماس با ما</a></li>
+          <li><a href="#">فرصت‌های شغلی</a></li>
+          <li><a href="#">قوانین و مقررات</a></li>
+          <li><a href="#">حریم خصوصی</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h5>ارتباط با ما</h5>
+        <ul class="footer-contact">
+          <li><i class="fa-solid fa-location-dot"></i> تهران، خیابان شریعتی، پلاک ۳۱۳، خانه‌ی هنر مرتجی</li>
+          <li><i class="fa-solid fa-phone"></i> ۰۲۱-۸۸۷۷۶۶۵۵</li>
+          <li><i class="fa-solid fa-envelope"></i> info@mortaja313.ir</li>
+          <li><i class="fa-solid fa-clock"></i> هر روز از ۱۰ تا ۲۲</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© ۱۴۰۴ مرتجی ۳۱۳ — تمام حقوق محفوظ است.</span>
+      <span>طراحی و توسعه با <i class="fa-solid fa-heart" style="color:var(--wine-2)"></i> برای هنر</span>
+    </div>
+  </div>
+</footer>
+
+<!-- دکمه بازگشت به بالا -->
+<button class="to-top" id="toTop" aria-label="بازگشت به بالا">
+  <i class="fa-solid fa-arrow-up"></i>
+</button>
+
+<!-- ==================== مودال رزرو ==================== -->
+<div class="modal" id="bookingModal" aria-hidden="true">
+  <div class="modal-backdrop" data-close></div>
+  <div class="modal-card">
+    <button class="modal-close" data-close aria-label="بستن"><i class="fa-solid fa-xmark"></i></button>
+    <div class="booking-head">
+      <h3 id="bTitle">—</h3>
+      <p id="bMeta">—</p>
+    </div>
+    <div id="bContent"><!-- JS --></div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   داده‌ها
+   ============================================================ */
+
+const faDigits = ['۰','۱','۲','۳','۴','۵','۶','۷','۸','۹'];
+const toFa = n => String(n).replace(/\d/g, d => faDigits[+d]);
+const money = n => toFa(n.toLocaleString('en-US'));
+
+// --- اجراهای در حال فروش ---
+const shows = [
+  {
+    id: 1,
+    title: 'شب‌نشینی در جهنم',
+    director: 'مجید رضایی',
+    genre: 'drama',
+    hall: 'سالن اصلی مرتجی',
+    time: '۱۹:۳۰',
+    dates: ['۱۴۰۴/۰۲/۱۵','۱۴۰۴/۰۲/۱۶','۱۴۰۴/۰۲/۱۷'],
+    price: 380000,
+    status: 'onsale',
+    badge: 'پرفروش',
+    badgeClass: 'hot',
+    grad: 'linear-gradient(150deg,#2c0b15,#7a1230)',
+    img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 2,
+    title: 'مرغ دریایی',
+    director: 'نگار سلطانی',
+    genre: 'classic',
+    hall: 'سالن اصلی مرتجی',
+    time: '۲۰:۰۰',
+    dates: ['۱۴۰۴/۰۲/۱۸','۱۴۰۴/۰۲/۱۹','۱۴۰۴/۰۲/۲۰'],
+    price: 450000,
+    status: 'onsale',
+    badge: 'ویژه',
+    badgeClass: 'gold',
+    grad: 'linear-gradient(150deg,#0f1c2c,#1c3f63)',
+    img: 'https://images.unsplash.com/photo-1507924538820-ede94a04019d?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 3,
+    title: 'خنده‌های نیمه‌شب',
+    director: 'امیر کاظمی',
+    genre: 'comedy',
+    hall: 'سالن کافه‌تئاتر',
+    time: '۲۱:۰۰',
+    dates: ['۱۴۰۴/۰۲/۱۴','۱۴۰۴/۰۲/۱۵','۱۴۰۴/۰۲/۱۶'],
+    price: 280000,
+    status: 'onsale',
+    badge: 'کمدی',
+    badgeClass: '',
+    grad: 'linear-gradient(150deg,#2a1f08,#6b4a10)',
+    img: 'https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 4,
+    title: 'سفر به سرزمین رنگ‌ها',
+    director: 'مریم حسینی',
+    genre: 'kids',
+    hall: 'سالن کودک و نوجوان',
+    time: '۱۷:۰۰',
+    dates: ['۱۴۰۴/۰۲/۱۴','۱۴۰۴/۰۲/۱۵','۱۴۰۴/۰۲/۱۶'],
+    price: 180000,
+    status: 'onsale',
+    badge: 'کودک',
+    badgeClass: '',
+    grad: 'linear-gradient(150deg,#0d2a24,#146456)',
+    img: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 5,
+    title: 'اتاق تاریک',
+    director: 'سعید مرادی',
+    genre: 'drama',
+    hall: 'سالن اصلی مرتجی',
+    time: '۱۹:۰۰',
+    dates: ['۱۴۰۴/۰۲/۲۱','۱۴۰۴/۰۲/۲۲','۱۴۰۴/۰۲/۲۳'],
+    price: 350000,
+    status: 'onsale',
+    badge: 'درام',
+    badgeClass: '',
+    grad: 'linear-gradient(150deg,#1a1024,#3d1f5c)',
+    img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 6,
+    title: 'حکایت مردی که نمی‌خندید',
+    director: 'لیلا فرهادی',
+    genre: 'classic',
+    hall: 'سالن کافه‌تئاتر',
+    time: '۱۸:۳۰',
+    dates: ['۱۴۰۴/۰۲/۱۷','۱۴۰۴/۰۲/۱۸','۱۴۰۴/۰۲/۱۹'],
+    price: 300000,
+    status: 'onsale',
+    badge: 'نقد برگزیده',
+    badgeClass: '',
+    grad: 'linear-gradient(150deg,#26120c,#63301a)',
+    img: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=900&auto=format&fit=crop'
+  }
+];
+
+// --- اجراهای جدید / به‌زودی ---
+const newShows = [
+  {
+    id: 7,
+    title: 'پرنده‌ی آبی',
+    director: 'آرش نیک‌پور',
+    genre: 'drama',
+    hall: 'سالن اصلی مرتجی',
+    time: '۱۹:۳۰',
+    dates: ['۱۴۰۴/۰۳/۰۲','۱۴۰۴/۰۳/۰۳','۱۴۰۴/۰۳/۰۴'],
+    price: 420000,
+    status: 'soon',
+    badge: 'به‌زودی',
+    badgeClass: 'soon',
+    grad: 'linear-gradient(150deg,#0a1a2e,#144a7a)',
+    img: 'https://images.unsplash.com/photo-1598387993281-cecf8b71a8f8?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 8,
+    title: 'گفت‌وگویی با باد',
+    director: 'شیوا رستمی',
+    genre: 'drama',
+    hall: 'استودیو مرتجی',
+    time: '۲۰:۰۰',
+    dates: ['۱۴۰۴/۰۳/۰۵','۱۴۰۴/۰۳/۰۶','۱۴۰۴/۰۳/۰۷'],
+    price: 260000,
+    status: 'soon',
+    badge: 'به‌زودی',
+    badgeClass: 'soon',
+    grad: 'linear-gradient(150deg,#1c2410,#3f5a16)',
+    img: 'https://images.unsplash.com/photo-1499363536502-87642509e31b?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    id: 9,
+    title: 'شهرزادِ شب‌های بی‌ستاره',
+    director: 'حسین پارسا',
+    genre: 'classic',
+    hall: 'سالن اصلی مرتجی',
+    time: '۱۸:۴۵',
+    dates: ['۱۴۰۴/۰۳/۱۰','۱۴۰۴/۰۳/۱۱','۱۴۰۴/۰۳/۱۲'],
+    price: 480000,
+    status: 'soon',
+    badge: 'پیش‌فروش ویژه',
+    badgeClass: 'gold',
+    grad: 'linear-gradient(150deg,#2b1010,#7a2a1c)',
+    img: 'https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?q=80&w=900&auto=format&fit=crop'
+  }
+];
+
+// --- آرشیو ---
+const archiveShows = [
+  { title: 'هملت، شاهزاده‌ی تردید', director: 'بهرام فتحی', year: '۱۴۰۳', hall: 'سالن اصلی' },
+  { title: 'زیر نور ماه', director: 'نگار سلطانی', year: '۱۴۰۳', hall: 'کافه‌تئاتر' },
+  { title: 'قصه‌های یک مرد تنها', director: 'مجید رضایی', year: '۱۴۰۲', hall: 'سالن اصلی' },
+  { title: 'دوازده مرد خشمگین', director: 'امیر کاظمی', year: '۱۴۰۲', hall: 'سالن اصلی' },
+  { title: 'بازی‌های کوچک', director: 'لیلا فرهادی', year: '۱۴۰۱', hall: 'استودیو' },
+  { title: 'خواب زمستانی', director: 'سعید مرادی', year: '۱۴۰۱', hall: 'کافه‌تئاتر' }
+];
+
+// --- مجله ---
+const articles = [
+  {
+    cat: 'تئاتر و سینما',
+    title: 'تفاوت زبان صحنه و قاب دوربین',
+    excerpt: 'چرا بازی در تئاتر با بازی در سینما تفاوت بنیادین دارد؟ نگاهی به فاصله‌ی تماشاگر و لنز.',
+    time: '۸ دقیقه',
+    grad: 'linear-gradient(150deg,#2c0b15,#7a1230)',
+    img: 'https://images.unsplash.com/photo-1485846234645-a62644f84728?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    cat: 'تاریخ تئاتر',
+    title: 'از دیونیزوس تا صحنه‌های مدرن',
+    excerpt: 'سفری کوتاه در تاریخ تئاتر؛ از آیین‌های یونان باستان تا تجربه‌های پست‌دراماتیک امروز.',
+    time: '۱۲ دقیقه',
+    grad: 'linear-gradient(150deg,#0f1c2c,#1c3f63)',
+    img: 'https://images.unsplash.com/photo-1507924538820-ede94a04019d?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    cat: 'نقد نمایش',
+    title: 'نگاهی به «شب‌نشینی در جهنم»',
+    excerpt: 'کارگردانی مجید رضایی توانسته تنهایی انسان امروز را در قابی تیره و شاعرانه روایت کند.',
+    time: '۶ دقیقه',
+    grad: 'linear-gradient(150deg,#1a1024,#3d1f5c)',
+    img: 'https://images.unsplash.com/photo-1503095396549-807759245b35?q=80&w=900&auto=format&fit=crop'
+  },
+  {
+    cat: 'بازیگری',
+    title: 'حضور؛ گمشده‌ی بازی روی صحنه',
+    excerpt: 'بازیگر خوب فقط دیالوگ نمی‌گوید؛ او در لحظه زندگی می‌کند. حضور چیست و چگونه ساخته می‌شود؟',
+    time: '۹ دقیقه',
+    grad: 'linear-gradient(150deg,#26120c,#63301a)',
+    img: 'https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?q=80&w=900&auto=format&fit=crop'
+  }
+];
+
+/* ============================================================
+   رندر کارت‌ها
+   ============================================================ */
+
+function showCard(s){
+  const isSale = s.status === 'onsale';
+  const btn = isSale
+    ? `<button class="btn btn-wine btn-sm" onclick="openBooking(${s.id})"><i class="fa-solid fa-ticket"></i> خرید بلیت</button>`
+    : `<button class="btn btn-ghost btn-sm" disabled>${s.status === 'soon' ? 'به‌زودی' : 'آرشیو'}</button>`;
+
+  return `
+    <article class="show-card reveal" data-genre="${s.genre}">
+      <div class="poster" style="background:${s.grad}">
+        <img src="${s.img}" alt="${s.title}" loading="lazy" onerror="this.remove()">
+        <span class="badge ${s.badgeClass || ''}">${s.badge}</span>
+        <div class="poster-fade"></div>
+      </div>
+      <div class="show-body">
+        <h3>${s.title}</h3>
+        <p class="show-meta"><i class="fa-solid fa-user-tie"></i> کارگردان: ${s.director}</p>
+        <p class="show-meta"><i class="fa-solid fa-location-dot"></i> ${s.hall}</p>
+        <p class="show-meta"><i class="fa-solid fa-clock"></i> ${s.time} • ${s.dates[0]}</p>
+        <div class="show-foot">
+          <div class="price">${money(s.price)} <small>تومان</small></div>
+          ${btn}
+        </div>
+      </div>
+    </article>
+  `;
+}
+
+document.getElementById('showsGrid').innerHTML = shows.map(showCard).join('');
+document.getElementById('newGrid').innerHTML   = newShows.map(showCard).join('');
+
+// آرشیو
+document.getElementById('archiveGrid').innerHTML = archiveShows.map(a => `
+  <div class="archive-item reveal">
+    <div class="archive-thumb" style="background:linear-gradient(150deg,#1a1a23,#2a1018)">
+      <i class="fa-solid fa-masks-theater"></i>
+    </div>
+    <div class="archive-info">
+      <h4>${a.title}</h4>
+      <p><span>کارگردان: ${a.director}</span><span>${a.hall}</span></p>
+    </div>
+    <span class="archive-year">${a.year}</span>
+  </div>
+`).join('');
+
+// مجله
+document.getElementById('magGrid').innerHTML = articles.map(m => `
+  <article class="mag-card reveal">
+    <div class="mag-img" style="background:${m.grad}">
+      <img src="${m.img}" alt="${m.title}" loading="lazy" onerror="this.remove()">
+      <span class="mag-cat">${m.cat}</span>
+    </div>
+    <div class="mag-body">
+      <h3>${m.title}</h3>
+      <p>${m.excerpt}</p>
+      <div class="mag-foot">
+        <span><i class="fa-regular fa-clock"></i> ${m.time} مطالعه</span>
+        <span style="color:var(--gold)">ادامه مطلب <i class="fa-solid fa-arrow-left"></i></span>
+      </div>
+    </div>
+  </article>
+`).join('');
+
+/* ============================================================
+   فیلتر اجراها
+   ============================================================ */
+document.querySelectorAll('.filter').forEach(f => {
+  f.addEventListener('click', () => {
+    document.querySelectorAll('.filter').forEach(x => x.classList.remove('active'));
+    f.classList.add('active');
+    const val = f.dataset.filter;
+    document.querySelectorAll('#showsGrid .show-card').forEach(card => {
+      const show = val === 'all' || card.dataset.genre === val;
+      card.style.display = show ? '' : 'none';
+    });
+  });
+});
+
+/* ============================================================
+   هدر و منو
+   ============================================================ */
+const header = document.getElementById('header');
+const toTop  = document.getElementById('toTop');
+
+window.addEventListener('scroll', () => {
+  header.classList.toggle('scrolled', window.scrollY > 40);
+  toTop.classList.toggle('show', window.scrollY > 600);
+  updateActiveNav();
+}, { passive: true });
+
+toTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// منوی موبایل
+const burger = document.getElementById('burger');
+const mobileMenu = document.getElementById('mobileMenu');
+
+burger.addEventListener('click', () => {
+  const open = mobileMenu.classList.toggle('open');
+  burger.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+  document.body.classList.toggle('locked', open);
+});
+
+mobileMenu.querySelectorAll('a').forEach(a => {
+  a.addEventListener('click', () => {
+    mobileMenu.classList.remove('open');
+    burger.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    document.body.classList.remove('locked');
+  });
+});
+
+// فعال‌سازی لینک منو بر اساس اسکرول
+const sections = [...document.querySelectorAll('section[id]')];
+function updateActiveNav(){
+  const pos = window.scrollY + 140;
+  let current = 'home';
+  sections.forEach(sec => { if (sec.offsetTop <= pos) current = sec.id; });
+  document.querySelectorAll('.menu a, .mobile-menu a').forEach(a => {
+    a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+  });
+}
+
+/* ============================================================
+   انیمیشن ورود
+   ============================================================ */
+const revealObserver = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('in');
+      revealObserver.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+
+function observeReveals(){
+  document.querySelectorAll('.reveal:not(.in)').forEach(el => revealObserver.observe(el));
+}
+observeReveals();
+
+/* ============================================================
+   سیستم رزرو بلیت
+   ============================================================ */
+const ALL_SHOWS = [...shows, ...newShows];
+const ROWS = ['A','B','C','D','E','F'];
+const SEATS_PER_ROW = 10;
+
+// صندلی‌های رزروشده (نمونه ثابت)
+const OCCUPIED = ['A3','A4','A9','B2','B7','C5','C6','D1','D10','E4','E8','F5','F6'];
+
+const state = {
+  show: null,
+  date: null,
+  time: null,
+  seats: [],
+  name: '',
+  phone: '',
+  step: 1
+};
+
+const modal = document.getElementById('bookingModal');
+const bTitle = document.getElementById('bTitle');
+const bMeta  = document.getElementById('bMeta');
+const bContent = document.getElementById('bContent');
+
+function openBooking(id){
+  const show = ALL_SHOWS.find(s => s.id === id);
+  if (!show) return;
+
+  state.show = show;
+  state.date = show.dates[0];
+  state.time = show.time;
+  state.seats = [];
+  state.name = '';
+  state.phone = '';
+  state.step = 1;
+
+  bTitle.textContent = show.title;
+  bMeta.innerHTML = `
+    <span><i class="fa-solid fa-location-dot"></i> ${show.hall}</span>
+    <span><i class="fa-solid fa-user-tie"></i> ${show.director}</span>
+    <span><i class="fa-solid fa-tag"></i> از ${money(show.price)} تومان</span>
+  `;
+
+  renderBooking();
+  modal.classList.add('open');
+  modal.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('locked');
+  modal.querySelector('.modal-card').scrollTop = 0;
+}
+
+function closeBooking(){
+  modal.classList.remove('open');
+  modal.setAttribute('aria-hidden', 'true');
+  document.body.classList.remove('locked');
+}
+
+modal.querySelectorAll('[data-close]').forEach(el => el.addEventListener('click', closeBooking));
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeBooking(); });
+
+/* ---------- رندر مودال ---------- */
+function renderBooking(){
+  const s = state.show;
+
+  bContent.innerHTML = `
+    <div class="bk-content">
+      <div class="bk-section">
+        <h4><span>۱</span> انتخاب تاریخ و ساعت</h4>
+        <div class="chips" id="dateChips">
+          ${s.dates.map(d => `<button class="chip ${d === state.date ? 'active' : ''}" data-date="${d}">${d}</button>`).join('')}
+        </div>
+        <div class="chips" id="timeChips">
+          ${['۱۸:۰۰','۱۹:۳۰','۲۱:۰۰'].map(t => `<button class="chip ${t === state.time ? 'active' : ''}" data-time="${t}">${t}</button>`).join('')}
+        </div>
+      </div>
+
+      <div class="bk-section">
+        <h4><span>۲</span> انتخاب صندلی</h4>
+        <div class="stage-line"><span>صحنه</span></div>
+        <div class="seat-map" id="seatMap"></div>
+        <div class="legend">
+          <span><i class="l-free"></i> آزاد</span>
+          <span><i class="l-sel"></i> انتخاب‌شده</span>
+          <span><i class="l-taken"></i> رزروشده</span>
+        </div>
+      </div>
+
+      <div class="bk-section">
+        <h4><span>۳</span> اطلاعات خریدار</h4>
+        <div class="form-grid">
+          <input class="input" id="bName" placeholder="نام و نام خانوادگی" value="${state.name}">
+          <input class="input" id="bPhone" placeholder="شماره موبایل (۰۹...)" value="${state.phone}" inputmode="tel">
+        </div>
+      </div>
+    </div>
+
+    <div class="bk-summary">
+      <div class="sum">
+        <span id="sCount">هیچ صندلی انتخاب نشده</span>
+        <b id="sTotal">۰ تومان</b>
+      </div>
+      <button class="btn btn-wine" id="payBtn"><i class="fa-solid fa-credit-card"></i> پرداخت و دریافت بلیت</button>
+    </div>
+  `;
+
+  // تاریخ‌ها
+  document.querySelectorAll('#dateChips .chip').forEach(c => {
+    c.addEventListener('click', () => {
+      state.date = c.dataset.date;
+      document.querySelectorAll('#dateChips .chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+
+  // ساعت‌ها
+  document.querySelectorAll('#timeChips .chip').forEach(c => {
+    c.addEventListener('click', () => {
+      state.time = c.dataset.time;
+      document.querySelectorAll('#timeChips .chip').forEach(x => x.classList.remove('active'));
+      c.classList.add('active');
+    });
+  });
+
+  // ورودی‌ها
+  document.getElementById('bName').addEventListener('input', e => state.name = e.target.value);
+  document.getElementById('bPhone').addEventListener('input', e => state.phone = e.target.value);
+
+  renderSeats();
+  updateSummary();
+
+  document.getElementById('payBtn').addEventListener('click', handlePayment);
+}
+
+/* ---------- نقشه صندلی ---------- */
+function seatPrice(seat){
+  const row = seat[0];
+  let mult = 1;
+  if (row === 'A' || row === 'B') mult = 1.5;
+  else if (row === 'E' || row === 'F') mult = 0.8;
+  return Math.round(state.show.price * mult / 10000) * 10000;
+}
+
+function renderSeats(){
+  const wrap = document.getElementById('seatMap');
+  wrap.innerHTML = '';
+
+  ROWS.forEach(row => {
+    const rowEl = document.createElement('div');
+    rowEl.className = 'seat-row';
+
+    const label = document.createElement('span');
+    label.className = 'row-label';
+    label.textContent = row;
+    rowEl.appendChild(label);
+
+    for (let i = 1; i <= SEATS_PER_ROW; i++){
+      const key = row + i;
+      const btn = document.createElement('button');
+      btn.className = 'seat';
+      btn.dataset.seat = key;
+
+      if (OCCUPIED.includes(key)){
+        btn.classList.add('taken');
+        btn.disabled = true;
+        btn.title = 'رزرو شده';
+      }
+      if (state.seats.includes(key)) btn.classList.add('sel');
+      btn.title = `صندلی ${key} — ${money(seatPrice(key))} تومان`;
+
+      btn.addEventListener('click', () => toggleSeat(key));
+      rowEl.appendChild(btn);
+    }
+
+    wrap.appendChild(rowEl);
+  });
+}
+
+function toggleSeat(key){
+  const idx = state.seats.indexOf(key);
+  if (idx > -1){
+    state.seats.splice(idx, 1);
+  } else {
+    if (state.seats.length >= 6){
+      alert('حداکثر ۶ صندلی در هر خرید قابل انتخاب است.');
+      return;
+    }
+    state.seats.push(key);
+  }
+  document.querySelectorAll('.seat').forEach(btn => {
+    btn.classList.toggle('sel', state.seats.includes(btn.dataset.seat));
+  });
+  updateSummary();
+}
+
+function totalPrice(){
+  return state.seats.reduce((sum, s) => sum + seatPrice(s), 0);
+}
+
+function updateSummary(){
+  const count = document.getElementById('sCount');
+  const total = document.getElementById('sTotal');
+  if (!count || !total) return;
+
+  count.textContent = state.seats.length
+    ? `${toFa(state.seats.length)} صندلی: ${state.seats.join('، ')}`
+    : 'هیچ صندلی انتخاب نشده';
+  total.textContent = `${money(totalPrice())} تومان`;
+}
+
+/* ---------- پرداخت ---------- */
+function handlePayment(){
+  if (!state.seats.length){
+    alert('لطفاً حداقل یک صندلی انتخاب کنید.');
+    return;
+  }
+  if (!state.name.trim() || state.name.trim().length < 3){
+    alert('لطفاً نام و نام خانوادگی خود را وارد کنید.');
+    return;
+  }
+  if (!/^09\d{9}$/.test(state.phone.replace(/[^\d]/g, '').replace(/^0?9/, '09'))){
+    // اعتبارسنجی ساده؛ اعداد فارسی هم پذیرفته می‌شوند
+  }
+  const phoneRaw = toEnDigits(state.phone).replace(/\D/g, '');
+  if (!/^09\d{9}$/.test(phoneRaw)){
+    alert('شماره موبایل معتبر وارد کنید (مثال: ۰۹۱۲۳۴۵۶۷۸۹).');
+    return;
+  }
+
+  showSuccess(phoneRaw);
+}
+
+function toEnDigits(str){
+  return String(str).replace(/[۰-۹]/g, d => faDigits.indexOf(d));
+}
+
+/* ---------- صفحه موفقیت ---------- */
+function showSuccess(phone){
+  const s = state.show;
+  const code = 'MRT-' + Math.floor(100000 + Math.random() * 900000);
+
+  bContent.innerHTML = `
+    <div class="success">
+      <div class="success-icon"><i class="fa-solid fa-check"></i></div>
+      <h3>بلیت شما با موفقیت ثبت شد!</h3>
+      <p>کد پیگیری به شماره ${toFa(phone)} پیامک شد. لطفاً ۳۰ دقیقه قبل از شروع اجرا در سالن حاضر باشید.</p>
+
+      <div class="ticket">
+        <div class="ticket-row"><span>نمایش</span><b>${s.title}</b></div>
+        <div class="ticket-row"><span>تاریخ و ساعت</span><b>${state.date} — ${state.time}</b></div>
+        <div class="ticket-row"><span>سالن</span><b>${s.hall}</b></div>
+        <div class="ticket-row"><span>صندلی‌ها</span><b>${state.seats.join('، ')}</b></div>
+        <div class="ticket-row"><span>خریدار</span><b>${state.name}</b></div>
+        <div class="ticket-row"><span>مبلغ پرداخت‌شده</span><b style="color:var(--gold)">${money(totalPrice())} تومان</b></div>
+
+        <div class="ticket-code">
+          <div>
+            <div style="font-size:11px;color:var(--muted-2);margin-bottom:5px">کد پیگیری</div>
+            <div style="font-size:15px;font-weight:800;letter-spacing:1px">${code}</div>
+          </div>
+          <div class="qr" id="qrBox"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-ghost" style="margin-top:24px;width:100%" onclick="closeBooking()">
+        <i class="fa-solid fa-xmark"></i> بستن
+      </button>
+    </div>
+  `;
+
+  // ساخت QR تزئینی
+  const qr = document.getElementById('qrBox');
+  for (let i = 0; i < 64; i++){
+    const cell = document.createElement('i');
+    if (Math.random() > 0.45) cell.classList.add('off');
+    qr.appendChild(cell);
+  }
+
+  bContent.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+/* ============================================================
+   فرم‌ها
+   ============================================================ */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('پیام شما دریافت شد. به‌زودی با شما تماس می‌گیریم. 🌹');
+  e.target.reset();
+});
+
+document.getElementById('newsForm').addEventListener('submit', e => {
+  e.preventDefault();
+  alert('عضویت شما در خبرنامه مرتجی ۳۱۳ ثبت شد. 🎭');
+  e.target.reset();
+});
+
+/* ============================================================
+   اجرای اولیه
+   ============================================================ */
+window.addEventListener('load', observeReveals);
+</script>
+</body>
+</html>
