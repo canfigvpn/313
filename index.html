@@ -1630,6 +1630,130 @@ document.getElementById('newsForm').addEventListener('submit', e => {
   e.target.reset();
 });
 
+
+/* ============================================================
+   بارگذاری محتوای مجله از test.xml
+   ============================================================ */
+(async function loadBlogixXml(){
+  const grid = document.getElementById('magGrid');
+  if (!grid) return;
+
+  const xmlUrl = 'https://raw.githubusercontent.com/canfigvpn/313/main/test.xml';
+
+  function safeText(value){
+    return String(value || '').replace(/\\s+/g, ' ').trim();
+  }
+
+  function safeArticleHtml(html){
+    const doc = new DOMParser().parseFromString(String(html || ''), 'text/html');
+    doc.querySelectorAll('script,iframe,object,embed,form,base,meta,link').forEach(el => el.remove());
+    doc.querySelectorAll('*').forEach(el => {
+      [...el.attributes].forEach(attr => {
+        if (/^on/i.test(attr.name) || /^(srcdoc|formaction)$/i.test(attr.name)) el.removeAttribute(attr.name);
+        if (/^(href|src|xlink:href)$/i.test(attr.name) && /^\\s*javascript:/i.test(attr.value)) el.removeAttribute(attr.name);
+      });
+      if (el.tagName === 'A') {
+        el.setAttribute('target', '_blank');
+        el.setAttribute('rel', 'noopener noreferrer');
+      }
+    });
+    return doc.body.innerHTML;
+  }
+
+  function openXmlArticle(post){
+    let modal = document.getElementById('xmlArticleModal');
+    if (!modal) {
+      modal = document.createElement('div');
+      modal.id = 'xmlArticleModal';
+      modal.style.cssText = 'position:fixed;inset:0;z-index:2000;display:none;align-items:center;justify-content:center;padding:20px;background:rgba(0,0,0,.82);backdrop-filter:blur(12px)';
+      modal.innerHTML = '<article style="width:min(900px,100%);max-height:90vh;overflow:auto;background:var(--surface);border:1px solid var(--border-2);border-radius:20px;padding:clamp(20px,4vw,40px);position:relative"><button type="button" aria-label="بستن" style="position:sticky;top:0;float:left;background:var(--surface-2);border:1px solid var(--border);border-radius:50%;width:40px;height:40px;color:var(--text);font-size:22px">×</button><h2 class="xml-article-title" style="font-size:clamp(22px,4vw,34px);margin:0 0 12px"></h2><p class="xml-article-meta" style="color:var(--muted);font-size:13px;margin-bottom:24px"></p><div class="xml-article-content" style="line-height:2.1;overflow-wrap:anywhere"></div></article>';
+      document.body.appendChild(modal);
+      modal.addEventListener('click', event => { if (event.target === modal || event.target.closest('button')) modal.style.display = 'none'; });
+      document.addEventListener('keydown', event => { if (event.key === 'Escape') modal.style.display = 'none'; });
+    }
+    modal.querySelector('.xml-article-title').textContent = post.title;
+    modal.querySelector('.xml-article-meta').textContent = [post.author, post.createdAt].filter(Boolean).join(' • ');
+    modal.querySelector('.xml-article-content').innerHTML = safeArticleHtml(post.content);
+    modal.style.display = 'flex';
+  }
+
+  try {
+    const response = await fetch(xmlUrl, { cache: 'no-cache' });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const xmlText = await response.text();
+    const xml = new DOMParser().parseFromString(xmlText, 'application/xml');
+    if (xml.querySelector('parsererror')) throw new Error('ساختار XML معتبر نیست');
+
+    const posts = [...xml.querySelectorAll('blog > post')].map(node => ({
+      id: safeText(node.querySelector('id')?.textContent),
+      title: safeText(node.querySelector('title')?.textContent),
+      cover: safeText(node.querySelector('cover')?.textContent),
+      content: node.querySelector('content')?.textContent || '',
+      author: safeText(node.querySelector('author')?.textContent),
+      createdAt: safeText(node.querySelector('createdAt')?.textContent)
+    })).filter(post => post.title && post.content);
+
+    if (!posts.length) throw new Error('هیچ پستی در test.xml پیدا نشد');
+
+    grid.replaceChildren();
+    posts.forEach(post => {
+      const card = document.createElement('article');
+      card.className = 'mag-card reveal';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', 'خواندن: ' + post.title);
+
+      const imageWrap = document.createElement('div');
+      imageWrap.className = 'mag-img';
+      imageWrap.style.background = 'linear-gradient(150deg,#26120c,#63301a)';
+      if (post.cover && /^https?:\\/\\//i.test(post.cover)) {
+        const image = document.createElement('img');
+        image.src = post.cover;
+        image.alt = post.title;
+        image.loading = 'lazy';
+        image.onerror = () => image.remove();
+        imageWrap.appendChild(image);
+      }
+      const category = document.createElement('span');
+      category.className = 'mag-cat';
+      category.textContent = 'مجله';
+      imageWrap.appendChild(category);
+
+      const body = document.createElement('div');
+      body.className = 'mag-body';
+      const title = document.createElement('h3');
+      title.textContent = post.title;
+      const excerpt = document.createElement('p');
+      const plain = new DOMParser().parseFromString(post.content, 'text/html').body.textContent || '';
+      excerpt.textContent = safeText(plain).slice(0, 170) + (plain.length > 170 ? '…' : '');
+      const footer = document.createElement('div');
+      footer.className = 'mag-foot';
+      const date = document.createElement('span');
+      date.textContent = post.createdAt || post.author || 'مرتجی ۳۱۳';
+      const read = document.createElement('span');
+      read.style.color = 'var(--gold)';
+      read.textContent = 'ادامه مطلب ←';
+      footer.append(date, read);
+      body.append(title, excerpt, footer);
+      card.append(imageWrap, body);
+
+      const open = () => openXmlArticle(post);
+      card.addEventListener('click', open);
+      card.addEventListener('keydown', event => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          open();
+        }
+      });
+      grid.appendChild(card);
+    });
+    if (typeof observeReveals === 'function') observeReveals();
+  } catch (error) {
+    console.error('بارگذاری test.xml ناموفق بود:', error);
+    grid.innerHTML = '<p style="grid-column:1/-1;color:var(--muted);text-align:center">بارگذاری مطالب از test.xml انجام نشد. آدرس فایل و دسترسی شبکه را بررسی کنید.</p>';
+  }
+})();
+
 /* ============================================================
    اجرای اولیه
    ============================================================ */
