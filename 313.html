@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#16834a">
+  <title>مرتجی ۳۱۳ | خانه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--green:#16834a;--green-dark:#106b3a;--bg:#fff;--surface:#f5f7f5;--text:#171b18;--muted:#69736c;--line:#e4e9e5;--shadow:0 12px 35px rgba(20,50,30,.08)}
+    [data-theme="dark"]{--bg:#101311;--surface:#191e1a;--text:#f4f7f4;--muted:#a3ada5;--line:#2b332d;--shadow:0 12px 35px rgba(0,0,0,.24)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",sans-serif;transition:background .35s,color .35s}
+    button,a{font:inherit}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
+    .site-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:background .35s,border-color .35s}
+    .header-inner{height:76px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px}
+    .brand{font-size:23px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}
+    .brand span{color:var(--green)}
+    .header-actions{display:flex;align-items:center;gap:8px}
+    .header-actions.end{justify-content:flex-end}
+    .icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
+    .icon-btn:hover{border-color:var(--green);transform:translateY(-1px)}
+    .icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    .split-actions{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
+    .split-actions .icon-btn{border:0;border-radius:0;background:transparent}
+    .split-actions .divider{height:24px;width:1px;background:var(--line)}
+    .menu-panel{display:none;border-top:1px solid var(--line);padding:14px 0 18px}
+    .menu-panel.open{display:block;animation:fadeIn .25s ease both}
+    .menu-links{display:flex;flex-wrap:wrap;gap:10px}
+    .menu-links a{padding:9px 15px;border-radius:10px;background:var(--surface);color:var(--text);font-weight:600}
+    .menu-links a:hover{color:var(--green)}
+    main{padding-bottom:64px}
+    .hero{padding-top:28px}
+    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
+    .section-heading h1,.section-heading h2{margin:0;font-size:clamp(20px,3vw,27px);font-weight:800}
+    .section-heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
+    .slider{position:relative;overflow:hidden;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
+    .slides{position:relative;min-height:clamp(300px,44vw,470px)}
+    .slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .55s ease,transform .55s ease,visibility .55s}
+    .slide.active{opacity:1;visibility:visible;transform:translateY(0);z-index:1}
+    .slide-image{min-height:300px;overflow:hidden;background:#dfe9e1}
+    .slide-image img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
+    .slide-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,5vw,58px)}
+    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:800;margin-bottom:15px}
+    .eyebrow:before{content:"";width:22px;height:2px;background:var(--green);border-radius:3px}
+    .slide-copy h2{font-size:clamp(24px,4vw,42px);line-height:1.5;margin:0 0 12px;font-weight:800}
+    .slide-copy p{font-size:15px;line-height:2;color:var(--muted);margin:0 0 24px;max-width:520px}
+    .primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;transition:background .2s,transform .2s}
+    .primary-btn:hover{background:var(--green-dark);transform:translateY(-2px)}
+    .primary-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .slider-controls{position:absolute;z-index:3;bottom:18px;left:20px;display:flex;align-items:center;gap:8px}
+    .slider-arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);display:grid;place-items:center}
+    .slider-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .dots{display:flex;gap:6px;margin-inline:6px}
+    .dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:var(--muted);opacity:.35;transition:width .3s,opacity .3s,background .3s}
+    .dot.active{width:25px;opacity:1;background:var(--green)}
+    .content-section{padding-top:54px}
+    .tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:15px}
+    .tab{position:relative;border:0;background:transparent;color:var(--muted);padding:10px 17px;border-radius:10px;font-weight:700;transition:color .25s,background .25s}
+    .tab.active{background:var(--green);color:#fff;animation:tabPop .28s ease both}
+    .tab-panels{margin-top:22px}
+    .tab-panel{display:none}
+    .tab-panel.active{display:block;animation:fadeIn .4s ease both}
+    .posts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+    .post-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
+    .post-card:hover{transform:translateY(-5px);border-color:rgba(22,131,74,.45);box-shadow:var(--shadow)}
+    .post-image{aspect-ratio:16/10;overflow:hidden;background:#dfe9e1}
+    .post-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
+    .post-card:hover .post-image img{transform:scale(1.04)}
+    .post-body{padding:20px}
+    .post-meta{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:700;margin-bottom:10px}
+    .post-body h3{font-size:19px;line-height:1.7;margin:0 0 9px;font-weight:800}
+    .post-body p{font-size:14px;line-height:1.9;color:var(--muted);margin:0 0 17px}
+    .read-more{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:800;font-size:14px}
+    .read-more svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+    .read-more:hover svg{transform:translateX(-4px)}
+    .site-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;text-align:center}
+    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes tabPop{0%{transform:scale(.96)}100%{transform:scale(1)}}
+    @media(max-width:800px){.posts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slide-copy{padding:24px}.slide-copy h2{font-size:27px}.slide-copy p{font-size:14px}.slides{min-height:360px}}
+    @media(max-width:560px){.wrap{width:min(100% - 24px,1120px)}.header-inner{height:66px;gap:8px}.brand{font-size:19px}.icon-btn{width:38px;height:38px;border-radius:11px}.hero{padding-top:20px}.slider{border-radius:18px}.slides{min-height:0}.slide{position:relative;display:none;grid-template-columns:1fr;transform:none}.slide.active{display:grid}.slide-image,.slide-image img{height:205px;min-height:0}.slide-copy{padding:21px 20px 76px}.slide-copy h2{font-size:24px}.slide-copy p{margin-bottom:18px}.slider-controls{bottom:16px;left:15px}.content-section{padding-top:38px}.section-heading{align-items:flex-start;flex-direction:column}.tabs{width:100%;overflow:auto;flex-wrap:nowrap}.tab{white-space:nowrap;padding:9px 13px}.posts-grid{grid-template-columns:1fr;gap:16px}.post-card{display:grid;grid-template-columns:118px 1fr}.post-image{aspect-ratio:auto;min-height:100%}.post-body{padding:14px}.post-body h3{font-size:16px}.post-body p{font-size:13px;line-height:1.75;margin-bottom:12px}.post-meta{margin-bottom:6px}.post-image img{height:100%}}
+    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="header-actions">
+        <button class="icon-btn" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+      <a class="brand" href="#" aria-label="مرتجی ۳۱۳">مرتجی <span>۳۱۳</span></a>
+      <div class="header-actions end">
+        <div class="split-actions">
+          <button class="icon-btn" id="searchToggle" aria-label="جستجو">
+            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+          </button>
+          <span class="divider"></span>
+          <button class="icon-btn" id="themeToggle" aria-label="تغییر تم">
+            <svg id="themeIcon" viewBox="0 0 24 24"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <div class="menu-panel" id="menuPanel"><nav class="wrap menu-links"><a href="#posts">مطالب</a><a href="#featured">پست‌های ویژه</a><a href="#footer">درباره سایت</a></nav></div>
+    <form class="menu-panel" id="searchPanel" role="search"><div class="wrap" style="display:flex;gap:8px"><input id="searchInput" type="search" placeholder="عنوان مطلب را جستجو کنید..." style="flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit"><button class="primary-btn" type="submit">جستجو</button></div></form>
+  </header>
+  <main class="wrap">
+    <section class="hero" id="featured">
+      <div class="section-heading"><div><h1>پست‌های ویژه</h1><p>مطالب منتخب و تازه سایت</p></div></div>
+      <div class="slider" aria-roledescription="اسلایدر">
+        <div class="slides" id="slides">
+          <article class="slide active">
+            <div class="slide-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="آسمان شب و ستاره‌ها"></div>
+            <div class="slide-copy"><span class="eyebrow">پست منتخب</span><h2>عنوان پست ویژه اول</h2><p>توضیح کوتاه پست را اینجا قرار بده؛ متن معرفی در چند خط نمایش داده می‌شود و کاربر را به خواندن ادامه مطلب دعوت می‌کند.</p><a class="primary-btn" href="#">ادامه مطلب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          </article>
+          <article class="slide">
+            <div class="slide-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85" alt="طلوع خورشید در طبیعت"></div>
+            <div class="slide-copy"><span class="eyebrow">تازه‌ترین مطلب</span><h2>عنوان پست ویژه دوم</h2><p>این بخش برای معرفی یکی دیگر از نوشته‌های مهم سایت است. عکس، عنوان، توضیح و نشانی ادامه مطلب را با محتوای خودت جایگزین کن.</p><a class="primary-btn" href="#">ادامه مطلب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          </article>
+          <article class="slide">
+            <div class="slide-image"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="دریا و موج‌ها"></div>
+            <div class="slide-copy"><span class="eyebrow">پیشنهاد سردبیر</span><h2>عنوان پست ویژه سوم</h2><p>برای هر اسلاید می‌توانی تصویر و متن مستقل بگذاری. اسلایدها به‌صورت خودکار و با انیمیشن محو شدن جابه‌جا می‌شوند.</p><a class="primary-btn" href="#">ادامه مطلب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          </article>
+        </div>
+        <div class="slider-controls">
+          <button class="slider-arrow" id="prevSlide" aria-label="اسلاید قبلی"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
+          <button class="slider-arrow" id="nextSlide" aria-label="اسلاید بعدی"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6 6"/></svg></button>
+          <div class="dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
+        </div>
+      </div>
+    </section>
+    <section class="content-section" id="posts">
+      <div class="section-heading"><div><h2>مطالب سایت</h2><p>پست‌ها را بر اساس دسته‌بندی مرور کن</p></div></div>
+      <div class="tabs" role="tablist" aria-label="دسته‌بندی مطالب">
+        <button class="tab active" role="tab" aria-selected="true" data-tab="all">همه مطالب</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="theatre">تئاتر</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="cinema">سینما</button>
+        <button class="tab" role="tab" aria-selected="false" data-tab="review">نقد و بررسی</button>
+      </div>
+      <div class="tab-panels">
+        <div class="tab-panel active" role="tabpanel" data-panel="all">
+          <div class="posts-grid">
+            <article class="post-card" data-category="theatre"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80" alt="صحنه تئاتر"></a><div class="post-body"><div class="post-meta">تئاتر <span>•</span> ۵ دقیقه مطالعه</div><h3>عنوان مطلب اول سایت</h3><p>توضیح کوتاه مطلب اول؛ این متن خلاصه‌ای از محتوای پست است و می‌تواند در دو یا سه خط نمایش داده شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
+            <article class="post-card" data-category="cinema"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1489599849927-2ee91 ул" alt="فضای سینما"></a><div class="post-body"><div class="post-meta">سینما <span>•</span> ۴ دقیقه مطالعه</div><h3>عنوان مطلب دوم سایت</h3><p>توضیح کوتاه مطلب دوم را اینجا بنویس. تصویر، عنوان و توضیح هر کارت مستقل و قابل ویرایش است.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
+            <article class="post-card" data-category="review"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80" alt="یادداشت و نقد"></a><div class="post-body"><div class="post-meta">نقد و بررسی <span>•</span> ۷ دقیقه مطالعه</div><h3>عنوان مطلب سوم سایت</h3><p>خلاصه‌ای کوتاه از نوشته را وارد کن تا بازدیدکننده قبل از باز کردن پست با موضوع آن آشنا شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
+            <article class="post-card" data-category="theatre"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80" alt="نمایش روی صحنه"></a><div class="post-body"><div class="post-meta">تئاتر <span>•</span> ۳ دقیقه مطالعه</div><h3>عنوان مطلب چهارم سایت</h3><p>برای نمایش پست‌های بیشتر، همین ساختار کارت را کپی کن و اطلاعات مطلب جدید را در آن قرار بده.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
+            <article class="post-card" data-category="cinema"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="سالن سینما"></a><div class="post-body"><div class="post-meta">سینما <span>•</span> ۶ دقیقه مطالعه</div><h3>عنوان مطلب پنجم سایت</h3><p>توضیح کوتاه این پست را با خلاصه واقعی مطلب جایگزین کن تا کارت آماده انتشار شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
+            <article class="post-card" data-category="review"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="اجرای هنری"></a><div class="post-body"><div class="post-meta">نقد و بررسی <span>•</span> ۸ دقیقه مطالعه</div><h3>عنوان مطلب ششم سایت</h3><p>متن معرفی را اینجا وارد کن. دکمه ادامه مطالب هم به لینک صفحه کامل پست متصل می‌شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" id="footer"><div class="wrap">مرتجی ۳۱۳ — محتوای فرهنگی و هنری</div></footer>
+  <script>
+    (() => {
+      const root = document.documentElement;
+      const themeToggle = document.getElementById('themeToggle');
+      const themeIcon = document.getElementById('themeIcon');
+      const savedTheme = localStorage.getItem('313-theme');
+      if (savedTheme === 'dark') root.dataset.theme = 'dark';
+      const updateThemeIcon = () => {
+        themeIcon.innerHTML = root.dataset.theme === 'dark'
+          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
+          : '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/>';
+      };
+      updateThemeIcon();
+      themeToggle.addEventListener('click', () => {
+        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        localStorage.setItem('313-theme', root.dataset.theme);
+        updateThemeIcon();
+      });
+
+      const menuToggle = document.getElementById('menuToggle');
+      const menuPanel = document.getElementById('menuPanel');
+      const searchToggle = document.getElementById('searchToggle');
+      const searchPanel = document.getElementById('searchPanel');
+      menuToggle.addEventListener('click', () => {
+        const open = menuPanel.classList.toggle('open');
+        menuToggle.setAttribute('aria-expanded', String(open));
+        searchPanel.classList.remove('open');
+      });
+      searchToggle.addEventListener('click', () => {
+        searchPanel.classList.toggle('open');
+        menuPanel.classList.remove('open');
+        if (searchPanel.classList.contains('open')) document.getElementById('searchInput').focus();
+      });
+
+      const slides = [...document.querySelectorAll('.slide')];
+      const dotsWrap = document.getElementById('sliderDots');
+      let currentSlide = 0;
+      let sliderTimer;
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.className = 'dot' + (index === 0 ? ' active' : '');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', 'رفتن به اسلاید ' + (index + 1));
+        dot.addEventListener('click', () => showSlide(index));
+        dotsWrap.appendChild(dot);
+      });
+      const dots = [...dotsWrap.children];
+      function showSlide(index) {
+        currentSlide = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
+        restartSlider();
+      }
+      function restartSlider() {
+        clearInterval(sliderTimer);
+        sliderTimer = setInterval(() => showSlide(currentSlide + 1), 6000);
+      }
+      document.getElementById('prevSlide').addEventListener('click', () => showSlide(currentSlide - 1));
+      document.getElementById('nextSlide').addEventListener('click', () => showSlide(currentSlide + 1));
+      restartSlider();
+
+      const tabs = [...document.querySelectorAll('.tab')];
+      const cards = [...document.querySelectorAll('.post-card')];
+      function selectTab(category) {
+        tabs.forEach(tab => {
+          const active = tab.dataset.tab === category;
+          tab.classList.toggle('active', active);
+          tab.setAttribute('aria-selected', String(active));
+        });
+        cards.forEach(card => {
+          card.style.display = category === 'all' || card.dataset.category === category ? '' : 'none';
+        });
+      }
+      tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab.dataset.tab)));
+
+      document.getElementById('searchPanel').addEventListener('submit', event => {
+        event.preventDefault();
+        const query = document.getElementById('searchInput').value.trim().toLocaleLowerCase('fa');
+        selectTab('all');
+        cards.forEach(card => {
+          const matches = !query || card.textContent.toLocaleLowerCase('fa').includes(query);
+          card.style.display = matches ? '' : 'none';
+        });
+        document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
+        searchPanel.classList.remove('open');
+      });
+    })();
+  </script>
+</body>
+</html>
