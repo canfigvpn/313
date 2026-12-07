@@ -3,274 +3,673 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#16834a">
-  <title>مرتجی ۳۱۳ | خانه</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#159447">
+  <title>مرتجی ۳۱۳</title>
   <style>
-    :root{--green:#16834a;--green-dark:#106b3a;--bg:#fff;--surface:#f5f7f5;--text:#171b18;--muted:#69736c;--line:#e4e9e5;--shadow:0 12px 35px rgba(20,50,30,.08)}
-    [data-theme="dark"]{--bg:#101311;--surface:#191e1a;--text:#f4f7f4;--muted:#a3ada5;--line:#2b332d;--shadow:0 12px 35px rgba(0,0,0,.24)}
-    *{box-sizing:border-box}
-    html{scroll-behavior:smooth}
-    body{margin:0;background:var(--bg);color:var(--text);font-family:"Vazirmatn",sans-serif;transition:background .35s,color .35s}
-    button,a{font:inherit}
-    button{cursor:pointer}
-    a{color:inherit;text-decoration:none}
-    .wrap{width:min(1120px,calc(100% - 32px));margin-inline:auto}
-    .site-header{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);transition:background .35s,border-color .35s}
-    .header-inner{height:76px;display:grid;grid-template-columns:1fr auto 1fr;grid-template-areas:"left brand right";align-items:center;gap:16px;direction:ltr}
-    .header-inner>.header-actions:first-child{grid-area:right;justify-content:flex-end;direction:rtl}
-    .header-inner>.brand{grid-area:brand;direction:rtl}
-    .header-inner>.header-actions.end{grid-area:left;justify-content:flex-start;direction:rtl}
-    .brand{font-size:23px;font-weight:800;letter-spacing:-.7px;white-space:nowrap}
-    .brand span{color:var(--green)}
-    .header-actions{display:flex;align-items:center;gap:8px}
-    .header-actions.end{justify-content:flex-start}
-    .icon-btn{width:42px;height:42px;border:1px solid var(--line);border-radius:13px;background:var(--surface);color:var(--text);display:grid;place-items:center;transition:background .2s,border-color .2s,transform .2s}
-    .icon-btn:hover{border-color:var(--green);transform:translateY(-1px)}
-    .icon-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .split-actions{display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)}
-    .split-actions .icon-btn{border:0;border-radius:0;background:transparent}
-    .split-actions .divider{height:24px;width:1px;background:var(--line)}
-    .menu-panel{display:none;border-top:1px solid var(--line);padding:14px 0 18px}
-    .menu-panel.open{display:block;animation:fadeIn .25s ease both}
-    #searchPanel{display:none}
-    #searchPanel.open{display:block;animation:fadeIn .25s ease both}
-    .menu-links{display:flex;flex-wrap:wrap;gap:10px}
-    .menu-links a{padding:9px 15px;border-radius:10px;background:var(--surface);color:var(--text);font-weight:600}
-    .menu-links a:hover{color:var(--green)}
-    main{padding-bottom:64px}
-    .hero{padding-top:28px}
-    .section-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:16px}
-    .section-heading h1,.section-heading h2{margin:0;font-size:clamp(20px,3vw,27px);font-weight:800}
-    .section-heading p{margin:5px 0 0;color:var(--muted);font-size:14px}
-    .slider{position:relative;overflow:hidden;border-radius:24px;background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow)}
-    .slides{position:relative;min-height:clamp(300px,44vw,470px)}
-    .slide{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr;opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .55s ease,transform .55s ease,visibility .55s}
-    .slide.active{opacity:1;visibility:visible;transform:translateY(0);z-index:1}
-    .slide-image{min-height:300px;overflow:hidden;background:#dfe9e1}
-    .slide-image img{width:100%;height:100%;min-height:300px;object-fit:cover;display:block}
-    .slide-copy{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(22px,5vw,58px)}
-    .eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-size:13px;font-weight:800;margin-bottom:15px}
-    .eyebrow:before{content:"";width:22px;height:2px;background:var(--green);border-radius:3px}
-    .slide-copy h2{font-size:clamp(24px,4vw,42px);line-height:1.5;margin:0 0 12px;font-weight:800}
-    .slide-copy p{font-size:15px;line-height:2;color:var(--muted);margin:0 0 24px;max-width:520px}
-    .primary-btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;background:var(--green);color:#fff;border:0;border-radius:12px;padding:12px 20px;font-weight:700;transition:background .2s,transform .2s}
-    .primary-btn:hover{background:var(--green-dark);transform:translateY(-2px)}
-    .primary-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .slider-controls{position:absolute;z-index:3;bottom:18px;left:20px;display:flex;align-items:center;gap:8px}
-    .slider-arrow{width:38px;height:38px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--text);display:grid;place-items:center}
-    .slider-arrow svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-    .dots{display:flex;gap:6px;margin-inline:6px}
-    .dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:var(--muted);opacity:.35;transition:width .3s,opacity .3s,background .3s}
-    .dot.active{width:25px;opacity:1;background:var(--green)}
-    .content-section{padding-top:54px}
-    .tabs{display:flex;align-items:center;gap:7px;flex-wrap:wrap;padding:5px;background:var(--surface);border:1px solid var(--line);border-radius:15px}
-    .tab{position:relative;border:0;background:transparent;color:var(--muted);padding:10px 17px;border-radius:10px;font-weight:700;transition:color .25s,background .25s}
-    .tab.active{background:var(--green);color:#fff;animation:tabPop .28s ease both}
-    .tab-panels{margin-top:22px}
-    .tab-panel{display:none}
-    .tab-panel.active{display:block;animation:fadeIn .4s ease both}
-    .posts-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .post-card{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:19px;overflow:hidden;transition:transform .25s,border-color .25s,box-shadow .25s}
-    .post-card:hover{transform:translateY(-5px);border-color:rgba(22,131,74,.45);box-shadow:var(--shadow)}
-    .post-image{aspect-ratio:16/10;overflow:hidden;background:#dfe9e1}
-    .post-image img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s}
-    .post-card:hover .post-image img{transform:scale(1.04)}
-    .post-body{padding:20px}
-    .post-meta{display:flex;align-items:center;gap:9px;color:var(--green);font-size:12px;font-weight:700;margin-bottom:10px}
-    .post-body h3{font-size:19px;line-height:1.7;margin:0 0 9px;font-weight:800}
-    .post-body p{font-size:14px;line-height:1.9;color:var(--muted);margin:0 0 17px}
-    .read-more{display:inline-flex;align-items:center;gap:8px;color:var(--green);font-weight:800;font-size:14px}
-    .read-more svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
-    .read-more:hover svg{transform:translateX(-4px)}
-    .site-footer{border-top:1px solid var(--line);padding:25px 0;color:var(--muted);font-size:13px;text-align:center}
-    @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-    @keyframes tabPop{0%{transform:scale(.96)}100%{transform:scale(1)}}
-    @media(max-width:800px){.posts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.slide-copy{padding:24px}.slide-copy h2{font-size:27px}.slide-copy p{font-size:14px}.slides{min-height:360px}}
-    @media(max-width:560px){.wrap{width:min(100% - 24px,1120px)}.header-inner{height:66px;gap:8px}.brand{font-size:19px}.icon-btn{width:38px;height:38px;border-radius:11px}.hero{padding-top:20px}.slider{border-radius:18px}.slides{min-height:0}.slide{position:relative;display:none;grid-template-columns:1fr;transform:none}.slide.active{display:grid}.slide-image,.slide-image img{height:205px;min-height:0}.slide-copy{padding:21px 20px 76px}.slide-copy h2{font-size:24px}.slide-copy p{margin-bottom:18px}.slider-controls{bottom:16px;left:15px}.content-section{padding-top:38px}.section-heading{align-items:flex-start;flex-direction:column}.tabs{width:100%;overflow:auto;flex-wrap:nowrap}.tab{white-space:nowrap;padding:9px 13px}.posts-grid{grid-template-columns:1fr;gap:16px}.post-card{display:grid;grid-template-columns:118px 1fr}.post-image{aspect-ratio:auto;min-height:100%}.post-body{padding:14px}.post-body h3{font-size:16px}.post-body p{font-size:13px;line-height:1.75;margin-bottom:12px}.post-meta{margin-bottom:6px}.post-image img{height:100%}}
-    @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
+    :root {
+      color-scheme: light;
+      --green: #159447;
+      --green-dark: #0e7837;
+      --page: #ffffff;
+      --surface: #f5f7f5;
+      --surface-2: #edf1ed;
+      --text: #171b18;
+      --muted: #68716b;
+      --line: #e1e7e2;
+      --shadow: 0 10px 28px rgba(18, 45, 28, .07);
+      --radius: 20px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
+
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #101311;
+      --surface: #191e1a;
+      --surface-2: #222923;
+      --text: #f4f7f4;
+      --muted: #a4afa7;
+      --line: #303a32;
+      --shadow: 0 12px 30px rgba(0, 0, 0, .22);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 300px;
+      background: var(--page);
+      color: var(--text);
+      font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+      transition: background-color .35s ease, color .35s ease;
+    }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    a { color: inherit; text-decoration: none; }
+    .site-shell { width: min(100% - 32px, 1120px); margin-inline: auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--page);
+      border-bottom: 1px solid var(--line);
+      transition: background-color .35s ease, border-color .35s ease;
+    }
+    .header-inner {
+      min-height: 76px;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 16px;
+    }
+    .header-left { display: flex; align-items: center; justify-content: flex-start; }
+    .header-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--surface);
+    }
+    .icon-button {
+      width: 44px;
+      height: 44px;
+      border: 0;
+      background: transparent;
+      color: var(--text);
+      display: inline-grid;
+      place-items: center;
+      transition: background .22s ease, color .22s ease, transform .22s ease;
+    }
+    .icon-button:hover { background: var(--surface-2); color: var(--green); }
+    .icon-button:active { transform: scale(.93); }
+    .action-divider { width: 1px; height: 24px; background: var(--line); }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      font-size: clamp(17px, 2.2vw, 22px);
+      font-weight: 900;
+      letter-spacing: -.5px;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      background: var(--green);
+      font-size: 15px;
+      font-weight: 900;
+    }
+    .menu-button {
+      width: 44px;
+      height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      background: var(--surface);
+      color: var(--text);
+      transition: background .25s ease, transform .25s ease;
+    }
+    .menu-button:hover { background: var(--surface-2); }
+    .menu-button:active { transform: scale(.94); }
+    .menu-lines { display: grid; gap: 5px; }
+    .menu-lines span {
+      width: 19px;
+      height: 2px;
+      border-radius: 3px;
+      background: currentColor;
+      transition: width .25s var(--ease), transform .25s var(--ease);
+    }
+    .menu-button[aria-expanded="true"] .menu-lines span:nth-child(2) { width: 13px; }
+    .menu-button[aria-expanded="true"] .menu-lines span:nth-child(3) { width: 16px; }
+    .menu-panel {
+      position: absolute;
+      top: calc(100% + 8px);
+      right: max(16px, calc((100% - 1120px) / 2));
+      width: min(280px, calc(100vw - 32px));
+      padding: 10px;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background: var(--page);
+      box-shadow: var(--shadow);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-8px);
+      transition: opacity .22s ease, transform .22s var(--ease), visibility .22s;
+    }
+    .menu-panel.open { opacity: 1; visibility: visible; transform: translateY(0); }
+    .menu-panel a {
+      display: block;
+      padding: 13px 14px;
+      border-radius: 11px;
+      color: var(--text);
+      transition: background .2s ease, color .2s ease;
+    }
+    .menu-panel a:hover { background: var(--surface); color: var(--green); }
+
+    .search-panel {
+      display: none;
+      padding: 14px 0 16px;
+      border-top: 1px solid var(--line);
+      background: var(--page);
+    }
+    .search-panel.open { display: block; }
+    .search-form { display: flex; gap: 10px; }
+    .search-input {
+      width: 100%; min-width: 0; height: 46px; padding: 0 15px;
+      border: 1px solid var(--line); border-radius: 12px;
+      outline: none; background: var(--surface); color: var(--text);
+    }
+    .search-input:focus { border-color: var(--green); }
+    .search-submit {
+      flex: 0 0 auto; padding: 0 18px; border: 0; border-radius: 12px;
+      background: var(--green); color: #fff; font-weight: 800;
+    }
+    .search-status { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
+
+    /* Hero slider */
+    main { padding-bottom: 56px; }
+    .hero-section { padding-top: 28px; }
+    .slider {
+      position: relative;
+      overflow: hidden;
+      min-height: clamp(280px, 43vw, 470px);
+      border-radius: 26px;
+      background: var(--surface);
+      isolation: isolate;
+    }
+    .slides { position: absolute; inset: 0; }
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-items: end;
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .75s ease, visibility .75s ease;
+    }
+    .slide.active { opacity: 1; visibility: visible; }
+    .slide img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: -2;
+      transform: scale(1.035);
+      transition: transform 7s linear;
+    }
+    .slide.active img { transform: scale(1); }
+    .slide::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(0deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.38) 46%, rgba(0,0,0,.04) 100%);
+    }
+    .slide-content {
+      width: min(760px, 100%);
+      padding: clamp(24px, 5vw, 58px);
+      color: #fff;
+      transform: translateY(16px);
+      opacity: 0;
+      transition: opacity .65s ease .12s, transform .65s var(--ease) .12s;
+    }
+    .slide.active .slide-content { transform: translateY(0); opacity: 1; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #d7ffe4;
+    }
+    .eyebrow::before {
+      content: "";
+      width: 22px;
+      height: 3px;
+      border-radius: 4px;
+      background: #45d477;
+    }
+    .slide h1, .slide h2 {
+      margin: 0 0 12px;
+      max-width: 680px;
+      font-size: clamp(24px, 4.2vw, 44px);
+      line-height: 1.45;
+      font-weight: 900;
+    }
+    .slide p {
+      max-width: 620px;
+      margin: 0;
+      color: rgba(255,255,255,.84);
+      font-size: clamp(13px, 1.5vw, 16px);
+      line-height: 2;
+    }
+    .slider-controls {
+      position: absolute;
+      z-index: 5;
+      left: clamp(18px, 3vw, 32px);
+      bottom: clamp(18px, 3vw, 30px);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .slider-arrow {
+      width: 38px;
+      height: 38px;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 50%;
+      color: #fff;
+      background: rgba(0,0,0,.18);
+      display: grid;
+      place-items: center;
+      backdrop-filter: blur(6px);
+      transition: background .2s ease, transform .2s ease;
+    }
+    .slider-arrow:hover { background: var(--green); transform: scale(1.05); }
+    .slider-dots { display: flex; align-items: center; gap: 6px; }
+    .slider-dot {
+      width: 7px;
+      height: 7px;
+      padding: 0;
+      border: 0;
+      border-radius: 99px;
+      background: rgba(255,255,255,.55);
+      transition: width .3s var(--ease), background .3s ease;
+    }
+    .slider-dot.active { width: 23px; background: #fff; }
+
+    /* Posts */
+    .posts-section { padding-top: 46px; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+    .section-heading h2 {
+      margin: 0;
+      font-size: clamp(21px, 3vw, 28px);
+      font-weight: 900;
+    }
+    .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .section-accent { width: 42px; height: 4px; margin-top: 13px; border-radius: 4px; background: var(--green); }
+    .posts-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+    .post-card {
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--page);
+      box-shadow: 0 2px 0 rgba(0,0,0,0);
+      transition: transform .35s var(--ease), box-shadow .35s ease, border-color .35s ease, background .35s ease;
+      animation: cardFade .65s both;
+    }
+    .post-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--green) 35%, var(--line)); }
+    .post-image-wrap { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); }
+    .post-image { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s var(--ease); }
+    .post-card:hover .post-image { transform: scale(1.045); }
+    .post-body { padding: 20px; }
+    .post-category { color: var(--green); font-size: 12px; font-weight: 800; }
+    .post-title { margin: 9px 0 10px; font-size: 18px; line-height: 1.7; font-weight: 900; }
+    .post-description { min-height: 76px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
+    .read-more {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 42px;
+      margin-top: 18px;
+      padding: 0 16px;
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      background: var(--green);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 800;
+      transition: background .22s ease, border-color .22s ease, transform .22s ease;
+    }
+    .read-more:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-2px); }
+    .read-more:active { transform: scale(.97); }
+    .read-more svg { width: 15px; height: 15px; }
+    .load-more-wrap { display: flex; justify-content: center; padding-top: 28px; }
+    .load-more {
+      min-height: 46px;
+      padding: 0 24px;
+      border: 1px solid var(--line);
+      border-radius: 13px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 800;
+      transition: background .2s ease, color .2s ease, transform .2s ease;
+    }
+    .load-more:hover { background: var(--green); border-color: var(--green); color: #fff; }
+    .load-more:active { transform: scale(.97); }
+    .site-footer { padding: 24px 0 34px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: 13px; }
+
+    @keyframes cardFade {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (min-width: 1280px) {
+      .site-shell { width: min(100% - 48px, 1120px); }
+    }
+    @media (max-width: 900px) {
+      .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+      .post-description { min-height: 0; }
+      .slider-controls { bottom: 18px; }
+    }
+    @media (max-width: 560px) {
+      .site-shell { width: calc(100% - 24px); }
+      .header-inner { min-height: 64px; gap: 8px; }
+      .icon-button, .menu-button { width: 40px; height: 40px; }
+      .brand { gap: 7px; font-size: 16px; }
+      .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 13px; }
+      .hero-section { padding-top: 14px; }
+      .slider { min-height: 390px; border-radius: 19px; }
+      .slide-content { padding: 24px 20px 82px; }
+      .slide h1, .slide h2 { font-size: 26px; }
+      .slide p { font-size: 13px; }
+      .slider-controls { left: 18px; bottom: 18px; }
+      .posts-section { padding-top: 32px; }
+      .section-heading { align-items: start; margin-bottom: 17px; }
+      .posts-grid { grid-template-columns: 1fr; gap: 15px; }
+      .post-card { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: stretch; }
+      .post-image-wrap { aspect-ratio: auto; min-height: 100%; }
+      .post-body { padding: 14px; }
+      .post-title { margin: 6px 0; font-size: 15px; line-height: 1.6; }
+      .post-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; line-height: 1.8; }
+      .post-category { font-size: 11px; }
+      .read-more { min-height: 36px; margin-top: 12px; padding: 0 12px; font-size: 12px; }
+    }
+    @media (max-width: 360px) {
+      .site-shell { width: calc(100% - 16px); }
+      .header-inner { gap: 5px; }
+      .brand { font-size: 14px; }
+      .brand-mark { width: 27px; height: 27px; }
+      .icon-button, .menu-button { width: 36px; height: 36px; }
+      .slider { min-height: 365px; }
+      .slide-content { padding-inline: 16px; }
+      .slide h1, .slide h2 { font-size: 23px; }
+      .post-card { grid-template-columns: 34% minmax(0, 1fr); }
+      .post-body { padding: 11px; }
+      .post-title { font-size: 14px; }
+      .post-description { -webkit-line-clamp: 2; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
   </style>
 </head>
 <body>
   <header class="site-header">
-    <div class="wrap header-inner">
-      <div class="header-actions">
-        <button class="icon-btn" id="menuToggle" aria-label="باز کردن منو" aria-expanded="false">
-          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
-        </button>
-      </div>
-      <a class="brand" href="#" aria-label="مرتجی ۳۱۳">مرتجی <span>۳۱۳</span></a>
-      <div class="header-actions end">
-        <div class="split-actions">
-          <button class="icon-btn" id="searchToggle" aria-label="جستجو">
-            <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+    <div class="site-shell header-inner">
+      <div class="header-left">
+        <div class="header-actions" aria-label="ابزارها">
+          <button class="icon-button" id="searchButton" type="button" aria-label="جستجو" title="جستجو">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
           </button>
-          <span class="divider"></span>
-          <button class="icon-btn" id="themeToggle" aria-label="تغییر تم">
-            <svg id="themeIcon" viewBox="0 0 24 24"><path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/></svg>
+          <span class="action-divider" aria-hidden="true"></span>
+          <button class="icon-button" id="themeButton" type="button" aria-label="تغییر تم" title="تغییر تم">
+            <svg id="themeIcon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
+
+      <a class="brand" href="#" aria-label="مرتجی ۳۱۳، صفحه اصلی">
+        <span class="brand-mark">۳۱۳</span>
+        <span>مرتجی ۳۱۳</span>
+      </a>
+
+      <div style="display:flex;justify-content:flex-end;position:relative">
+        <button class="menu-button" id="menuButton" type="button" aria-label="باز کردن منو" aria-expanded="false" aria-controls="menuPanel">
+          <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
+        </button>
+      </div>
     </div>
-    <div class="menu-panel" id="menuPanel"><nav class="wrap menu-links"><a href="#posts">مطالب</a><a href="#featured">پست‌های ویژه</a><a href="#footer">درباره سایت</a></nav></div>
-    <form class="menu-panel" id="searchPanel" role="search"><div class="wrap" style="display:flex;gap:8px"><input id="searchInput" type="search" placeholder="عنوان مطلب را جستجو کنید..." style="flex:1;min-width:0;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface);color:var(--text);font:inherit"><button class="primary-btn" type="submit">جستجو</button></div></form>
+    <div class="search-panel" id="searchPanel" aria-hidden="true">
+      <div class="site-shell">
+        <form class="search-form" id="searchForm" role="search">
+          <input class="search-input" id="searchInput" type="search" placeholder="جستجو در مطالب..." aria-label="جستجو در مطالب">
+          <button class="search-submit" type="submit">جستجو</button>
+        </form>
+        <p class="search-status" id="searchStatus" aria-live="polite"></p>
+      </div>
+    </div>
+    <nav class="menu-panel" id="menuPanel" aria-label="منوی اصلی">
+      <a href="#top">خانه</a>
+      <a href="#posts">مطالب سایت</a>
+      <a href="#footer">درباره سایت</a>
+    </nav>
   </header>
-  <main class="wrap">
-    <section class="hero" id="featured">
-      <div class="section-heading"><div><h1>پست‌های ویژه</h1><p>مطالب منتخب و تازه سایت</p></div></div>
-      <div class="slider" aria-roledescription="اسلایدر">
-        <div class="slides" id="slides">
-          <article class="slide active">
-            <div class="slide-image"><img src="https://images.unsplash.com/photo-1519608487953-e999c86e7455?auto=format&fit=crop&w=1200&q=85" alt="آسمان شب و ستاره‌ها"></div>
-            <div class="slide-copy"><span class="eyebrow">پست منتخب</span><h2>عنوان پست ویژه اول</h2><p>توضیح کوتاه پست را اینجا قرار بده؛ متن معرفی در چند خط نمایش داده می‌شود و کاربر را به خواندن ادامه مطلب دعوت می‌کند.</p><a class="primary-btn" href="#">ادامه مطلب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+
+  <main id="top">
+    <section class="site-shell hero-section" aria-label="مطالب منتخب">
+      <div class="slider" id="slider">
+        <div class="slides">
+          <article class="slide active" aria-hidden="false">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" alt="چشم‌انداز طبیعت">
+            <div class="slide-content">
+              <span class="eyebrow">پیشنهاد سردبیر</span>
+              <h1>داستان‌هایی برای دیدن، خواندن و تجربه کردن</h1>
+              <p>مطالب منتخب سایت را اینجا قرار بده؛ هر اسلاید می‌تواند تصویر، عنوان و توضیح کوتاه یک پست باشد.</p>
+            </div>
           </article>
-          <article class="slide">
-            <div class="slide-image"><img src="https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=1200&q=85" alt="طلوع خورشید در طبیعت"></div>
-            <div class="slide-copy"><span class="eyebrow">تازه‌ترین مطلب</span><h2>عنوان پست ویژه دوم</h2><p>این بخش برای معرفی یکی دیگر از نوشته‌های مهم سایت است. عکس، عنوان، توضیح و نشانی ادامه مطلب را با محتوای خودت جایگزین کن.</p><a class="primary-btn" href="#">ادامه مطلب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <article class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1800&q=85" alt="کتاب باز روی میز">
+            <div class="slide-content">
+              <span class="eyebrow">مطالعه و ایده</span>
+              <h2>از یک صفحه تا یک دنیای تازه</h2>
+              <p>برای معرفی نوشته‌ها، تجربه‌ها و موضوع‌هایی که ارزش مکث کردن دارند.</p>
+            </div>
           </article>
-          <article class="slide">
-            <div class="slide-image"><img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=1200&q=85" alt="دریا و موج‌ها"></div>
-            <div class="slide-copy"><span class="eyebrow">پیشنهاد سردبیر</span><h2>عنوان پست ویژه سوم</h2><p>برای هر اسلاید می‌توانی تصویر و متن مستقل بگذاری. اسلایدها به‌صورت خودکار و با انیمیشن محو شدن جابه‌جا می‌شوند.</p><a class="primary-btn" href="#">ادامه مطلب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div>
+          <article class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85" alt="مسیر کوهستانی">
+            <div class="slide-content">
+              <span class="eyebrow">تازه‌های سایت</span>
+              <h2>همراه تازه‌ترین مطالب سایت باش</h2>
+              <p>اسلایدر به‌صورت خودکار جابه‌جا می‌شود و با دکمه‌ها هم می‌توانی اسلایدها را کنترل کنی.</p>
+            </div>
           </article>
         </div>
         <div class="slider-controls">
-          <button class="slider-arrow" id="prevSlide" aria-label="اسلاید قبلی"><svg viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button>
-          <button class="slider-arrow" id="nextSlide" aria-label="اسلاید بعدی"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6 6"/></svg></button>
-          <div class="dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
+          <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
+          <button class="slider-arrow" id="nextSlide" type="button" aria-label="اسلاید بعدی">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
         </div>
       </div>
     </section>
-    <section class="content-section" id="posts">
-      <div class="section-heading"><div><h2>مطالب سایت</h2><p>پست‌ها را بر اساس دسته‌بندی مرور کن</p></div></div>
-      <div class="tabs" role="tablist" aria-label="دسته‌بندی مطالب">
-        <button class="tab active" role="tab" aria-selected="true" data-tab="all">همه مطالب</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="theatre">تئاتر</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="cinema">سینما</button>
-        <button class="tab" role="tab" aria-selected="false" data-tab="review">نقد و بررسی</button>
-      </div>
-      <div class="tab-panels">
-        <div class="tab-panel active" role="tabpanel" data-panel="all">
-          <div class="posts-grid">
-            <article class="post-card" data-category="theatre"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80" alt="صحنه تئاتر"></a><div class="post-body"><div class="post-meta">تئاتر <span>•</span> ۵ دقیقه مطالعه</div><h3>عنوان مطلب اول سایت</h3><p>توضیح کوتاه مطلب اول؛ این متن خلاصه‌ای از محتوای پست است و می‌تواند در دو یا سه خط نمایش داده شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
-            <article class="post-card" data-category="cinema"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1489599849927-2ee91a1c87b6?auto=format&fit=crop&w=800&q=80" alt="فضای سینما"></a><div class="post-body"><div class="post-meta">سینما <span>•</span> ۴ دقیقه مطالعه</div><h3>عنوان مطلب دوم سایت</h3><p>توضیح کوتاه مطلب دوم را اینجا بنویس. تصویر، عنوان و توضیح هر کارت مستقل و قابل ویرایش است.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
-            <article class="post-card" data-category="review"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1507676184212-d03ab07a01bf?auto=format&fit=crop&w=800&q=80" alt="یادداشت و نقد"></a><div class="post-body"><div class="post-meta">نقد و بررسی <span>•</span> ۷ دقیقه مطالعه</div><h3>عنوان مطلب سوم سایت</h3><p>خلاصه‌ای کوتاه از نوشته را وارد کن تا بازدیدکننده قبل از باز کردن پست با موضوع آن آشنا شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
-            <article class="post-card" data-category="theatre"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1503095396549-807759245b35?auto=format&fit=crop&w=800&q=80" alt="نمایش روی صحنه"></a><div class="post-body"><div class="post-meta">تئاتر <span>•</span> ۳ دقیقه مطالعه</div><h3>عنوان مطلب چهارم سایت</h3><p>برای نمایش پست‌های بیشتر، همین ساختار کارت را کپی کن و اطلاعات مطلب جدید را در آن قرار بده.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
-            <article class="post-card" data-category="cinema"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=800&q=80" alt="سالن سینما"></a><div class="post-body"><div class="post-meta">سینما <span>•</span> ۶ دقیقه مطالعه</div><h3>عنوان مطلب پنجم سایت</h3><p>توضیح کوتاه این پست را با خلاصه واقعی مطلب جایگزین کن تا کارت آماده انتشار شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
-            <article class="post-card" data-category="review"><a class="post-image" href="#"><img src="https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=800&q=80" alt="اجرای هنری"></a><div class="post-body"><div class="post-meta">نقد و بررسی <span>•</span> ۸ دقیقه مطالعه</div><h3>عنوان مطلب ششم سایت</h3><p>متن معرفی را اینجا وارد کن. دکمه ادامه مطالب هم به لینک صفحه کامل پست متصل می‌شود.</p><a class="read-more" href="#">ادامه مطالب <svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></a></div></article>
-          </div>
+
+    <section class="site-shell posts-section" id="posts">
+      <div class="section-heading">
+        <div>
+          <h2>مطالب تازه</h2>
+          <p>آخرین نوشته‌ها و مطالب منتشرشده در سایت</p>
+          <div class="section-accent"></div>
         </div>
+      </div>
+
+      <div class="posts-grid">
+        <article class="post-card">
+          <div class="post-image-wrap"><img class="post-image" src="https://images.unsplash.com/photo-1489599849927-2ee91?auto=format&fit=crop&w=900&q=80" alt="تصویر مطلب" loading="lazy"></div>
+          <div class="post-body">
+            <span class="post-category">فرهنگ و هنر</span>
+            <h3 class="post-title">عنوان مطلب اول سایت</h3>
+            <p class="post-description">توضیح کوتاه مطلب را اینجا بنویس. این بخش برای معرفی موضوع و ترغیب مخاطب به خواندن ادامه مطلب است.</p>
+            <a class="read-more" href="#" aria-label="ادامه مطلب اول">ادامه مطالب <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-image-wrap"><img class="post-image" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80" alt="کتاب و مطالعه" loading="lazy"></div>
+          <div class="post-body">
+            <span class="post-category">کتاب و نوشته</span>
+            <h3 class="post-title">عنوان مطلب دوم سایت</h3>
+            <p class="post-description">توضیح مختصر این پست در این قسمت نمایش داده می‌شود. برای هر مطلب می‌توانی عکس، عنوان و متن جداگانه قرار بدهی.</p>
+            <a class="read-more" href="#" aria-label="ادامه مطلب دوم">ادامه مطالب <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-image-wrap"><img class="post-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="منظره طبیعی" loading="lazy"></div>
+          <div class="post-body">
+            <span class="post-category">یادداشت</span>
+            <h3 class="post-title">عنوان مطلب سوم سایت</h3>
+            <p class="post-description">این متن نمونه است و بعداً می‌توانی آن را با خلاصه پست واقعی جایگزین کنی. چیدمان کارت‌ها در گوشی و دسکتاپ خودکار تنظیم می‌شود.</p>
+            <a class="read-more" href="#" aria-label="ادامه مطلب سوم">ادامه مطالب <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <div class="load-more-wrap">
+        <button class="load-more" id="loadMore" type="button">نمایش مطالب بیشتر</button>
       </div>
     </section>
   </main>
-  <footer class="site-footer" id="footer"><div class="wrap">مرتجی ۳۱۳ — محتوای فرهنگی و هنری</div></footer>
+
+  <footer class="site-footer" id="footer">
+    <div class="site-shell">مرتجی ۳۱۳</div>
+  </footer>
+
   <script>
     (() => {
       const root = document.documentElement;
-      const themeToggle = document.getElementById('themeToggle');
+      const themeButton = document.getElementById('themeButton');
       const themeIcon = document.getElementById('themeIcon');
-      const savedTheme = localStorage.getItem('313-theme');
-      if (savedTheme === 'dark') root.dataset.theme = 'dark';
-      const updateThemeIcon = () => {
-        themeIcon.innerHTML = root.dataset.theme === 'dark'
-          ? '<circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"/>'
-          : '<path d="M20.5 15.2A8.5 8.5 0 0 1 8.8 3.5 8.5 8.5 0 1 0 20.5 15.2Z"/>';
-      };
-      updateThemeIcon();
-      themeToggle.addEventListener('click', () => {
-        root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
-        localStorage.setItem('313-theme', root.dataset.theme);
-        updateThemeIcon();
-      });
-
-      const menuToggle = document.getElementById('menuToggle');
+      const menuButton = document.getElementById('menuButton');
       const menuPanel = document.getElementById('menuPanel');
-      const searchToggle = document.getElementById('searchToggle');
-      const searchPanel = document.getElementById('searchPanel');
-      menuToggle.addEventListener('click', () => {
-        const open = menuPanel.classList.toggle('open');
-        menuToggle.setAttribute('aria-expanded', String(open));
-        searchPanel.classList.remove('open');
+      const slides = Array.from(document.querySelectorAll('.slide'));
+      const dotsWrap = document.getElementById('sliderDots');
+      const slider = document.getElementById('slider');
+      let activeIndex = 0;
+      let slideTimer;
+      const slideDelay = 6000;
+
+      function setTheme(theme) {
+        root.dataset.theme = theme;
+        const isDark = theme === 'dark';
+        themeIcon.innerHTML = isDark
+          ? '<circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.8"/><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>'
+          : '<path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.4 8.4 0 1 0 20.2 15.1Z" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>';
+        themeButton.setAttribute('aria-label', isDark ? 'فعال‌کردن تم روشن' : 'فعال‌کردن تم تاریک');
+        try { localStorage.setItem('313-theme', theme); } catch (_) {}
+      }
+
+      let savedTheme = 'light';
+      try { savedTheme = localStorage.getItem('313-theme') || 'light'; } catch (_) {}
+      setTheme(savedTheme === 'dark' ? 'dark' : 'light');
+      themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
+
+      menuButton.addEventListener('click', () => {
+        const isOpen = menuPanel.classList.toggle('open');
+        menuButton.setAttribute('aria-expanded', String(isOpen));
       });
-      searchToggle.addEventListener('click', () => {
-        const open = !searchPanel.classList.contains('open');
-        searchPanel.classList.toggle('open', open);
-        searchToggle.setAttribute('aria-expanded', String(open));
-        menuPanel.classList.remove('open');
-        menuToggle.setAttribute('aria-expanded', 'false');
-        if (open) document.getElementById('searchInput').focus();
+      menuPanel.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+          menuPanel.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', event => {
+        if (!menuPanel.contains(event.target) && !menuButton.contains(event.target)) {
+          menuPanel.classList.remove('open');
+          menuButton.setAttribute('aria-expanded', 'false');
+        }
       });
 
-      const slides = [...document.querySelectorAll('.slide')];
-      const dotsWrap = document.getElementById('sliderDots');
-      let currentSlide = 0;
-      let sliderTimer;
       slides.forEach((_, index) => {
         const dot = document.createElement('button');
-        dot.className = 'dot' + (index === 0 ? ' active' : '');
         dot.type = 'button';
-        dot.setAttribute('aria-label', 'رفتن به اسلاید ' + (index + 1));
-        dot.addEventListener('click', () => showSlide(index));
+        dot.className = 'slider-dot' + (index === 0 ? ' active' : '');
+        dot.setAttribute('aria-label', `رفتن به اسلاید ${index + 1}`);
+        dot.addEventListener('click', () => showSlide(index, true));
         dotsWrap.appendChild(dot);
       });
-      const dots = [...dotsWrap.children];
-      function showSlide(index) {
-        currentSlide = (index + slides.length) % slides.length;
-        slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
-        dots.forEach((dot, i) => dot.classList.toggle('active', i === currentSlide));
-        restartSlider();
-      }
-      function restartSlider() {
-        clearInterval(sliderTimer);
-        sliderTimer = setInterval(() => showSlide(currentSlide + 1), 6000);
-      }
-      document.getElementById('prevSlide').addEventListener('click', () => showSlide(currentSlide - 1));
-      document.getElementById('nextSlide').addEventListener('click', () => showSlide(currentSlide + 1));
-      restartSlider();
+      const dots = Array.from(dotsWrap.children);
 
-      const tabs = [...document.querySelectorAll('.tab')];
-      const cards = [...document.querySelectorAll('.post-card')];
-      function selectTab(category) {
-        tabs.forEach(tab => {
-          const active = tab.dataset.tab === category;
-          tab.classList.toggle('active', active);
-          tab.setAttribute('aria-selected', String(active));
+      function showSlide(index, resetTimer = false) {
+        activeIndex = (index + slides.length) % slides.length;
+        slides.forEach((slide, i) => {
+          const active = i === activeIndex;
+          slide.classList.toggle('active', active);
+          slide.setAttribute('aria-hidden', String(!active));
+          dots[i].classList.toggle('active', active);
         });
-        cards.forEach(card => {
-          card.style.display = category === 'all' || card.dataset.category === category ? '' : 'none';
-        });
+        if (resetTimer) restartTimer();
       }
-      tabs.forEach(tab => tab.addEventListener('click', () => selectTab(tab.dataset.tab)));
+      function nextSlide() { showSlide(activeIndex + 1); }
+      function prevSlide() { showSlide(activeIndex - 1, true); }
+      function restartTimer() {
+        clearInterval(slideTimer);
+        slideTimer = setInterval(nextSlide, slideDelay);
+      }
+      document.getElementById('nextSlide').addEventListener('click', () => showSlide(activeIndex + 1, true));
+      document.getElementById('prevSlide').addEventListener('click', prevSlide);
+      slider.addEventListener('mouseenter', () => clearInterval(slideTimer));
+      slider.addEventListener('mouseleave', restartTimer);
+      slider.addEventListener('focusin', () => clearInterval(slideTimer));
+      slider.addEventListener('focusout', restartTimer);
+      restartTimer();
 
+      const searchButton = document.getElementById('searchButton');
+      const searchPanel = document.getElementById('searchPanel');
       const searchInput = document.getElementById('searchInput');
-      const normalizeText = value => value.toLocaleLowerCase('fa').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\u200c\s]+/g, ' ').trim();
-      const searchStatus = document.createElement('p');
-      searchStatus.id = 'searchStatus';
-      searchStatus.setAttribute('role', 'status');
-      searchStatus.style.cssText = 'display:none;color:var(--muted);padding:16px 0;font-weight:600';
-      document.querySelector('.tab-panels').prepend(searchStatus);
-      document.getElementById('searchPanel').addEventListener('submit', event => {
-        event.preventDefault();
-        const query = normalizeText(searchInput.value);
-        selectTab('all');
+      const searchForm = document.getElementById('searchForm');
+      const searchStatus = document.getElementById('searchStatus');
+      const postCards = Array.from(document.querySelectorAll('.post-card'));
+      const normalizeSearch = value => value.toLocaleLowerCase('fa').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\\u200c\\s]+/g, ' ').trim();
+      function filterPosts() {
+        const query = normalizeSearch(searchInput.value);
         let count = 0;
-        cards.forEach(card => {
-          const matches = !query || normalizeText(card.textContent).includes(query);
-          card.style.display = matches ? '' : 'none';
-          if (matches) count++;
+        postCards.forEach(card => {
+          const match = !query || normalizeSearch(card.textContent).includes(query);
+          card.hidden = !match;
+          if (match) count++;
         });
-        searchStatus.textContent = query ? (count ? 'نتیجه جستجو: ' + count + ' مطلب' : 'مطلبی با این عنوان پیدا نشد. عبارت دیگری را امتحان کن.') : 'همه مطالب نمایش داده شدند.';
-        searchStatus.style.display = 'block';
-        document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
-        searchPanel.classList.remove('open');
-        searchToggle.setAttribute('aria-expanded', 'false');
-      });
-      searchInput.addEventListener('input', () => {
-        if (!searchInput.value.trim()) {
-          searchStatus.style.display = 'none';
-          cards.forEach(card => card.style.display = '');
+        searchStatus.textContent = query ? (count ? count + ' مطلب پیدا شد.' : 'مطلبی پیدا نشد.') : '';
+      }
+      searchButton.setAttribute('aria-expanded', 'false');
+      searchButton.addEventListener('click', () => {
+        const isOpen = searchPanel.classList.toggle('open');
+        searchPanel.setAttribute('aria-hidden', String(!isOpen));
+        searchButton.setAttribute('aria-expanded', String(isOpen));
+        if (isOpen) {
+          searchPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          searchInput.focus({ preventScroll: true });
+        } else {
+          searchInput.value = '';
+          filterPosts();
         }
+      });
+      searchForm.addEventListener('submit', event => {
+        event.preventDefault();
+        filterPosts();
+        document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
+      });
+      searchInput.addEventListener('input', filterPosts);
+      document.getElementById('loadMore').addEventListener('click', event => {
+        event.currentTarget.textContent = 'مطالب بیشتری به‌زودی اضافه می‌شود';
+        event.currentTarget.disabled = true;
+        event.currentTarget.style.opacity = '.7';
       });
     })();
   </script>
