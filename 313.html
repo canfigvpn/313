@@ -394,7 +394,28 @@
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
-  </style>
+  
+    /* Visual refinement: theater/culture identity */
+    :root { --green:#174b3b; --green-dark:#10382d; --page:#f7f3eb; --surface:#eee8dc; --surface-2:#e4dbcc; --text:#20231f; --muted:#6d6a61; --line:#ded5c7; --accent:#8d3f4a; --shadow:0 16px 42px rgba(40,31,20,.11); --radius:22px; }
+    html[data-theme="dark"] { --page:#141916; --surface:#1d2520; --surface-2:#29342d; --text:#f4f0e8; --muted:#b3b5aa; --line:#344038; --green:#7cb49a; --green-dark:#5c9b7c; --accent:#d58b94; --shadow:0 16px 42px rgba(0,0,0,.3); }
+    .header-inner { direction:ltr; } .header-left { justify-content:flex-start; } .brand { direction:rtl; }
+    .site-header { backdrop-filter:blur(16px); background:color-mix(in srgb,var(--page) 90%,transparent); }
+    .hero-section { padding-top:24px; } .slider { border-radius:28px; box-shadow:var(--shadow); }
+    .slide::after { background:linear-gradient(0deg,rgba(13,22,18,.91),rgba(13,22,18,.48) 48%,rgba(13,22,18,.08)); }
+    .eyebrow { color:#f0d7b0; } .eyebrow::before { background:var(--accent); }
+    .section-heading { padding:0 0 18px; border-bottom:1px solid var(--line); } .section-accent { background:var(--accent); width:54px; }
+    .post-card { border-radius:20px; box-shadow:0 5px 18px rgba(40,31,20,.04); }
+    .post-card:nth-child(3n+1) { border-top:3px solid var(--accent); } .post-card:nth-child(3n+2) { border-top:3px solid var(--green); } .post-card:nth-child(3n) { border-top:3px solid #b18b52; }
+    .post-category { color:var(--accent); } .read-more { background:var(--green); border-color:var(--green); }
+    .site-footer { margin-top:20px; background:var(--surface); }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; } .footer-note { color:var(--muted); }
+    .search-panel { display:none; padding:0 0 16px; } .search-panel.open { display:block; }
+    .search-form { display:flex; gap:10px; align-items:center; }
+    .search-input { width:100%; min-width:0; height:48px; padding:0 16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--text); outline:none; }
+    .search-input:focus { border-color:var(--green); box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent); }
+    .search-status { margin:9px 3px 0; color:var(--muted); font-size:13px; } .post-card[hidden] { display:none !important; }
+    @media(max-width:560px) { .header-inner { direction:ltr; } .site-footer { text-align:right; } .footer-inner { align-items:flex-start; flex-direction:column; gap:6px; } }
+</style>
 </head>
 <body>
   <header class="site-header">
@@ -421,6 +442,12 @@
           <span class="menu-lines" aria-hidden="true"><span></span><span></span><span></span></span>
         </button>
       </div>
+    </div>
+    <div class="site-shell search-panel" id="searchPanel" aria-hidden="true">
+      <form class="search-form" id="searchForm" role="search">
+        <input class="search-input" id="searchInput" type="search" placeholder="جستجو در عنوان و توضیحات مطالب..." aria-label="عبارت جستجو">
+      </form>
+      <p class="search-status" id="searchStatus" aria-live="polite"></p>
     </div>
     <nav class="menu-panel" id="menuPanel" aria-label="منوی اصلی">
       <a href="#top">خانه</a>
@@ -518,7 +545,7 @@
   </main>
 
   <footer class="site-footer" id="footer">
-    <div class="site-shell">مرتجی ۳۱۳</div>
+    <div class="site-shell footer-inner"><strong>مرتجی ۳۱۳</strong><span class="footer-note">روایت‌هایی از صحنه، فرهنگ و اندیشه</span></div>
   </footer>
 
   <script>
@@ -528,6 +555,11 @@
       const themeIcon = document.getElementById('themeIcon');
       const menuButton = document.getElementById('menuButton');
       const menuPanel = document.getElementById('menuPanel');
+      const searchPanel = document.getElementById('searchPanel');
+      const searchInput = document.getElementById('searchInput');
+      const searchStatus = document.getElementById('searchStatus');
+      const searchForm = document.getElementById('searchForm');
+      const postCards = Array.from(document.querySelectorAll('.post-card'));
       const slides = Array.from(document.querySelectorAll('.slide'));
       const dotsWrap = document.getElementById('sliderDots');
       const slider = document.getElementById('slider');
@@ -601,9 +633,29 @@
       slider.addEventListener('focusout', restartTimer);
       restartTimer();
 
+      function runSearch() {
+        const query = searchInput.value.trim().toLocaleLowerCase('fa');
+        let matches = 0;
+        postCards.forEach(card => {
+          const match = !query || card.innerText.toLocaleLowerCase('fa').includes(query);
+          card.hidden = !match;
+          if (match) matches++;
+        });
+        searchStatus.textContent = query ? (matches ? matches + ' مطلب پیدا شد' : 'مطلبی با این عبارت پیدا نشد') : '';
+      }
       document.getElementById('searchButton').addEventListener('click', () => {
-        document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
+        const isOpen = searchPanel.classList.toggle('open');
+        searchPanel.setAttribute('aria-hidden', String(!isOpen));
+        if (isOpen) {
+          document.getElementById('posts').scrollIntoView({behavior:'smooth',block:'start'});
+          setTimeout(() => searchInput.focus(), 250);
+        } else {
+          searchInput.value = '';
+          runSearch();
+        }
       });
+      searchInput.addEventListener('input', runSearch);
+      searchForm.addEventListener('submit', event => { event.preventDefault(); runSearch(); });
       document.getElementById('loadMore').addEventListener('click', event => {
         event.currentTarget.textContent = 'مطالب بیشتری به‌زودی اضافه می‌شود';
         event.currentTarget.disabled = true;
