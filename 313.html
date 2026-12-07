@@ -155,26 +155,6 @@
     }
     .menu-panel a:hover { background: var(--surface); color: var(--green); }
 
-    .search-panel {
-      display: none;
-      padding: 14px 0 16px;
-      border-top: 1px solid var(--line);
-      background: var(--page);
-    }
-    .search-panel.open { display: block; }
-    .search-form { display: flex; gap: 10px; }
-    .search-input {
-      width: 100%; min-width: 0; height: 46px; padding: 0 15px;
-      border: 1px solid var(--line); border-radius: 12px;
-      outline: none; background: var(--surface); color: var(--text);
-    }
-    .search-input:focus { border-color: var(--green); }
-    .search-submit {
-      flex: 0 0 auto; padding: 0 18px; border: 0; border-radius: 12px;
-      background: var(--green); color: #fff; font-weight: 800;
-    }
-    .search-status { margin: 10px 0 0; color: var(--muted); font-size: 13px; }
-
     /* Hero slider */
     main { padding-bottom: 56px; }
     .hero-section { padding-top: 28px; }
@@ -442,15 +422,6 @@
         </button>
       </div>
     </div>
-    <div class="search-panel" id="searchPanel" aria-hidden="true">
-      <div class="site-shell">
-        <form class="search-form" id="searchForm" role="search">
-          <input class="search-input" id="searchInput" type="search" placeholder="جستجو در مطالب..." aria-label="جستجو در مطالب">
-          <button class="search-submit" type="submit">جستجو</button>
-        </form>
-        <p class="search-status" id="searchStatus" aria-live="polite"></p>
-      </div>
-    </div>
     <nav class="menu-panel" id="menuPanel" aria-label="منوی اصلی">
       <a href="#top">خانه</a>
       <a href="#posts">مطالب سایت</a>
@@ -630,42 +601,9 @@
       slider.addEventListener('focusout', restartTimer);
       restartTimer();
 
-      const searchButton = document.getElementById('searchButton');
-      const searchPanel = document.getElementById('searchPanel');
-      const searchInput = document.getElementById('searchInput');
-      const searchForm = document.getElementById('searchForm');
-      const searchStatus = document.getElementById('searchStatus');
-      const postCards = Array.from(document.querySelectorAll('.post-card'));
-      const normalizeSearch = value => value.toLocaleLowerCase('fa').replace(/[يى]/g, 'ی').replace(/ك/g, 'ک').replace(/[\\u200c\\s]+/g, ' ').trim();
-      function filterPosts() {
-        const query = normalizeSearch(searchInput.value);
-        let count = 0;
-        postCards.forEach(card => {
-          const match = !query || normalizeSearch(card.textContent).includes(query);
-          card.hidden = !match;
-          if (match) count++;
-        });
-        searchStatus.textContent = query ? (count ? count + ' مطلب پیدا شد.' : 'مطلبی پیدا نشد.') : '';
-      }
-      searchButton.setAttribute('aria-expanded', 'false');
-      searchButton.addEventListener('click', () => {
-        const isOpen = searchPanel.classList.toggle('open');
-        searchPanel.setAttribute('aria-hidden', String(!isOpen));
-        searchButton.setAttribute('aria-expanded', String(isOpen));
-        if (isOpen) {
-          searchPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-          searchInput.focus({ preventScroll: true });
-        } else {
-          searchInput.value = '';
-          filterPosts();
-        }
-      });
-      searchForm.addEventListener('submit', event => {
-        event.preventDefault();
-        filterPosts();
+      document.getElementById('searchButton').addEventListener('click', () => {
         document.getElementById('posts').scrollIntoView({ behavior: 'smooth' });
       });
-      searchInput.addEventListener('input', filterPosts);
       document.getElementById('loadMore').addEventListener('click', event => {
         event.currentTarget.textContent = 'مطالب بیشتری به‌زودی اضافه می‌شود';
         event.currentTarget.disabled = true;
