@@ -471,36 +471,71 @@
     .search-status { margin:9px 3px 0; color:var(--muted); font-size:13px; } .post-card[hidden] { display:none !important; }
     @media(max-width:560px) { .header-inner { direction:ltr; } .site-footer { text-align:right; } .footer-inner { align-items:flex-start; flex-direction:column; gap:6px; } }
 
-    /* About section retained from the original index.html */
-    .about-section { padding-top: 30px; padding-bottom: 42px; }
-    .about-card {
-      padding: clamp(20px, 4vw, 42px);
-      border: 1px solid var(--line);
-      border-radius: 22px;
-      background: var(--surface);
-      box-shadow: var(--shadow);
+
+
+    /* Intro, social links, quick access and contact */
+    .intro-section { padding-top: 30px; }
+    .intro-panel {
+      position: relative; overflow: hidden; padding: clamp(30px,5vw,58px);
+      border: 1px solid var(--line); border-radius: 26px;
+      background: linear-gradient(135deg,var(--surface),var(--page));
+      box-shadow: var(--shadow); text-align: center;
     }
-    .about-wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 34px; align-items: start; }
-    .about-text h2 { margin: 0 0 18px; font-size: clamp(22px, 3vw, 30px); line-height: 1.5; font-weight: 900; }
-    .about-text h2 span { color: var(--green); }
-    .about-text p { margin: 0 0 14px; color: var(--muted); line-height: 2.15; font-size: 14px; }
-    .about-features { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 13px 18px; margin-top: 24px; }
-    .feature { display: flex; align-items: flex-start; gap: 9px; color: var(--text); font-size: 13px; line-height: 1.9; }
-    .feature i { color: var(--green); margin-top: 6px; flex: none; }
-    .contact-card { padding: 24px; border: 1px solid var(--line); border-radius: 18px; background: var(--page); }
-    .contact-card h3 { margin: 0 0 6px; font-size: 18px; font-weight: 900; }
-    .contact-card > p { margin: 0 0 20px; color: var(--muted); font-size: 13px; line-height: 1.9; }
-    .field { margin-bottom: 14px; }
-    .field label { display: block; margin-bottom: 7px; color: var(--muted); font-size: 12px; }
-    .input { display: block; width: 100%; min-height: 46px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 11px; outline: none; background: var(--surface); color: var(--text); font: inherit; font-size: 13px; }
-    .input:focus { border-color: var(--green); box-shadow: 0 0 0 3px rgba(21,148,71,.12); }
-    textarea.input { min-height: 110px; resize: vertical; }
-    .contact-submit { display: flex; align-items: center; justify-content: center; gap: 9px; width: 100%; min-height: 48px; padding: 10px 16px; border: 0; border-radius: 12px; background: var(--green); color: #fff; font: inherit; font-size: 14px; font-weight: 800; transition: background .2s ease, transform .2s ease; }
-    .contact-submit:hover { background: var(--green-dark); transform: translateY(-2px); }
-    @media (max-width: 760px) {
-      .about-wrap { grid-template-columns: 1fr; }
-      .about-features { grid-template-columns: 1fr; }
-      .contact-card { padding: 19px; }
+    .intro-panel::before,.intro-panel::after {
+      content:""; position:absolute; width:180px; height:180px; border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);
+      border-radius:50%; pointer-events:none;
+    }
+    .intro-panel::before { top:-115px; right:-70px; }
+    .intro-panel::after { bottom:-135px; left:-70px; }
+    .intro-kicker { display:inline-block; margin-bottom:12px; color:var(--accent); font-size:12px; font-weight:900; letter-spacing:.4px; }
+    .intro-panel h1 { margin:0 0 14px; font-size:clamp(25px,4vw,39px); font-weight:950; line-height:1.5; }
+    .intro-panel p { margin:0 auto; max-width:760px; color:var(--muted); font-size:clamp(14px,1.8vw,17px); line-height:2.2; }
+    .social-links { display:flex; justify-content:center; align-items:center; gap:12px; margin-top:26px; }
+    .social-link { width:48px; height:48px; display:grid; place-items:center; border:1px solid var(--line); border-radius:15px; background:var(--page); color:var(--text); transition:transform .22s ease,color .22s ease,border-color .22s ease,background .22s ease; }
+    .social-link svg { width:23px; height:23px; }
+    .social-link:hover { transform:translateY(-4px); color:var(--accent); border-color:var(--accent); background:var(--surface-2); }
+    .info-sections { display:grid; grid-template-columns:1fr 1fr; gap:20px; padding-top:22px; }
+    .info-card { min-width:0; padding:24px; border:1px solid var(--line); border-radius:22px; background:var(--page); box-shadow:var(--shadow); }
+    .info-heading { display:flex; align-items:center; gap:11px; margin-bottom:17px; }
+    .info-heading h2 { margin:0; font-size:19px; font-weight:900; }
+    .info-mark { width:5px; height:25px; border-radius:5px; background:var(--accent); }
+    .quick-links { display:grid; grid-template-columns:1fr 1fr; gap:9px; }
+    .quick-links a { min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:10px; padding:10px 12px; border:1px solid var(--line); border-radius:12px; background:var(--surface); font-size:13px; font-weight:750; transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease; }
+    .quick-links a:hover { color:var(--green); border-color:var(--green); transform:translateY(-2px); }
+    .quick-arrow { color:var(--accent); font-size:18px; }
+    .contact-list { display:grid; gap:13px; }
+    .contact-item { display:flex; align-items:flex-start; gap:12px; color:var(--muted); font-size:13px; line-height:1.9; overflow-wrap:anywhere; }
+    a.contact-item:hover { color:var(--green); }
+    .contact-icon { width:30px; height:30px; flex:none; display:grid; place-items:center; border-radius:10px; background:var(--surface); color:var(--accent); font-size:17px; }
+    /* Post card content and bottom actions */
+    .blogix-cover { position:relative; }
+    .blogix-cover img { display:block; }
+    .blogix-body { gap:12px; }
+    .blogix-content { display:block !important; color:var(--muted); font-size:14px; line-height:2.05; overflow-wrap:anywhere; }
+    .blogix-content p { margin:0 0 10px; }
+    .blogix-content img { max-width:100%; height:auto; }
+    .blogix-post-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:8px; }
+    .blogix-continue { width:auto; min-width:138px; min-height:43px; margin:0; }
+    .blogix-views { position:static; display:inline-flex; align-items:center; gap:7px; padding:8px 0; border-radius:0; background:transparent; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .blogix-views svg { width:17px; height:17px; }
+    @media(max-width:760px) {
+      .info-sections { grid-template-columns:1fr; }
+      .quick-links { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:560px) {
+      .intro-section { padding-top:16px; }
+      .intro-panel { padding:28px 18px; border-radius:19px; }
+      .intro-panel p { font-size:13px; }
+      .desktop-break { display:none; }
+      .social-links { gap:9px; margin-top:21px; }
+      .social-link { width:43px; height:43px; border-radius:13px; }
+      .info-card { padding:19px; }
+      .quick-links { grid-template-columns:1fr; }
+      .blogix-post { display:block; }
+      .blogix-cover { aspect-ratio:16/9; }
+      .blogix-body { padding:16px; }
+      .blogix-post-footer { flex-wrap:wrap; }
+      .blogix-continue { min-width:125px; }
     }
 
   </style>
@@ -540,57 +575,66 @@
     <nav class="menu-panel" id="menuPanel" aria-label="منوی اصلی">
       <a href="#top">خانه</a>
       <a href="#posts">مطالب سایت</a>
-      <a href="#footer">درباره سایت</a>
+      <a href="#contact">ارتباط با ما</a>
     </nav>
   </header>
 
   <main id="top">
-    <section class="about-section site-shell" id="about">
-  <div class="about-card">
-    <div class="about-wrap">
-      <div class="about-text">
-        <h2>درباره <span>مرتجی ۳۱۳</span></h2>
-        <p>
-          مرتجی ۳۱۳ یک مجموعه‌ی فرهنگی و هنری مستقل است که از سال ۱۳۸۶ فعالیت خود را
-          در حوزه تئاتر آغاز کرده. ما باور داریم تئاتر فقط یک اجرا نیست؛ یک تجربه‌ی
-          جمعی است که تماشاگر و بازیگر را در یک لحظه به هم پیوند می‌دهد.
-        </p>
-        <p>
-          امروز مرتجی ۳۱۳ میزبان ده‌ها اجرای نمایشی در سال است؛ از درام‌های مدرن
-          تا نمایش‌های کلاسیک و اجراهای کودک و نوجوان. در کنار صحنه، مجله فرهنگی ما
-          تلاش می‌کند پلی باشد میان هنرمندان و مخاطبان.
-        </p>
-        <div class="about-features">
-          <div class="feature"><i class="fa-solid fa-check" aria-hidden="true"></i> خرید آنلاین بلیت با انتخاب صندلی</div>
-          <div class="feature"><i class="fa-solid fa-check" aria-hidden="true"></i> نقد و معرفی تخصصی نمایش‌ها</div>
-          <div class="feature"><i class="fa-solid fa-check" aria-hidden="true"></i> مصاحبه با بازیگران و کارگردانان</div>
-          <div class="feature"><i class="fa-solid fa-check" aria-hidden="true"></i> کارگاه‌های بازیگری و نمایشنامه‌نویسی</div>
-          <div class="feature"><i class="fa-solid fa-check" aria-hidden="true"></i> آرشیو تصویری اجراهای گذشته</div>
-          <div class="feature"><i class="fa-solid fa-check" aria-hidden="true"></i> پشتیبانی ۲۴ ساعته تماشاگران</div>
+    <section class="intro-section site-shell" id="about">
+      <div class="intro-panel">
+        <span class="intro-kicker">خانه هنر و تئاتر</span>
+        <h1><-BlogTitle-></h1>
+        <p>مرتجی ۳۱۳ خانه ای برای تئاتر و هنرهای نمایشی جایی که<br class="desktop-break"> قصه ها روی صحنه زنده میشوند و تماشاگر بخشی از روایت میشود</p>
+        <div class="social-links" aria-label="شبکه‌های اجتماعی">
+          <a class="social-link instagram" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="اینستاگرام" title="اینستاگرام">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.6" cy="6.6" r="1.1" fill="currentColor"/></svg>
+          </a>
+          <a class="social-link youtube" href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="یوتیوب" title="یوتیوب">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 7.2a2.8 2.8 0 0 0-2-2C17.2 4.7 12 4.7 12 4.7s-5.2 0-7 .5a2.8 2.8 0 0 0-2 2A29 29 0 0 0 2.5 12 29 29 0 0 0 3 16.8a2.8 2.8 0 0 0 2 2c1.8.5 7 .5 7 .5s5.2 0 7-.5a2.8 2.8 0 0 0 2-2 29 29 0 0 0 .5-4.8 29 29 0 0 0-.5-4.8Z" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10 8.8 5 3.2-5 3.2V8.8Z" fill="currentColor"/></svg>
+          </a>
+          <a class="social-link bale" href="https://bale.ai/" target="_blank" rel="noopener noreferrer" aria-label="بله" title="بله">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2c-5 0-9 3.7-9 8.3 0 2.4 1.1 4.5 3 6v3.3l3.5-1.6c.8.2 1.6.3 2.5.3 5 0 9-3.7 9-8.3s-4-8-9-8Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M8 11.5h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          </a>
+          <a class="social-link eitaa" href="https://eitaa.com/" target="_blank" rel="noopener noreferrer" aria-label="ایتا" title="ایتا">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7.2a4.8 4.8 0 1 0 4.8 4.8V5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.8" cy="5.8" r="1.5" fill="currentColor"/></svg>
+          </a>
         </div>
       </div>
-      <div class="contact-card">
-        <h3>با ما در ارتباط باشید</h3>
-        <p>سوال، پیشنهاد یا درخواست همکاری دارید؟ برای ما بنویسید.</p>
-        <form id="contactForm">
-          <div class="field">
-            <label for="contactName">نام و نام خانوادگی</label>
-            <input class="input" id="contactName" type="text" placeholder="مثلاً سارا احمدی" required>
-          </div>
-          <div class="field">
-            <label for="contactPhone">شماره تماس</label>
-            <input class="input" id="contactPhone" type="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
-          </div>
-          <div class="field">
-            <label for="contactMessage">پیام شما</label>
-            <textarea class="input" id="contactMessage" placeholder="متن پیام خود را بنویسید..." required></textarea>
-          </div>
-          <button type="submit" class="contact-submit">ارسال پیام <i class="fa-solid fa-paper-plane" aria-hidden="true"></i></button>
-        </form>
+    </section>
+
+    <section class="site-shell info-sections">
+      <div class="info-card quick-card">
+        <div class="info-heading"><span class="info-mark"></span><h2>دسترسی سریع</h2></div>
+        <nav class="quick-links" aria-label="دسترسی سریع">
+          <a href="#posts"><span>خرید بلیت</span><span class="quick-arrow">←</span></a>
+          <a href="#posts"><span>اجراهای جدید</span><span class="quick-arrow">←</span></a>
+          <a href="#posts"><span>آرشیو اجراها</span><span class="quick-arrow">←</span></a>
+          <a href="#posts"><span>مجله فرهنگی</span><span class="quick-arrow">←</span></a>
+          <a href="#footer"><span>سالن های نمایش</span><span class="quick-arrow">←</span></a>
+        </nav>
       </div>
-    </div>
-  </div>
-</section>
+      <div class="info-card contact-info-card" id="contact">
+        <div class="info-heading"><span class="info-mark"></span><h2>ارتباط با ما</h2></div>
+        <div class="contact-list">
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">⌖</span>
+            <span>تهران خیابان شریعتی پلاک ۳۱۳، خانه ی هنر مرتجی</span>
+          </div>
+          <a class="contact-item" href="tel:02188776655">
+            <span class="contact-icon" aria-hidden="true">☎</span>
+            <span>۰۲۱-۸۸۷۷۶۶۵۵</span>
+          </a>
+          <a class="contact-item" href="mailto:info@mortaja313.ir">
+            <span class="contact-icon" aria-hidden="true">✉</span>
+            <span>info@mortaja313.ir</span>
+          </a>
+          <div class="contact-item">
+            <span class="contact-icon" aria-hidden="true">◷</span>
+            <span>هر روز از ۱۰ تا ۲۲</span>
+          </div>
+        </div>
+      </div>
+    </section>
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
         <div class="slides">
@@ -643,17 +687,23 @@
       <div class="posts-grid">
         <BLOGIX>
           <article class="blogix-post post-card">
-            <PostCover>
-              <div class="blogix-cover">
-                <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy">
-              </div>
-            </PostCover>
+            <div class="blogix-cover">
+              <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy"
+                onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 800 450%22%3E%3Crect width=%22800%22 height=%22450%22 fill=%22%23174b3b%22/%3E%3Ccircle cx=%22400%22 cy=%22225%22 r=%22128%22 fill=%22none%22 stroke=%22%23d8bd91%22 stroke-width=%224%22/%3E%3Ctext x=%22400%22 y=%22248%22 text-anchor=%22middle%22 font-size=%2290%22 font-family=%22Arial%22 font-weight=%22bold%22 fill=%22%23f7f3eb%22%3E313%3C/text%3E%3C/svg%3E'">
+            </div>
             <div class="blogix-body">
               <h3 class="blogix-title"><-PostTitle-></h3>
-              <a class="blogix-continue" href="<-PostLink->" title="ادامه مطلب: <-PostTitle->">
-                <span>ادامه مطلب</span>
-                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              </a>
+              <div class="blogix-content"><-PostContent-></div>
+              <div class="blogix-post-footer">
+                <a class="blogix-continue" href="<-PostLink->" title="ادامه مطالب: <-PostTitle->">
+                  <span>ادامه مطالب</span>
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </a>
+                <span class="blogix-views" aria-label="تعداد بازدید">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.7"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.7"/></svg>
+                  <span>بازدید:</span><strong><-PostVisitCount-></strong>
+                </span>
+              </div>
             </div>
           </article>
         </BLOGIX>
