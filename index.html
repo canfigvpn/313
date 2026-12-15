@@ -202,15 +202,11 @@
       width: min(760px, 100%);
       padding: clamp(24px, 5vw, 58px);
       color: #fff;
-      padding-bottom: 104px;
       transform: translateY(16px);
       opacity: 0;
       transition: opacity .65s ease .12s, transform .65s var(--ease) .12s;
     }
     .slide.active .slide-content { transform: translateY(0); opacity: 1; }
-    .slide-view { position:absolute; left:clamp(20px,4vw,48px); bottom:clamp(20px,3vw,32px); z-index:4; display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:42px; padding:0 18px; border:1px solid rgba(255,255,255,.55); border-radius:12px; background:var(--accent); color:#fff; font-size:13px; font-weight:900; box-shadow:0 8px 24px rgba(0,0,0,.2); transition:transform .2s ease,background .2s ease; }
-    .slide-view:hover { transform:translateY(-3px); background:var(--green); }
-    .slide-view svg { width:16px; height:16px; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -240,16 +236,11 @@
       color: rgba(255,255,255,.84);
       font-size: clamp(13px, 1.5vw, 16px);
       line-height: 2;
-      display: -webkit-box;
-      -webkit-line-clamp: 3;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
     }
     .slider-controls {
       position: absolute;
       z-index: 5;
-      right: clamp(18px, 3vw, 32px);
-      left: auto;
+      left: clamp(18px, 3vw, 32px);
       bottom: clamp(18px, 3vw, 30px);
       display: flex;
       align-items: center;
@@ -387,11 +378,10 @@
       .brand-mark { width: 30px; height: 30px; border-radius: 9px; font-size: 13px; }
       .hero-section { padding-top: 14px; }
       .slider { min-height: 390px; border-radius: 19px; }
-      .slide-content { padding: 24px 20px 104px; }
-      .slide-view { left:18px; bottom:18px; min-height:38px; }
+      .slide-content { padding: 24px 20px 82px; }
       .slide h1, .slide h2 { font-size: 26px; }
       .slide p { font-size: 13px; }
-      .slider-controls { right: 18px; left: auto; bottom: 18px; }
+      .slider-controls { left: 18px; bottom: 18px; }
       .posts-section { padding-top: 32px; }
       .section-heading { align-items: start; margin-bottom: 17px; }
       .posts-grid { grid-template-columns: 1fr; gap: 15px; }
@@ -464,7 +454,6 @@
     .blogix-profile h3 { margin-top:0; }
     .blogix-copyright { color:var(--muted); font-size:12px; margin-top:12px; }
     .blogix-comments { margin-top:18px; }
-    #siteMainImage { display:none !important; }
     @media(max-width:560px) { .blogix-pagination,.blogix-stats { grid-template-columns:1fr; } .blogix-body { padding:14px; } }
     .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; } .footer-note { color:var(--muted); }
     .search-panel { display:none; padding:0 0 16px; } .search-panel.open { display:block; }
@@ -514,19 +503,42 @@
     </nav>
   </header>
 
-  <BlogPhoto><img id="siteMainImage" src="<-BlogPhotoLink->" alt="تصویر اصلی سایت" aria-hidden="true"></BlogPhoto>
-
   <main id="top">
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
-        <div class="slides" id="slidesContainer"></div>
+        <div class="slides">
+          <article class="slide active" aria-hidden="false">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" alt="چشم‌انداز طبیعت">
+            <div class="slide-content">
+              <span class="eyebrow">پیشنهاد سردبیر</span>
+              <h1>داستان‌هایی برای دیدن، خواندن و تجربه کردن</h1>
+              <p>مطالب منتخب سایت را اینجا قرار بده؛ هر اسلاید می‌تواند تصویر، عنوان و توضیح کوتاه یک پست باشد.</p>
+            </div>
+          </article>
+          <article class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1800&q=85" alt="کتاب باز روی میز">
+            <div class="slide-content">
+              <span class="eyebrow">مطالعه و ایده</span>
+              <h2>از یک صفحه تا یک دنیای تازه</h2>
+              <p>برای معرفی نوشته‌ها، تجربه‌ها و موضوع‌هایی که ارزش مکث کردن دارند.</p>
+            </div>
+          </article>
+          <article class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85" alt="مسیر کوهستانی">
+            <div class="slide-content">
+              <span class="eyebrow">تازه‌های سایت</span>
+              <h2>همراه تازه‌ترین مطالب سایت باش</h2>
+              <p>اسلایدر به‌صورت خودکار جابه‌جا می‌شود و با دکمه‌ها هم می‌توانی اسلایدها را کنترل کنی.</p>
+            </div>
+          </article>
+        </div>
         <div class="slider-controls">
-          <button class="slider-arrow" id="nextSlide" type="button" aria-label="اسلاید بعدی">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
           <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
+          <button class="slider-arrow" id="nextSlide" type="button" aria-label="اسلاید بعدی">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
@@ -535,7 +547,9 @@
     <section class="site-shell posts-section" id="posts">
       <div class="section-heading">
         <div>
-          <h2>بروزترین مطالب منتشر شده</h2>
+          <h2>آخرین مطالب</h2>
+          <p>آخرین نوشته‌ها و مطالب منتشرشده در سایت</p>
+          <div class="section-accent"></div>
         </div>
       </div>
 
@@ -640,110 +654,12 @@
       const searchStatus = document.getElementById('searchStatus');
       const searchForm = document.getElementById('searchForm');
       const postCards = Array.from(document.querySelectorAll('.post-card'));
-      const slidesContainer = document.getElementById('slidesContainer');
-      let slides = [];
+      const slides = Array.from(document.querySelectorAll('.slide'));
       const dotsWrap = document.getElementById('sliderDots');
       const slider = document.getElementById('slider');
       let activeIndex = 0;
       let slideTimer;
       const slideDelay = 6000;
-      const builtInFallbackImage = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174b3b"/><stop offset="1" stop-color="#8d3f4a"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g)"/><circle cx="800" cy="380" r="190" fill="none" stroke="#f7f3eb" stroke-opacity=".22" stroke-width="5"/><text x="800" y="420" text-anchor="middle" fill="#f7f3eb" font-size="190" font-family="Tahoma,Arial" font-weight="bold">۳۱۳</text><text x="800" y="570" text-anchor="middle" fill="#f7f3eb" font-size="62" font-family="Tahoma,Arial">مرتجی ۳۱۳</text></svg>');
-      const siteMainImageElement = document.getElementById('siteMainImage');
-      const configuredSiteImage = siteMainImageElement ? siteMainImageElement.getAttribute('src') : '';
-      const siteFallbackImage = hasUsablePostImage(configuredSiteImage) ? configuredSiteImage : builtInFallbackImage;
-
-      function hasUsablePostImage(source) {
-        if (!source) return false;
-        const value = source.trim();
-        return !!value && value !== '#' && !/PostCoverUrl|undefined|null|about:blank/i.test(value);
-      }
-
-      function ensurePostFallbackImages() {
-        postCards.forEach(card => {
-          let cover = card.querySelector('.blogix-cover');
-          let image = cover ? cover.querySelector('img') : null;
-
-          if (!cover) {
-            cover = document.createElement('div');
-            cover.className = 'blogix-cover';
-            const body = card.querySelector('.blogix-body');
-            if (body) card.insertBefore(cover, body);
-            else card.prepend(cover);
-          }
-
-          if (!image) {
-            image = document.createElement('img');
-            image.alt = card.querySelector('.blogix-title')?.textContent.trim() || 'مرتجی ۳۱۳';
-            image.loading = 'lazy';
-            cover.appendChild(image);
-          }
-
-          const source = image.getAttribute('src');
-          if (!hasUsablePostImage(source)) image.src = siteFallbackImage;
-          image.onerror = () => {
-            image.onerror = () => {
-              image.onerror = null;
-              image.src = builtInFallbackImage;
-            };
-            image.src = siteFallbackImage;
-          };
-        });
-      }
-
-      function buildPostSlides() {
-        postCards.slice(0, 3).forEach((card, index) => {
-          const titleLink = card.querySelector('.blogix-title a');
-          const title = titleLink ? titleLink.textContent.trim() : 'مشاهده مطلب';
-          const postUrl = titleLink ? titleLink.getAttribute('href') : '#posts';
-          const content = card.querySelector('.blogix-content');
-          const description = content ? content.textContent.replace(/\s+/g, ' ').trim() : '';
-          const cover = card.querySelector('.blogix-cover img');
-          const rawImage = cover ? cover.getAttribute('src') : '';
-          const imageUrl = hasUsablePostImage(rawImage) ? rawImage : siteFallbackImage;
-
-          const slide = document.createElement('article');
-          slide.className = 'slide' + (index === 0 ? ' active' : '');
-          slide.setAttribute('aria-hidden', String(index !== 0));
-
-          const image = document.createElement('img');
-          image.src = imageUrl;
-          image.alt = title;
-          image.loading = index === 0 ? 'eager' : 'lazy';
-          image.onerror = () => {
-            image.onerror = () => {
-              image.onerror = null;
-              image.src = builtInFallbackImage;
-            };
-            image.src = siteFallbackImage;
-          };
-
-          const contentBox = document.createElement('div');
-          contentBox.className = 'slide-content';
-
-          const eyebrow = document.createElement('span');
-          eyebrow.className = 'eyebrow';
-          eyebrow.textContent = 'آخرین مطالب منتشرشده';
-
-          const heading = document.createElement('h2');
-          heading.textContent = title;
-
-          const paragraph = document.createElement('p');
-          paragraph.textContent = description || 'برای مشاهده جزئیات این مطلب وارد صفحه آن شوید.';
-
-          const view = document.createElement('a');
-          view.className = 'slide-view';
-          view.href = postUrl || '#posts';
-          view.innerHTML = '<span>مشاهده</span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-
-          contentBox.append(eyebrow, heading, paragraph);
-          slide.append(image, contentBox, view);
-          slidesContainer.appendChild(slide);
-        });
-        slides = Array.from(slidesContainer.querySelectorAll('.slide'));
-      }
-
-      ensurePostFallbackImages();
-      buildPostSlides();
 
       function setTheme(theme) {
         root.dataset.theme = theme;
