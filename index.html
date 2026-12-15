@@ -547,8 +547,7 @@
     <section class="site-shell posts-section" id="posts">
       <div class="section-heading">
         <div>
-          <h2>آخرین مطالب</h2>
-          <p>آخرین نوشته‌ها و مطالب منتشرشده در سایت</p>
+          <h2>بروزترین مطالب منتشر شده</h2>
           <div class="section-accent"></div>
         </div>
       </div>
@@ -556,11 +555,9 @@
       <div class="posts-grid">
         <BLOGIX>
           <article class="blogix-post post-card" id="post<-PostId->">
-            <PostCover>
-              <div class="blogix-cover">
-                <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy">
-              </div>
-            </PostCover>
+            <div class="blogix-cover">
+              <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85';">
+            </div>
             <div class="blogix-body">
               <h3 class="blogix-title"><a href="<-PostLink->">مشاهده <-PostTitle-></a></h3>
               <div class="blogix-content"><-PostContent-></div>
@@ -654,6 +651,12 @@
       const searchStatus = document.getElementById('searchStatus');
       const searchForm = document.getElementById('searchForm');
       const postCards = Array.from(document.querySelectorAll('.post-card'));
+      const defaultPostImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85';
+      document.querySelectorAll('.blogix-cover img').forEach(img => {
+        const source = (img.getAttribute('src') || '').trim();
+        if (!source || source === window.location.href || source.includes('<-PostCoverUrl->')) img.src = defaultPostImage;
+        img.addEventListener('error', () => { if (!img.dataset.fallbackApplied) { img.dataset.fallbackApplied = 'true'; img.src = defaultPostImage; } });
+      });
       const slides = Array.from(document.querySelectorAll('.slide'));
       const dotsWrap = document.getElementById('sliderDots');
       const slider = document.getElementById('slider');
