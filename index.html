@@ -607,15 +607,6 @@
 
 
   <script>
-    function sharePost(title, url) {
-      if (navigator.share) navigator.share({title, text:title, url}).catch(() => {});
-      else window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(title), "_blank", "noopener");
-    }
-    function customLikeToggle(element, postId) {
-      if (typeof like === "function") like(postId);
-      element.classList.toggle("liked");
-    }
-
     (() => {
       const root = document.documentElement;
       const themeButton = document.getElementById('themeButton');
