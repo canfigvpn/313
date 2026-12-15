@@ -518,12 +518,12 @@
       <div class="slider" id="slider">
         <div class="slides" id="slidesContainer"></div>
         <div class="slider-controls">
-          <button class="slider-arrow" id="nextSlide" type="button" aria-label="اسلاید بعدی">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
           <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
+          <button class="slider-arrow" id="nextSlide" type="button" aria-label="اسلاید بعدی">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
@@ -532,8 +532,7 @@
     <section class="site-shell posts-section" id="posts">
       <div class="section-heading">
         <div>
-          <h2>آخرین مطالب</h2>
-          <p>بروزترین مطالب منتشر شده</p>
+          <h2>بروزترین مطالب منتشر شده</h2>
           <div class="section-accent"></div>
         </div>
       </div>
@@ -648,16 +647,51 @@
       const slideDelay = 6000;
       const siteFallbackImage = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174b3b"/><stop offset="1" stop-color="#8d3f4a"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g)"/><circle cx="800" cy="380" r="190" fill="none" stroke="#f7f3eb" stroke-opacity=".22" stroke-width="5"/><text x="800" y="420" text-anchor="middle" fill="#f7f3eb" font-size="190" font-family="Tahoma,Arial" font-weight="bold">۳۱۳</text><text x="800" y="570" text-anchor="middle" fill="#f7f3eb" font-size="62" font-family="Tahoma,Arial">مرتجی ۳۱۳</text></svg>');
 
+      function hasUsablePostImage(source) {
+        if (!source) return false;
+        const value = source.trim();
+        return !!value && value !== '#' && !/PostCoverUrl|undefined|null|about:blank/i.test(value);
+      }
+
+      function ensurePostFallbackImages() {
+        postCards.forEach(card => {
+          let cover = card.querySelector('.blogix-cover');
+          let image = cover ? cover.querySelector('img') : null;
+
+          if (!cover) {
+            cover = document.createElement('div');
+            cover.className = 'blogix-cover';
+            const body = card.querySelector('.blogix-body');
+            if (body) card.insertBefore(cover, body);
+            else card.prepend(cover);
+          }
+
+          if (!image) {
+            image = document.createElement('img');
+            image.alt = card.querySelector('.blogix-title')?.textContent.trim() || 'مرتجی ۳۱۳';
+            image.loading = 'lazy';
+            cover.appendChild(image);
+          }
+
+          const source = image.getAttribute('src');
+          if (!hasUsablePostImage(source)) image.src = siteFallbackImage;
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = siteFallbackImage;
+          };
+        });
+      }
+
       function buildPostSlides() {
         postCards.slice(0, 3).forEach((card, index) => {
           const titleLink = card.querySelector('.blogix-title a');
           const title = titleLink ? titleLink.textContent.trim() : 'مشاهده مطلب';
           const postUrl = titleLink ? titleLink.getAttribute('href') : '#posts';
           const content = card.querySelector('.blogix-content');
-          const description = content ? content.textContent.replace(/\\s+/g, ' ').trim() : '';
+          const description = content ? content.textContent.replace(/\s+/g, ' ').trim() : '';
           const cover = card.querySelector('.blogix-cover img');
           const rawImage = cover ? cover.getAttribute('src') : '';
-          const imageUrl = rawImage && !rawImage.includes('PostCoverUrl') ? rawImage : siteFallbackImage;
+          const imageUrl = hasUsablePostImage(rawImage) ? rawImage : siteFallbackImage;
 
           const slide = document.createElement('article');
           slide.className = 'slide' + (index === 0 ? ' active' : '');
@@ -667,7 +701,10 @@
           image.src = imageUrl;
           image.alt = title;
           image.loading = index === 0 ? 'eager' : 'lazy';
-          image.onerror = () => { image.onerror = null; image.src = siteFallbackImage; };
+          image.onerror = () => {
+            image.onerror = null;
+            image.src = siteFallbackImage;
+          };
 
           const contentBox = document.createElement('div');
           contentBox.className = 'slide-content';
@@ -694,6 +731,7 @@
         slides = Array.from(slidesContainer.querySelectorAll('.slide'));
       }
 
+      ensurePostFallbackImages();
       buildPostSlides();
 
       function setTheme(theme) {
