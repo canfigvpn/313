@@ -538,6 +538,49 @@
       .blogix-continue { min-width:125px; }
     }
 
+
+    /* One unified About panel: intro, social links, quick access and contact */
+    .intro-section { padding-top:24px; }
+    .intro-panel {
+      padding:clamp(26px,4vw,44px);
+      border:1px solid var(--line);
+      border-radius:26px;
+      background:linear-gradient(135deg,var(--surface),var(--page));
+      box-shadow:var(--shadow);
+      overflow:hidden;
+    }
+    .info-sections {
+      display:grid;
+      grid-template-columns:1.1fr .9fr;
+      gap:clamp(20px,4vw,46px);
+      margin-top:30px;
+      padding-top:26px;
+      border-top:1px solid var(--line);
+      text-align:right;
+    }
+    .info-card {
+      min-width:0;
+      padding:0;
+      border:0;
+      border-radius:0;
+      background:transparent;
+      box-shadow:none;
+    }
+    .info-heading { margin-bottom:15px; }
+    .quick-links a { background:var(--page); }
+    .contact-list { gap:10px; }
+    @media(max-width:760px) {
+      .info-sections { grid-template-columns:1fr; gap:24px; }
+      .contact-info-card { padding-top:22px; border-top:1px solid var(--line); }
+    }
+    @media(max-width:560px) {
+      .intro-section { padding-top:16px; }
+      .intro-panel { padding:25px 17px; border-radius:19px; }
+      .info-sections { margin-top:23px; padding-top:21px; }
+      .info-card { padding:0; }
+      .quick-links { grid-template-columns:1fr 1fr; }
+    }
+
   </style>
 </head>
 <body>
@@ -599,10 +642,7 @@
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 9 9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 7.2a4.8 4.8 0 1 0 4.8 4.8V5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><circle cx="16.8" cy="5.8" r="1.5" fill="currentColor"/></svg>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="site-shell info-sections">
+      <div class="info-sections">
       <div class="info-card quick-card">
         <div class="info-heading"><span class="info-mark"></span><h2>دسترسی سریع</h2></div>
         <nav class="quick-links" aria-label="دسترسی سریع">
@@ -633,6 +673,7 @@
             <span>هر روز از ۱۰ تا ۲۲</span>
           </div>
         </div>
+      </div>
       </div>
     </section>
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
