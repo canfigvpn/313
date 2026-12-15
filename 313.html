@@ -436,7 +436,33 @@
     .blogix-profile h3 { margin-top:0; }
     .blogix-copyright { color:var(--muted); font-size:12px; margin-top:12px; }
     .blogix-comments { margin-top:18px; }
-    @media(max-width:560px) { .blogix-pagination,.blogix-stats { grid-template-columns:1fr; } .blogix-body { padding:14px; } }
+    /* Requested single-column Blogix layout */
+    .posts-grid { grid-template-columns:1fr !important; }
+    .post-card { width:100%; }
+    .blogix-post { display:block; width:100%; }
+    .blogix-cover { width:100%; aspect-ratio:1 / 1; }
+    .blogix-cover img { width:100%; height:100%; object-fit:cover; }
+    .blogix-body { display:flex; flex-direction:column; align-items:stretch; gap:14px; padding:18px; }
+    .blogix-title { margin:0; text-align:right; }
+    .blogix-continue {
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      width:100%; min-height:50px; padding:12px 18px; border:0;
+      border-radius:14px; background:var(--green); color:#fff;
+      font-size:14px; font-weight:800; text-align:center;
+      box-shadow:0 7px 18px rgba(21,148,71,.18);
+      transition:transform .2s ease,background .2s ease,box-shadow .2s ease;
+    }
+    .blogix-continue:hover { background:var(--green-dark); transform:translateY(-2px); box-shadow:0 10px 22px rgba(21,148,71,.24); }
+    .blogix-continue:active { transform:scale(.985); }
+    .blogix-continue svg { width:18px; height:18px; flex:none; }
+    .blogix-stats { grid-template-columns:1fr !important; }
+    .blogix-profile { margin:24px auto 28px; padding:20px; border:1px solid var(--line); border-radius:var(--radius); background:var(--surface); box-shadow:var(--shadow); }
+    .blogix-profile h2 { margin:0 0 10px; font-size:19px; }
+    .blogix-profile-content { color:var(--muted); line-height:2; overflow-wrap:anywhere; }
+    .blogix-profile-content img { max-width:100%; height:auto; border-radius:12px; }
+    .blogix-pagination { grid-template-columns:1fr !important; }
+    .blogix-views,.blogix-tags,.blogix-actions,.blogix-comments,.blogix-content { display:none !important; }
+    @media(max-width:560px) { .blogix-body { padding:14px; } .blogix-profile { margin-top:18px; } }
     .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; } .footer-note { color:var(--muted); }
     .search-panel { display:none; padding:0 0 16px; } .search-panel.open { display:block; }
     .search-form { display:flex; gap:10px; align-items:center; }
@@ -486,6 +512,12 @@
   </header>
 
   <main id="top">
+    <BlogProfile>
+      <section class="site-shell blogix-profile" id="blogProfile">
+        <h2>درباره سایت</h2>
+        <div class="blogix-profile-content"><-BlogAbout-></div>
+      </section>
+    </BlogProfile>
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
         <div class="slides">
@@ -537,28 +569,18 @@
 
       <div class="posts-grid">
         <BLOGIX>
-          <article class="blogix-post post-card" id="post<-PostId->">
+          <article class="blogix-post post-card">
             <PostCover>
               <div class="blogix-cover">
                 <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy">
-                <span class="blogix-views" title="<-visitCount-> بازدید">بازدید: <-visitCount-></span>
               </div>
             </PostCover>
             <div class="blogix-body">
-              <h3 class="blogix-title"><a href="<-PostLink->"><-PostTitle-></a></h3>
-              <BlogPostTagsBlock>
-                <div class="blogix-tags"><BlogPostTags><a href="<-TagLink->"><-TagName-></a></BlogPostTags></div>
-              </BlogPostTagsBlock>
-              <div class="blogix-content"><-PostContent-></div>
-              <div class="blogix-actions">
-                <a class="blogix-action" href="javascript:sharePost('<-PostTitle->','<-PostShortLink->');">اشتراک‌گذاری</a>
-                <a class="blogix-action" href="<-PostLikeLink->" onclick="customLikeToggle(this,'<-PostId->');return false;">
-                  <span class="likeCount-<-likeCount->"><-likeCount-></span> پسند <-liked->
-                </a>
-                <a class="blogix-action" href="<-PostCommentLink->">نظرات: <-commentCount-></a>
-                <BlogExtendedPost><a class="blogix-action" href="<-PostLink->" title="<-PostTitle->">ادامه مطلب</a></BlogExtendedPost>
-              </div>
-              <div class="blogix-comments"><PostCommentsBlock><-PostCommentsBlock1-></PostCommentsBlock></div>
+              <h3 class="blogix-title"><-PostTitle-></h3>
+              <a class="blogix-continue" href="<-PostLink->" title="ادامه مطلب: <-PostTitle->">
+                <span>ادامه مطلب</span>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
             </div>
           </article>
         </BLOGIX>
@@ -575,8 +597,6 @@
 
       <div class="blogix-stats">
         <BlogMostVisitedBlock><section class="blogix-stat"><h3>پربازدیدترین مطالب</h3><ul><BlogMostVisited><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostVisitCount-> بازدید</small></li></BlogMostVisited></ul></section></BlogMostVisitedBlock>
-        <BlogMostLikedBlock><section class="blogix-stat"><h3>محبوب‌ترین مطالب</h3><ul><BlogMostLiked><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostLikeCount-> پسند</small></li></BlogMostLiked></ul></section></BlogMostLikedBlock>
-        <BlogMostCommentedBlock><section class="blogix-stat"><h3>بیشترین نظرات</h3><ul><BlogMostCommented><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostCommentCount-> نظر</small></li></BlogMostCommented></ul></section></BlogMostCommentedBlock>
         <BlogPreviousItemsBlock><section class="blogix-stat"><h3>آخرین مطالب</h3><ul><BlogPreviousItems><li><a href="<-PostLink->"><-PostTitle-></a></li></BlogPreviousItems></ul></section></BlogPreviousItemsBlock>
       </div>
     </section>
@@ -585,8 +605,6 @@
   <footer class="site-footer" id="footer">
     <div class="site-shell footer-inner"><strong><-BlogTitle-></strong><span class="footer-note">روایت‌هایی از صحنه، فرهنگ و اندیشه</span><span class="blogix-copyright"><-CopyrightNotice-></span></div>
   </footer>
-
-  <BlogProfile><section class="site-shell blogix-profile" id="blogProfile"><h3>درباره سایت</h3><div><-BlogAbout-></div></section></BlogProfile>
 
   <script>
     function sharePost(title, url) {
