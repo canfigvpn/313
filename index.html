@@ -240,6 +240,10 @@
       color: rgba(255,255,255,.84);
       font-size: clamp(13px, 1.5vw, 16px);
       line-height: 2;
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
     }
     .slider-controls {
       position: absolute;
@@ -650,7 +654,7 @@
           const title = titleLink ? titleLink.textContent.trim() : 'مشاهده مطلب';
           const postUrl = titleLink ? titleLink.getAttribute('href') : '#posts';
           const content = card.querySelector('.blogix-content');
-          const description = content ? content.textContent.replace(/\\s+/g, ' ').trim().slice(0, 300) : '';
+          const description = content ? content.textContent.replace(/\\s+/g, ' ').trim() : '';
           const cover = card.querySelector('.blogix-cover img');
           const rawImage = cover ? cover.getAttribute('src') : '';
           const imageUrl = rawImage && !rawImage.includes('PostCoverUrl') ? rawImage : siteFallbackImage;
