@@ -464,6 +464,7 @@
     .blogix-profile h3 { margin-top:0; }
     .blogix-copyright { color:var(--muted); font-size:12px; margin-top:12px; }
     .blogix-comments { margin-top:18px; }
+    #siteMainImage { display:none !important; }
     @media(max-width:560px) { .blogix-pagination,.blogix-stats { grid-template-columns:1fr; } .blogix-body { padding:14px; } }
     .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; } .footer-note { color:var(--muted); }
     .search-panel { display:none; padding:0 0 16px; } .search-panel.open { display:block; }
@@ -513,17 +514,19 @@
     </nav>
   </header>
 
+  <BlogPhoto><img id="siteMainImage" src="<-BlogPhotoLink->" alt="تصویر اصلی سایت" aria-hidden="true"></BlogPhoto>
+
   <main id="top">
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
         <div class="slides" id="slidesContainer"></div>
         <div class="slider-controls">
-          <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </button>
-          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
           <button class="slider-arrow" id="nextSlide" type="button" aria-label="اسلاید بعدی">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m9.5 5 7 7-7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <div class="slider-dots" id="sliderDots" aria-label="انتخاب اسلاید"></div>
+          <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </button>
         </div>
       </div>
@@ -533,7 +536,6 @@
       <div class="section-heading">
         <div>
           <h2>بروزترین مطالب منتشر شده</h2>
-          <div class="section-accent"></div>
         </div>
       </div>
 
@@ -645,7 +647,10 @@
       let activeIndex = 0;
       let slideTimer;
       const slideDelay = 6000;
-      const siteFallbackImage = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174b3b"/><stop offset="1" stop-color="#8d3f4a"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g)"/><circle cx="800" cy="380" r="190" fill="none" stroke="#f7f3eb" stroke-opacity=".22" stroke-width="5"/><text x="800" y="420" text-anchor="middle" fill="#f7f3eb" font-size="190" font-family="Tahoma,Arial" font-weight="bold">۳۱۳</text><text x="800" y="570" text-anchor="middle" fill="#f7f3eb" font-size="62" font-family="Tahoma,Arial">مرتجی ۳۱۳</text></svg>');
+      const builtInFallbackImage = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="900" viewBox="0 0 1600 900"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#174b3b"/><stop offset="1" stop-color="#8d3f4a"/></linearGradient></defs><rect width="1600" height="900" fill="url(#g)"/><circle cx="800" cy="380" r="190" fill="none" stroke="#f7f3eb" stroke-opacity=".22" stroke-width="5"/><text x="800" y="420" text-anchor="middle" fill="#f7f3eb" font-size="190" font-family="Tahoma,Arial" font-weight="bold">۳۱۳</text><text x="800" y="570" text-anchor="middle" fill="#f7f3eb" font-size="62" font-family="Tahoma,Arial">مرتجی ۳۱۳</text></svg>');
+      const siteMainImageElement = document.getElementById('siteMainImage');
+      const configuredSiteImage = siteMainImageElement ? siteMainImageElement.getAttribute('src') : '';
+      const siteFallbackImage = hasUsablePostImage(configuredSiteImage) ? configuredSiteImage : builtInFallbackImage;
 
       function hasUsablePostImage(source) {
         if (!source) return false;
@@ -676,7 +681,10 @@
           const source = image.getAttribute('src');
           if (!hasUsablePostImage(source)) image.src = siteFallbackImage;
           image.onerror = () => {
-            image.onerror = null;
+            image.onerror = () => {
+              image.onerror = null;
+              image.src = builtInFallbackImage;
+            };
             image.src = siteFallbackImage;
           };
         });
@@ -702,7 +710,10 @@
           image.alt = title;
           image.loading = index === 0 ? 'eager' : 'lazy';
           image.onerror = () => {
-            image.onerror = null;
+            image.onerror = () => {
+              image.onerror = null;
+              image.src = builtInFallbackImage;
+            };
             image.src = siteFallbackImage;
           };
 
