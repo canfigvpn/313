@@ -207,6 +207,7 @@
       transition: opacity .65s ease .12s, transform .65s var(--ease) .12s;
     }
     .slide.active .slide-content { transform: translateY(0); opacity: 1; }
+    .slide-post-link { display:block; color:inherit; text-decoration:none; }
     .eyebrow {
       display: inline-flex;
       align-items: center;
@@ -506,32 +507,7 @@
   <main id="top">
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
-        <div class="slides">
-          <article class="slide active" aria-hidden="false">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" alt="چشم‌انداز طبیعت">
-            <div class="slide-content">
-              <span class="eyebrow">پیشنهاد سردبیر</span>
-              <h1>داستان‌هایی برای دیدن، خواندن و تجربه کردن</h1>
-              <p>مطالب منتخب سایت را اینجا قرار بده؛ هر اسلاید می‌تواند تصویر، عنوان و توضیح کوتاه یک پست باشد.</p>
-            </div>
-          </article>
-          <article class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1800&q=85" alt="کتاب باز روی میز">
-            <div class="slide-content">
-              <span class="eyebrow">مطالعه و ایده</span>
-              <h2>از یک صفحه تا یک دنیای تازه</h2>
-              <p>برای معرفی نوشته‌ها، تجربه‌ها و موضوع‌هایی که ارزش مکث کردن دارند.</p>
-            </div>
-          </article>
-          <article class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85" alt="مسیر کوهستانی">
-            <div class="slide-content">
-              <span class="eyebrow">تازه‌های سایت</span>
-              <h2>همراه تازه‌ترین مطالب سایت باش</h2>
-              <p>اسلایدر به‌صورت خودکار جابه‌جا می‌شود و با دکمه‌ها هم می‌توانی اسلایدها را کنترل کنی.</p>
-            </div>
-          </article>
-        </div>
+        <div class="slides" id="slidesContainer"></div>
         <div class="slider-controls">
           <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -656,6 +632,43 @@
         const source = (img.getAttribute('src') || '').trim();
         if (!source || source === window.location.href || source.includes('<-PostCoverUrl->')) img.src = defaultPostImage;
         img.addEventListener('error', () => { if (!img.dataset.fallbackApplied) { img.dataset.fallbackApplied = 'true'; img.src = defaultPostImage; } });
+      });
+      const slidesContainer = document.getElementById('slidesContainer');
+      postCards.slice(0, 3).forEach((card, index) => {
+        const titleElement = card.querySelector('.blogix-title a, .blogix-title');
+        const imageElement = card.querySelector('.blogix-cover img');
+        const descriptionElement = card.querySelector('.blogix-content');
+        const postLink = titleElement && titleElement.closest('a') ? titleElement.closest('a').href : '#posts';
+        const postTitle = (titleElement?.textContent || 'مطالب مرتجی ۳۱۳').trim();
+        const postImage = (imageElement?.getAttribute('src') || '').trim();
+        const description = (descriptionElement?.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 190);
+        const slide = document.createElement('article');
+        slide.className = 'slide' + (index === 0 ? ' active' : '');
+        slide.setAttribute('aria-hidden', String(index !== 0));
+
+        const image = document.createElement('img');
+        image.src = postImage && !postImage.includes('<-PostCoverUrl->') ? postImage : defaultPostImage;
+        image.alt = postTitle;
+        image.onerror = () => { image.onerror = null; image.src = defaultPostImage; };
+
+        const link = document.createElement('a');
+        link.className = 'slide-content slide-post-link';
+        link.href = postLink;
+        link.setAttribute('aria-label', 'مشاهده مطلب: ' + postTitle);
+
+        const eyebrow = document.createElement('span');
+        eyebrow.className = 'eyebrow';
+        eyebrow.textContent = 'از تازه‌ترین مطالب';
+
+        const heading = document.createElement('h2');
+        heading.textContent = postTitle;
+
+        const excerpt = document.createElement('p');
+        excerpt.textContent = description || 'برای مشاهده و خواندن این مطلب وارد صفحه نوشته شوید.';
+
+        link.append(eyebrow, heading, excerpt);
+        slide.append(image, link);
+        slidesContainer.appendChild(slide);
       });
       const slides = Array.from(document.querySelectorAll('.slide'));
       const dotsWrap = document.getElementById('sliderDots');
