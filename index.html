@@ -289,7 +289,7 @@
     .section-accent { width: 42px; height: 4px; margin-top: 13px; border-radius: 4px; background: var(--green); }
     .posts-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
     .post-card {
@@ -385,13 +385,13 @@
       .posts-section { padding-top: 32px; }
       .section-heading { align-items: start; margin-bottom: 17px; }
       .posts-grid { grid-template-columns: 1fr; gap: 15px; }
-      .post-card { display: grid; grid-template-columns: 38% minmax(0, 1fr); align-items: stretch; }
-      .post-image-wrap { aspect-ratio: auto; min-height: 100%; }
+      .post-card { display: block; }
+      .post-image-wrap { aspect-ratio: 16 / 9; min-height: 0; }
       .post-body { padding: 14px; }
-      .post-title { margin: 6px 0; font-size: 15px; line-height: 1.6; }
-      .post-description { display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; font-size: 12px; line-height: 1.8; }
-      .post-category { font-size: 11px; }
-      .read-more { min-height: 36px; margin-top: 12px; padding: 0 12px; font-size: 12px; }
+      .blogix-title { margin: 0 0 10px; font-size: 16px; line-height: 1.7; }
+      .blogix-content { font-size: 13px; line-height: 1.9; }
+      .blogix-post-footer { gap: 10px; margin-top: 16px; }
+      .blogix-read-more { min-height: 36px; padding: 0 12px; font-size: 12px; }
     }
     @media (max-width: 360px) {
       .site-shell { width: calc(100% - 16px); }
@@ -427,7 +427,12 @@
     .blogix-post { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--page); box-shadow:var(--shadow); }
     .blogix-cover { position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--surface); }
     .blogix-cover img { width:100%; height:100%; object-fit:cover; display:block; }
-    .blogix-views { position:absolute; top:12px; left:12px; padding:7px 10px; border-radius:999px; background:rgba(0,0,0,.62); color:#fff; font-size:12px; }
+    .blogix-post-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; }
+    .blogix-read-more { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:40px; padding:0 15px; border:1px solid var(--green); border-radius:12px; background:var(--green); color:#fff; font-size:13px; font-weight:800; transition:background .2s ease,transform .2s ease; }
+    .blogix-read-more:hover { background:var(--green-dark); transform:translateY(-2px); }
+    .blogix-read-more svg { width:17px; height:17px; }
+    .blogix-views { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; white-space:nowrap; }
+    .blogix-views svg { width:18px; height:18px; flex:none; }
     .blogix-body { padding:18px; }
     .blogix-title { margin:0 0 10px; font-size:18px; line-height:1.8; font-weight:900; }
     .blogix-tags { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
@@ -554,24 +559,23 @@
             <PostCover>
               <div class="blogix-cover">
                 <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy">
-                <span class="blogix-views" title="<-visitCount-> بازدید">بازدید: <-visitCount-></span>
               </div>
             </PostCover>
             <div class="blogix-body">
-              <h3 class="blogix-title"><a href="<-PostLink->"><-PostTitle-></a></h3>
-              <BlogPostTagsBlock>
-                <div class="blogix-tags"><BlogPostTags><a href="<-TagLink->"><-TagName-></a></BlogPostTags></div>
-              </BlogPostTagsBlock>
+              <h3 class="blogix-title"><a href="<-PostLink->">مشاهده: <-PostTitle-></a></h3>
               <div class="blogix-content"><-PostContent-></div>
-              <div class="blogix-actions">
-                <a class="blogix-action" href="javascript:sharePost('<-PostTitle->','<-PostShortLink->');">اشتراک‌گذاری</a>
-                <a class="blogix-action" href="<-PostLikeLink->" onclick="customLikeToggle(this,'<-PostId->');return false;">
-                  <span class="likeCount-<-likeCount->"><-likeCount-></span> پسند <-liked->
-                </a>
-                <a class="blogix-action" href="<-PostCommentLink->">نظرات: <-commentCount-></a>
-                <BlogExtendedPost><a class="blogix-action" href="<-PostLink->" title="<-PostTitle->">ادامه مطلب</a></BlogExtendedPost>
+              <div class="blogix-post-footer">
+                <BlogExtendedPost>
+                  <a class="blogix-read-more" href="<-PostLink->" title="ادامه مطالب: <-PostTitle->">
+                    <span>ادامه مطالب</span>
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m6 9 6 6 6-6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </a>
+                </BlogExtendedPost>
+                <span class="blogix-views" title="<-visitCount-> بازدید">
+                  <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M2.5 12s3.4-6 9.5-6 9.5 6 9.5 6-3.4 6-9.5 6-9.5-6-9.5-6Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="12" r="2.7" stroke="currentColor" stroke-width="1.8"/></svg>
+                  <span><-visitCount-></span>
+                </span>
               </div>
-              <div class="blogix-comments"><PostCommentsBlock><-PostCommentsBlock1-></PostCommentsBlock></div>
             </div>
           </article>
         </BLOGIX>
