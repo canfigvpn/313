@@ -4,7 +4,10 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#159447">
-  <title>مرتجی ۳۱۳</title>
+  <title><-BlogAndPostTitle-></title>
+  <meta name="description" content="<-BlogAbout->">
+  <meta property="og:title" content="<-BlogAndPostTitle->">
+  <meta property="og:image" content="<-PostCoverUrl->">
   <style>
     :root {
       color-scheme: light;
@@ -408,6 +411,32 @@
     .post-card:nth-child(3n+1) { border-top:3px solid var(--accent); } .post-card:nth-child(3n+2) { border-top:3px solid var(--green); } .post-card:nth-child(3n) { border-top:3px solid #b18b52; }
     .post-category { color:var(--accent); } .read-more { background:var(--green); border-color:var(--green); }
     .site-footer { margin-top:20px; background:var(--surface); }
+    .blogix-post { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--page); box-shadow:var(--shadow); }
+    .blogix-cover { position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--surface); }
+    .blogix-cover img { width:100%; height:100%; object-fit:cover; display:block; }
+    .blogix-views { position:absolute; top:12px; left:12px; padding:7px 10px; border-radius:999px; background:rgba(0,0,0,.62); color:#fff; font-size:12px; }
+    .blogix-body { padding:18px; }
+    .blogix-title { margin:0 0 10px; font-size:18px; line-height:1.8; font-weight:900; }
+    .blogix-tags { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
+    .blogix-tags a,.blogix-action { display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:12px; }
+    .blogix-content { color:var(--muted); line-height:2; font-size:14px; overflow-wrap:anywhere; }
+    .blogix-content img { max-width:100%; height:auto; border-radius:12px; }
+    .blogix-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+    .blogix-action:hover,.blogix-tags a:hover { color:var(--green); border-color:var(--green); }
+    .blogix-pagination,.blogix-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
+    .blogix-pagination a { padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); text-align:center; }
+    .blogix-stat { min-width:0; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+    .blogix-stat h3 { margin:0 0 10px; font-size:15px; }
+    .blogix-stat ul { margin:0; padding:0 18px 0 0; }
+    .blogix-stat li { padding:7px 0; line-height:1.8; overflow-wrap:anywhere; }
+    .blogix-stat a:hover { color:var(--green); }
+    .blogix-stat small { color:var(--muted); }
+    .blogix-custom { margin-top:20px; }
+    .blogix-profile { margin-top:18px; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
+    .blogix-profile h3 { margin-top:0; }
+    .blogix-copyright { color:var(--muted); font-size:12px; margin-top:12px; }
+    .blogix-comments { margin-top:18px; }
+    @media(max-width:560px) { .blogix-pagination,.blogix-stats { grid-template-columns:1fr; } .blogix-body { padding:14px; } }
     .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; } .footer-note { color:var(--muted); }
     .search-panel { display:none; padding:0 0 16px; } .search-panel.open { display:block; }
     .search-form { display:flex; gap:10px; align-items:center; }
@@ -432,9 +461,9 @@
         </div>
       </div>
 
-      <a class="brand" href="#" aria-label="مرتجی ۳۱۳، صفحه اصلی">
+      <a class="brand" href="/" aria-label="مرتجی ۳۱۳، صفحه اصلی">
         <span class="brand-mark">۳۱۳</span>
-        <span>مرتجی ۳۱۳</span>
+        <span><-BlogTitle-></span>
       </a>
 
       <div style="display:flex;justify-content:flex-end;position:relative">
@@ -507,48 +536,68 @@
       </div>
 
       <div class="posts-grid">
-        <article class="post-card">
-          <div class="post-image-wrap"><img class="post-image" src="https://images.unsplash.com/photo-1489599849927-2ee91?auto=format&fit=crop&w=900&q=80" alt="تصویر مطلب" loading="lazy"></div>
-          <div class="post-body">
-            <span class="post-category">فرهنگ و هنر</span>
-            <h3 class="post-title">عنوان مطلب اول سایت</h3>
-            <p class="post-description">توضیح کوتاه مطلب را اینجا بنویس. این بخش برای معرفی موضوع و ترغیب مخاطب به خواندن ادامه مطلب است.</p>
-            <a class="read-more" href="#" aria-label="ادامه مطلب اول">ادامه مطالب <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-
-        <article class="post-card">
-          <div class="post-image-wrap"><img class="post-image" src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=900&q=80" alt="کتاب و مطالعه" loading="lazy"></div>
-          <div class="post-body">
-            <span class="post-category">کتاب و نوشته</span>
-            <h3 class="post-title">عنوان مطلب دوم سایت</h3>
-            <p class="post-description">توضیح مختصر این پست در این قسمت نمایش داده می‌شود. برای هر مطلب می‌توانی عکس، عنوان و متن جداگانه قرار بدهی.</p>
-            <a class="read-more" href="#" aria-label="ادامه مطلب دوم">ادامه مطالب <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
-
-        <article class="post-card">
-          <div class="post-image-wrap"><img class="post-image" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="منظره طبیعی" loading="lazy"></div>
-          <div class="post-body">
-            <span class="post-category">یادداشت</span>
-            <h3 class="post-title">عنوان مطلب سوم سایت</h3>
-            <p class="post-description">این متن نمونه است و بعداً می‌توانی آن را با خلاصه پست واقعی جایگزین کنی. چیدمان کارت‌ها در گوشی و دسکتاپ خودکار تنظیم می‌شود.</p>
-            <a class="read-more" href="#" aria-label="ادامه مطلب سوم">ادامه مطالب <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M19 12H5m0 0 6-6m-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-          </div>
-        </article>
+        <BLOGIX>
+          <article class="blogix-post post-card" id="post<-PostId->">
+            <PostCover>
+              <div class="blogix-cover">
+                <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy">
+                <span class="blogix-views" title="<-visitCount-> بازدید">بازدید: <-visitCount-></span>
+              </div>
+            </PostCover>
+            <div class="blogix-body">
+              <h3 class="blogix-title"><a href="<-PostLink->"><-PostTitle-></a></h3>
+              <BlogPostTagsBlock>
+                <div class="blogix-tags"><BlogPostTags><a href="<-TagLink->"><-TagName-></a></BlogPostTags></div>
+              </BlogPostTagsBlock>
+              <div class="blogix-content"><-PostContent-></div>
+              <div class="blogix-actions">
+                <a class="blogix-action" href="javascript:sharePost('<-PostTitle->','<-PostShortLink->');">اشتراک‌گذاری</a>
+                <a class="blogix-action" href="<-PostLikeLink->" onclick="customLikeToggle(this,'<-PostId->');return false;">
+                  <span class="likeCount-<-likeCount->"><-likeCount-></span> پسند <-liked->
+                </a>
+                <a class="blogix-action" href="<-PostCommentLink->">نظرات: <-commentCount-></a>
+                <BlogExtendedPost><a class="blogix-action" href="<-PostLink->" title="<-PostTitle->">ادامه مطلب</a></BlogExtendedPost>
+              </div>
+              <div class="blogix-comments"><PostCommentsBlock><-PostCommentsBlock1-></PostCommentsBlock></div>
+            </div>
+          </article>
+        </BLOGIX>
       </div>
 
-      <div class="load-more-wrap">
-        <button class="load-more" id="loadMore" type="button">نمایش مطالب بیشتر</button>
+      <BlogNextAndPreviousBlock>
+        <div class="blogix-pagination">
+          <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->">مطالب قبلی</a></BlogPreviousPageBlock>
+          <BlogNextPageBlock><a href="<-BlogNextPageLink->">مطالب بعدی</a></BlogNextPageBlock>
+        </div>
+      </BlogNextAndPreviousBlock>
+
+      <BlogCustomHtmlBlock><div class="blogix-custom"><-BlogCustomHtml-></div></BlogCustomHtmlBlock>
+
+      <div class="blogix-stats">
+        <BlogMostVisitedBlock><section class="blogix-stat"><h3>پربازدیدترین مطالب</h3><ul><BlogMostVisited><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostVisitCount-> بازدید</small></li></BlogMostVisited></ul></section></BlogMostVisitedBlock>
+        <BlogMostLikedBlock><section class="blogix-stat"><h3>محبوب‌ترین مطالب</h3><ul><BlogMostLiked><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostLikeCount-> پسند</small></li></BlogMostLiked></ul></section></BlogMostLikedBlock>
+        <BlogMostCommentedBlock><section class="blogix-stat"><h3>بیشترین نظرات</h3><ul><BlogMostCommented><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostCommentCount-> نظر</small></li></BlogMostCommented></ul></section></BlogMostCommentedBlock>
+        <BlogPreviousItemsBlock><section class="blogix-stat"><h3>آخرین مطالب</h3><ul><BlogPreviousItems><li><a href="<-PostLink->"><-PostTitle-></a></li></BlogPreviousItems></ul></section></BlogPreviousItemsBlock>
       </div>
     </section>
   </main>
 
   <footer class="site-footer" id="footer">
-    <div class="site-shell footer-inner"><strong>مرتجی ۳۱۳</strong><span class="footer-note">روایت‌هایی از صحنه، فرهنگ و اندیشه</span></div>
+    <div class="site-shell footer-inner"><strong><-BlogTitle-></strong><span class="footer-note">روایت‌هایی از صحنه، فرهنگ و اندیشه</span><span class="blogix-copyright"><-CopyrightNotice-></span></div>
   </footer>
 
+  <BlogProfile><section class="site-shell blogix-profile" id="blogProfile"><h3>درباره سایت</h3><div><-BlogAbout-></div></section></BlogProfile>
+
   <script>
+    function sharePost(title, url) {
+      if (navigator.share) navigator.share({title, text:title, url}).catch(() => {});
+      else window.open("https://t.me/share/url?url="+encodeURIComponent(url)+"&text="+encodeURIComponent(title), "_blank", "noopener");
+    }
+    function customLikeToggle(element, postId) {
+      if (typeof like === "function") like(postId);
+      element.classList.toggle("liked");
+    }
+
     (() => {
       const root = document.documentElement;
       const themeButton = document.getElementById('themeButton');
@@ -656,11 +705,6 @@
       });
       searchInput.addEventListener('input', runSearch);
       searchForm.addEventListener('submit', event => { event.preventDefault(); runSearch(); });
-      document.getElementById('loadMore').addEventListener('click', event => {
-        event.currentTarget.textContent = 'مطالب بیشتری به‌زودی اضافه می‌شود';
-        event.currentTarget.disabled = true;
-        event.currentTarget.style.opacity = '.7';
-      });
     })();
   </script>
 </body>
