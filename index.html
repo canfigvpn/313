@@ -3,36 +3,94 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#159447">
+  <meta name="theme-color" content="#174b3b">
   <title><-BlogAndPostTitle-></title>
   <meta name="description" content="<-BlogAbout->">
   <meta property="og:title" content="<-BlogAndPostTitle->">
   <meta property="og:image" content="<-PostCoverUrl->">
+
+  <!-- ==================== 1. Google Analytics ==================== -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBT80W2C0P"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-CBT80W2C0P');
+  </script>
+
+  <!-- ==================== 2. jQuery (必须最先加载) ==================== -->
+  <script src="https://rozup.ir/view/4274752/1.jquery.min.3.7.1.js"></script>
+
+  <!-- ==================== 3. AOS (滚动动画) ==================== -->
+  <link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css">
+  <script src="https://rozup.ir/view/4274751/3.aos.2.3.1.js"></script>
+
+  <!-- ==================== 4. Fancybox (图片灯箱) ==================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fancyapps/ui@5.0/dist/fancybox/fancybox.css">
+  <script src="https://rozup.ir/view/4274754/4.fancybox.umd.5.0.js"></script>
+
+  <!-- ==================== 5. Lozad (图片懒加载) ==================== -->
+  <script src="https://rozup.ir/view/4274749/5.lozad.min.1.16.0.js"></script>
+
+  <!-- ==================== 6. Plyr (视频播放器) ==================== -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css">
+  <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
+
+  <!-- ==================== 7. 主脚本 ==================== -->
+  <script src="https://rozup.ir/view/4274748/2.script1.0.js"></script>
+
   <style>
-    :root {
-      color-scheme: light;
-      --green: #159447;
-      --green-dark: #0e7837;
-      --page: #ffffff;
-      --surface: #f5f7f5;
-      --surface-2: #edf1ed;
-      --text: #171b18;
-      --muted: #68716b;
-      --line: #e1e7e2;
-      --shadow: 0 10px 28px rgba(18, 45, 28, .07);
-      --radius: 20px;
-      --ease: cubic-bezier(.22, 1, .36, 1);
+    /* ==================== Vazir 字体 ==================== */
+    @font-face {
+      font-family: 'Vazir';
+      src: url('https://blogix.ir/assets/font/Vazir/Vazir-Regular.eot');
+      src: url('https://blogix.ir/assets/font/Vazir/Vazir-Regular.eot?#iefix') format('embedded-opentype'),
+           url('https://blogix.ir/assets/font/Vazir/Vazir-Regular.woff2') format('woff2'),
+           url('https://blogix.ir/assets/font/Vazir/Vazir-Regular.woff') format('woff'),
+           url('https://blogix.ir/assets/font/Vazir/Vazir-Regular.ttf') format('truetype');
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: 'Vazir';
+      src: url('https://blogix.ir/assets/font/Vazir/Vazir-Bold.eot');
+      src: url('https://blogix.ir/assets/font/Vazir/Vazir-Bold.eot?#iefix') format('embedded-opentype'),
+           url('https://blogix.ir/assets/font/Vazir/Vazir-Bold.woff2') format('woff2'),
+           url('https://blogix.ir/assets/font/Vazir/Vazir-Bold.woff') format('woff'),
+           url('https://blogix.ir/assets/font/Vazir/Vazir-Bold.ttf') format('truetype');
+      font-weight: 700;
+      font-style: normal;
+      font-display: swap;
     }
 
+    :root {
+      color-scheme: light;
+      --green: #174b3b;
+      --green-dark: #10382d;
+      --page: #f7f3eb;
+      --surface: #eee8dc;
+      --surface-2: #e4dbcc;
+      --text: #20231f;
+      --muted: #6d6a61;
+      --line: #ded5c7;
+      --accent: #8d3f4a;
+      --shadow: 0 16px 42px rgba(40,31,20,.11);
+      --radius: 22px;
+      --ease: cubic-bezier(.22, 1, .36, 1);
+    }
     html[data-theme="dark"] {
       color-scheme: dark;
-      --page: #101311;
-      --surface: #191e1a;
-      --surface-2: #222923;
-      --text: #f4f7f4;
-      --muted: #a4afa7;
-      --line: #303a32;
-      --shadow: 0 12px 30px rgba(0, 0, 0, .22);
+      --page: #141916;
+      --surface: #1d2520;
+      --surface-2: #29342d;
+      --text: #f4f0e8;
+      --muted: #b3b5aa;
+      --line: #344038;
+      --green: #7cb49a;
+      --green-dark: #5c9b7c;
+      --accent: #d58b94;
+      --shadow: 0 16px 42px rgba(0,0,0,.3);
     }
 
     * { box-sizing: border-box; }
@@ -42,7 +100,7 @@
       min-width: 300px;
       background: var(--page);
       color: var(--text);
-      font-family: Vazirmatn, Tahoma, Arial, sans-serif;
+      font-family: 'Vazir', Tahoma, Arial, sans-serif;
       transition: background-color .35s ease, color .35s ease;
     }
     button, input { font: inherit; }
@@ -50,12 +108,13 @@
     a { color: inherit; text-decoration: none; }
     .site-shell { width: min(100% - 32px, 1120px); margin-inline: auto; }
 
-    /* Header */
+    /* ==================== Header ==================== */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: var(--page);
+      backdrop-filter: blur(16px);
+      background: color-mix(in srgb, var(--page) 90%, transparent);
       border-bottom: 1px solid var(--line);
       transition: background-color .35s ease, border-color .35s ease;
     }
@@ -65,6 +124,7 @@
       grid-template-columns: 1fr auto 1fr;
       align-items: center;
       gap: 16px;
+      direction: ltr;
     }
     .header-left { display: flex; align-items: center; justify-content: flex-start; }
     .header-actions {
@@ -77,59 +137,46 @@
       background: var(--surface);
     }
     .icon-button {
-      width: 44px;
-      height: 44px;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-      display: inline-grid;
-      place-items: center;
+      width: 44px; height: 44px;
+      border: 0; background: transparent; color: var(--text);
+      display: inline-grid; place-items: center;
       transition: background .22s ease, color .22s ease, transform .22s ease;
     }
     .icon-button:hover { background: var(--surface-2); color: var(--green); }
     .icon-button:active { transform: scale(.93); }
     .action-divider { width: 1px; height: 24px; background: var(--line); }
     .brand {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      display: inline-flex; align-items: center; justify-content: center;
       gap: 10px;
       font-size: clamp(17px, 2.2vw, 22px);
       font-weight: 900;
       letter-spacing: -.5px;
       white-space: nowrap;
+      direction: rtl;
     }
     .brand-mark {
-      width: 34px;
-      height: 34px;
+      width: 34px; height: 34px;
       border-radius: 11px;
-      display: grid;
-      place-items: center;
+      display: grid; place-items: center;
       color: #fff;
       background: var(--green);
-      font-size: 15px;
-      font-weight: 900;
+      font-size: 15px; font-weight: 900;
     }
     .menu-button {
-      width: 44px;
-      height: 44px;
+      width: 44px; height: 44px;
       border: 1px solid var(--line);
       border-radius: 14px;
-      display: grid;
-      place-items: center;
-      background: var(--surface);
-      color: var(--text);
+      display: grid; place-items: center;
+      background: var(--surface); color: var(--text);
       transition: background .25s ease, transform .25s ease;
     }
     .menu-button:hover { background: var(--surface-2); }
     .menu-button:active { transform: scale(.94); }
     .menu-lines { display: grid; gap: 5px; }
     .menu-lines span {
-      width: 19px;
-      height: 2px;
-      border-radius: 3px;
+      width: 19px; height: 2px; border-radius: 3px;
       background: currentColor;
-      transition: width .25s var(--ease), transform .25s var(--ease);
+      transition: width .25s var(--ease);
     }
     .menu-button[aria-expanded="true"] .menu-lines span:nth-child(2) { width: 13px; }
     .menu-button[aria-expanded="true"] .menu-lines span:nth-child(3) { width: 16px; }
@@ -143,233 +190,251 @@
       border-radius: 18px;
       background: var(--page);
       box-shadow: var(--shadow);
-      opacity: 0;
-      visibility: hidden;
+      opacity: 0; visibility: hidden;
       transform: translateY(-8px);
       transition: opacity .22s ease, transform .22s var(--ease), visibility .22s;
     }
     .menu-panel.open { opacity: 1; visibility: visible; transform: translateY(0); }
     .menu-panel a {
-      display: block;
-      padding: 13px 14px;
-      border-radius: 11px;
-      color: var(--text);
+      display: block; padding: 13px 14px;
+      border-radius: 11px; color: var(--text);
       transition: background .2s ease, color .2s ease;
     }
     .menu-panel a:hover { background: var(--surface); color: var(--green); }
 
-    /* Hero slider */
+    /* ==================== Hero Slider ==================== */
     main { padding-bottom: 56px; }
-    .hero-section { padding-top: 28px; }
+    .hero-section { padding-top: 24px; }
     .slider {
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
       min-height: clamp(280px, 43vw, 470px);
-      border-radius: 26px;
+      border-radius: 28px;
       background: var(--surface);
+      box-shadow: var(--shadow);
       isolation: isolate;
     }
     .slides { position: absolute; inset: 0; }
     .slide {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      align-items: end;
-      opacity: 0;
-      visibility: hidden;
+      position: absolute; inset: 0;
+      display: grid; align-items: end;
+      opacity: 0; visibility: hidden;
       transition: opacity .75s ease, visibility .75s ease;
     }
     .slide.active { opacity: 1; visibility: visible; }
     .slide img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      object-fit: cover; z-index: -2;
       transform: scale(1.035);
       transition: transform 7s linear;
     }
     .slide.active img { transform: scale(1); }
     .slide::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: linear-gradient(0deg, rgba(0,0,0,.82) 0%, rgba(0,0,0,.38) 46%, rgba(0,0,0,.04) 100%);
+      content: ""; position: absolute; inset: 0; z-index: -1;
+      background: linear-gradient(0deg, rgba(13,22,18,.91), rgba(13,22,18,.48) 48%, rgba(13,22,18,.08));
     }
     .slide-content {
       width: min(760px, 100%);
       padding: clamp(24px, 5vw, 58px);
       color: #fff;
-      transform: translateY(16px);
-      opacity: 0;
+      transform: translateY(16px); opacity: 0;
       transition: opacity .65s ease .12s, transform .65s var(--ease) .12s;
     }
     .slide.active .slide-content { transform: translateY(0); opacity: 1; }
-    .slide-post-link { display:block; color:inherit; text-decoration:none; }
     .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px;
       margin-bottom: 12px;
-      font-size: 13px;
-      font-weight: 800;
-      color: #d7ffe4;
+      font-size: 13px; font-weight: 800;
+      color: #f0d7b0;
     }
     .eyebrow::before {
-      content: "";
-      width: 22px;
-      height: 3px;
-      border-radius: 4px;
-      background: #45d477;
+      content: ""; width: 22px; height: 3px;
+      border-radius: 4px; background: var(--accent);
     }
     .slide h1, .slide h2 {
-      margin: 0 0 12px;
-      max-width: 680px;
+      margin: 0 0 12px; max-width: 680px;
       font-size: clamp(24px, 4.2vw, 44px);
-      line-height: 1.45;
-      font-weight: 900;
+      line-height: 1.45; font-weight: 900;
     }
     .slide p {
-      max-width: 620px;
-      margin: 0;
+      max-width: 620px; margin: 0;
       color: rgba(255,255,255,.84);
       font-size: clamp(13px, 1.5vw, 16px);
       line-height: 2;
     }
     .slider-controls {
-      position: absolute;
-      z-index: 5;
+      position: absolute; z-index: 5;
       left: clamp(18px, 3vw, 32px);
       bottom: clamp(18px, 3vw, 30px);
-      display: flex;
-      align-items: center;
-      gap: 10px;
+      display: flex; align-items: center; gap: 10px;
     }
     .slider-arrow {
-      width: 38px;
-      height: 38px;
+      width: 38px; height: 38px;
       border: 1px solid rgba(255,255,255,.42);
       border-radius: 50%;
-      color: #fff;
-      background: rgba(0,0,0,.18);
-      display: grid;
-      place-items: center;
+      color: #fff; background: rgba(0,0,0,.18);
+      display: grid; place-items: center;
       backdrop-filter: blur(6px);
       transition: background .2s ease, transform .2s ease;
     }
     .slider-arrow:hover { background: var(--green); transform: scale(1.05); }
     .slider-dots { display: flex; align-items: center; gap: 6px; }
     .slider-dot {
-      width: 7px;
-      height: 7px;
-      padding: 0;
-      border: 0;
-      border-radius: 99px;
-      background: rgba(255,255,255,.55);
+      width: 7px; height: 7px; padding: 0; border: 0;
+      border-radius: 99px; background: rgba(255,255,255,.55);
       transition: width .3s var(--ease), background .3s ease;
     }
     .slider-dot.active { width: 23px; background: #fff; }
 
-    /* Posts */
+    /* ==================== Posts ==================== */
     .posts-section { padding-top: 46px; }
     .section-heading {
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: 18px;
-      margin-bottom: 22px;
+      display: flex; align-items: end; justify-content: space-between;
+      gap: 18px; margin-bottom: 22px;
+      padding: 0 0 18px;
+      border-bottom: 1px solid var(--line);
     }
     .section-heading h2 {
       margin: 0;
       font-size: clamp(21px, 3vw, 28px);
       font-weight: 900;
     }
-    .section-heading p { margin: 7px 0 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
-    .section-accent { width: 42px; height: 4px; margin-top: 13px; border-radius: 4px; background: var(--green); }
+    .section-accent {
+      width: 54px; height: 4px;
+      margin-top: 13px;
+      border-radius: 4px;
+      background: var(--accent);
+    }
     .posts-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 22px;
     }
     .post-card {
-      min-width: 0;
-      overflow: hidden;
+      min-width: 0; overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: var(--radius);
+      border-radius: 20px;
       background: var(--page);
-      box-shadow: 0 2px 0 rgba(0,0,0,0);
-      transition: transform .35s var(--ease), box-shadow .35s ease, border-color .35s ease, background .35s ease;
-      animation: cardFade .65s both;
+      box-shadow: 0 5px 18px rgba(40,31,20,.04);
+      transition: transform .35s var(--ease), box-shadow .35s ease, border-color .35s ease;
     }
-    .post-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); border-color: color-mix(in srgb, var(--green) 35%, var(--line)); }
-    .post-image-wrap { aspect-ratio: 16 / 9; overflow: hidden; background: var(--surface); }
-    .post-image { width: 100%; height: 100%; display: block; object-fit: cover; transition: transform .6s var(--ease); }
-    .post-card:hover .post-image { transform: scale(1.045); }
-    .post-body { padding: 20px; }
-    .post-category { color: var(--green); font-size: 12px; font-weight: 800; }
-    .post-title { margin: 9px 0 10px; font-size: 18px; line-height: 1.7; font-weight: 900; }
-    .post-description { min-height: 76px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.9; }
-    .read-more {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      min-height: 42px;
-      margin-top: 18px;
-      padding: 0 16px;
+    .post-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+      border-color: color-mix(in srgb, var(--green) 35%, var(--line));
+    }
+    .post-card:nth-child(3n+1) { border-top: 3px solid var(--accent); }
+    .post-card:nth-child(3n+2) { border-top: 3px solid var(--green); }
+    .post-card:nth-child(3n)   { border-top: 3px solid #b18b52; }
+
+    .blogix-post { min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--page); box-shadow: var(--shadow); }
+    .blogix-cover { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--surface); }
+    .blogix-cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s var(--ease); }
+    .blogix-post:hover .blogix-cover img { transform: scale(1.045); }
+    .blogix-body { padding: 18px; }
+    .blogix-title { margin: 0 0 10px; font-size: 18px; line-height: 1.8; font-weight: 900; }
+    .blogix-content { color: var(--muted); line-height: 2; font-size: 14px; overflow-wrap: anywhere; }
+    .blogix-content img { max-width: 100%; height: auto; border-radius: 12px; }
+    .blogix-post-footer {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 12px; margin-top: 18px;
+    }
+    .blogix-read-more {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 9px; min-height: 40px; padding: 0 15px;
       border: 1px solid var(--green);
       border-radius: 12px;
-      background: var(--green);
-      color: #fff;
-      font-size: 13px;
-      font-weight: 800;
-      transition: background .22s ease, border-color .22s ease, transform .22s ease;
+      background: var(--green); color: #fff;
+      font-size: 13px; font-weight: 800;
+      transition: background .2s ease, transform .2s ease;
     }
-    .read-more:hover { background: var(--green-dark); border-color: var(--green-dark); transform: translateY(-2px); }
-    .read-more:active { transform: scale(.97); }
-    .read-more svg { width: 15px; height: 15px; }
-    .load-more-wrap { display: flex; justify-content: center; padding-top: 28px; }
-    .load-more {
-      min-height: 46px;
-      padding: 0 24px;
+    .blogix-read-more:hover { background: var(--green-dark); transform: translateY(-2px); }
+    .blogix-read-more svg { width: 17px; height: 17px; }
+    .blogix-views {
+      display: inline-flex; align-items: center; gap: 7px;
+      color: var(--muted); font-size: 12px; white-space: nowrap;
+    }
+    .blogix-views svg { width: 18px; height: 18px; flex: none; }
+
+    .blogix-pagination, .blogix-stats {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px; margin-top: 22px;
+    }
+    .blogix-pagination a {
+      padding: 12px 16px;
       border: 1px solid var(--line);
-      border-radius: 13px;
+      border-radius: 12px;
       background: var(--surface);
-      color: var(--text);
-      font-weight: 800;
-      transition: background .2s ease, color .2s ease, transform .2s ease;
+      text-align: center;
     }
-    .load-more:hover { background: var(--green); border-color: var(--green); color: #fff; }
-    .load-more:active { transform: scale(.97); }
-    .site-footer { padding: 34px 0 30px; border-top: 1px solid var(--line); color: var(--muted); text-align: right; font-size: 13px; }
-    .footer-grid { display:grid; grid-template-columns:1.35fr 1fr 1fr; gap:34px; align-items:start; }
-    .footer-column { min-width:0; }
-    .footer-column h3 { margin:0 0 14px; color:var(--text); font-size:15px; font-weight:800; }
-    .footer-description-title { display:block; margin-bottom:10px; color:var(--text); font-size:17px; line-height:1.9; font-weight:900; }
-    .footer-description { margin:0; max-width:440px; line-height:2.1; color:var(--muted); }
-    .footer-links { display:grid; gap:9px; margin:0; padding:0; list-style:none; }
-    .footer-links a,.footer-contact a { color:var(--muted); text-decoration:none; transition:color .2s ease; }
-    .footer-links a:hover,.footer-contact a:hover { color:var(--green); }
-    .footer-contact { display:grid; gap:10px; margin:0; padding:0; list-style:none; line-height:1.9; overflow-wrap:anywhere; }
-    .footer-bottom { margin-top:28px; padding-top:18px; border-top:1px solid var(--line); text-align:center; }
-    .footer-bottom .blogix-copyright { display:block; margin-top:0; }
-    @media(max-width:760px) { .footer-grid { grid-template-columns:1fr 1fr; gap:26px 20px; } .footer-about { grid-column:1/-1; } }
-    @media(max-width:480px) { .footer-grid { grid-template-columns:1fr; gap:22px; } .footer-about { grid-column:auto; } .site-footer { padding:28px 0 24px; } }
+    .blogix-stat {
+      min-width: 0; padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--surface);
+    }
+    .blogix-stat h3 { margin: 0 0 10px; font-size: 15px; }
+    .blogix-stat ul { margin: 0; padding: 0 18px 0 0; }
+    .blogix-stat li { padding: 7px 0; line-height: 1.8; overflow-wrap: anywhere; }
+    .blogix-stat a:hover { color: var(--green); }
+    .blogix-stat small { color: var(--muted); }
+    .blogix-custom { margin-top: 20px; }
+    .blogix-copyright { color: var(--muted); font-size: 12px; margin-top: 12px; }
 
-    @keyframes cardFade {
-      from { opacity: 0; transform: translateY(12px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* ==================== Footer ==================== */
+    .site-footer {
+      padding: 34px 0 30px;
+      border-top: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--muted);
+      text-align: right;
+      font-size: 13px;
+      margin-top: 20px;
     }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr 1fr;
+      gap: 34px; align-items: start;
+    }
+    .footer-column { min-width: 0; }
+    .footer-column h3 { margin: 0 0 14px; color: var(--text); font-size: 15px; font-weight: 800; }
+    .footer-description-title { display: block; margin-bottom: 10px; color: var(--text); font-size: 17px; line-height: 1.9; font-weight: 900; }
+    .footer-description { margin: 0; max-width: 440px; line-height: 2.1; color: var(--muted); }
+    .footer-links { display: grid; gap: 9px; margin: 0; padding: 0; list-style: none; }
+    .footer-links a, .footer-contact a { color: var(--muted); transition: color .2s ease; }
+    .footer-links a:hover, .footer-contact a:hover { color: var(--green); }
+    .footer-contact { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; line-height: 1.9; overflow-wrap: anywhere; }
+    .footer-bottom { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--line); text-align: center; }
+    .footer-bottom .blogix-copyright { display: block; margin-top: 0; }
 
-    @media (min-width: 1280px) {
-      .site-shell { width: min(100% - 48px, 1120px); }
+    /* ==================== Search ==================== */
+    .search-panel { display: none; padding: 0 0 16px; }
+    .search-panel.open { display: block; }
+    .search-form { display: flex; gap: 10px; align-items: center; }
+    .search-input {
+      width: 100%; min-width: 0; height: 48px;
+      padding: 0 16px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: var(--surface); color: var(--text);
+      outline: none;
     }
+    .search-input:focus {
+      border-color: var(--green);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 15%, transparent);
+    }
+    .search-status { margin: 9px 3px 0; color: var(--muted); font-size: 13px; }
+    .post-card[hidden] { display: none !important; }
+
+    /* ==================== Responsive ==================== */
     @media (max-width: 900px) {
-      .posts-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-      .post-description { min-height: 0; }
+      .posts-grid { gap: 16px; }
       .slider-controls { bottom: 18px; }
+    }
+    @media (max-width: 760px) {
+      .footer-grid { grid-template-columns: 1fr 1fr; gap: 26px 20px; }
+      .footer-about { grid-column: 1 / -1; }
     }
     @media (max-width: 560px) {
       .site-shell { width: calc(100% - 24px); }
@@ -386,86 +451,39 @@
       .posts-section { padding-top: 32px; }
       .section-heading { align-items: start; margin-bottom: 17px; }
       .posts-grid { grid-template-columns: 1fr; gap: 15px; }
-      .post-card { display: block; }
-      .post-image-wrap { aspect-ratio: 16 / 9; min-height: 0; }
-      .post-body { padding: 14px; }
-      .blogix-title { margin: 0 0 10px; font-size: 16px; line-height: 1.7; }
-      .blogix-content { font-size: 13px; line-height: 1.9; }
-      .blogix-post-footer { gap: 10px; margin-top: 16px; }
-      .blogix-read-more { min-height: 36px; padding: 0 12px; font-size: 12px; }
+      .blogix-cover { aspect-ratio: 16 / 9; }
+      .blogix-body { padding: 14px; }
+      .blogix-title { font-size: 16px; }
+      .blogix-pagination, .blogix-stats { grid-template-columns: 1fr; }
+      .site-footer { text-align: right; }
+    }
+    @media (max-width: 480px) {
+      .footer-grid { grid-template-columns: 1fr; gap: 22px; }
+      .footer-about { grid-column: auto; }
+      .site-footer { padding: 28px 0 24px; }
     }
     @media (max-width: 360px) {
       .site-shell { width: calc(100% - 16px); }
-      .header-inner { gap: 5px; }
       .brand { font-size: 14px; }
       .brand-mark { width: 27px; height: 27px; }
       .icon-button, .menu-button { width: 36px; height: 36px; }
       .slider { min-height: 365px; }
       .slide-content { padding-inline: 16px; }
       .slide h1, .slide h2 { font-size: 23px; }
-      .post-card { grid-template-columns: 34% minmax(0, 1fr); }
-      .post-body { padding: 11px; }
-      .post-title { font-size: 14px; }
-      .post-description { -webkit-line-clamp: 2; }
+      .blogix-title { font-size: 14px; }
     }
     @media (prefers-reduced-motion: reduce) {
-      *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+      }
     }
-  
-    /* Visual refinement: theater/culture identity */
-    :root { --green:#174b3b; --green-dark:#10382d; --page:#f7f3eb; --surface:#eee8dc; --surface-2:#e4dbcc; --text:#20231f; --muted:#6d6a61; --line:#ded5c7; --accent:#8d3f4a; --shadow:0 16px 42px rgba(40,31,20,.11); --radius:22px; }
-    html[data-theme="dark"] { --page:#141916; --surface:#1d2520; --surface-2:#29342d; --text:#f4f0e8; --muted:#b3b5aa; --line:#344038; --green:#7cb49a; --green-dark:#5c9b7c; --accent:#d58b94; --shadow:0 16px 42px rgba(0,0,0,.3); }
-    .header-inner { direction:ltr; } .header-left { justify-content:flex-start; } .brand { direction:rtl; }
-    .site-header { backdrop-filter:blur(16px); background:color-mix(in srgb,var(--page) 90%,transparent); }
-    .hero-section { padding-top:24px; } .slider { border-radius:28px; box-shadow:var(--shadow); }
-    .slide::after { background:linear-gradient(0deg,rgba(13,22,18,.91),rgba(13,22,18,.48) 48%,rgba(13,22,18,.08)); }
-    .eyebrow { color:#f0d7b0; } .eyebrow::before { background:var(--accent); }
-    .section-heading { padding:0 0 18px; border-bottom:1px solid var(--line); } .section-accent { background:var(--accent); width:54px; }
-    .post-card { border-radius:20px; box-shadow:0 5px 18px rgba(40,31,20,.04); }
-    .post-card:nth-child(3n+1) { border-top:3px solid var(--accent); } .post-card:nth-child(3n+2) { border-top:3px solid var(--green); } .post-card:nth-child(3n) { border-top:3px solid #b18b52; }
-    .post-category { color:var(--accent); } .read-more { background:var(--green); border-color:var(--green); }
-    .site-footer { margin-top:20px; background:var(--surface); }
-    .blogix-post { min-width:0; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:var(--page); box-shadow:var(--shadow); }
-    .blogix-cover { position:relative; aspect-ratio:16/9; overflow:hidden; background:var(--surface); }
-    .blogix-cover img { width:100%; height:100%; object-fit:cover; display:block; }
-    .blogix-post-footer { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-top:18px; }
-    .blogix-read-more { display:inline-flex; align-items:center; justify-content:center; gap:9px; min-height:40px; padding:0 15px; border:1px solid var(--green); border-radius:12px; background:var(--green); color:#fff; font-size:13px; font-weight:800; transition:background .2s ease,transform .2s ease; }
-    .blogix-read-more:hover { background:var(--green-dark); transform:translateY(-2px); }
-    .blogix-read-more svg { width:17px; height:17px; }
-    .blogix-views { display:inline-flex; align-items:center; gap:7px; color:var(--muted); font-size:12px; white-space:nowrap; }
-    .blogix-views svg { width:18px; height:18px; flex:none; }
-    .blogix-body { padding:18px; }
-    .blogix-title { margin:0 0 10px; font-size:18px; line-height:1.8; font-weight:900; }
-    .blogix-tags { display:flex; flex-wrap:wrap; gap:7px; margin:0 0 12px; }
-    .blogix-tags a,.blogix-action { display:inline-flex; align-items:center; gap:6px; padding:7px 10px; border:1px solid var(--line); border-radius:10px; color:var(--muted); font-size:12px; }
-    .blogix-content { color:var(--muted); line-height:2; font-size:14px; overflow-wrap:anywhere; }
-    .blogix-content img { max-width:100%; height:auto; border-radius:12px; }
-    .blogix-actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
-    .blogix-action:hover,.blogix-tags a:hover { color:var(--green); border-color:var(--green); }
-    .blogix-pagination,.blogix-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:22px; }
-    .blogix-pagination a { padding:12px 16px; border:1px solid var(--line); border-radius:12px; background:var(--surface); text-align:center; }
-    .blogix-stat { min-width:0; padding:16px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
-    .blogix-stat h3 { margin:0 0 10px; font-size:15px; }
-    .blogix-stat ul { margin:0; padding:0 18px 0 0; }
-    .blogix-stat li { padding:7px 0; line-height:1.8; overflow-wrap:anywhere; }
-    .blogix-stat a:hover { color:var(--green); }
-    .blogix-stat small { color:var(--muted); }
-    .blogix-custom { margin-top:20px; }
-    .blogix-profile { margin-top:18px; padding:18px; border:1px solid var(--line); border-radius:16px; background:var(--surface); }
-    .blogix-profile h3 { margin-top:0; }
-    .blogix-copyright { color:var(--muted); font-size:12px; margin-top:12px; }
-    .blogix-comments { margin-top:18px; }
-    @media(max-width:560px) { .blogix-pagination,.blogix-stats { grid-template-columns:1fr; } .blogix-body { padding:14px; } }
-    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; } .footer-note { color:var(--muted); }
-    .search-panel { display:none; padding:0 0 16px; } .search-panel.open { display:block; }
-    .search-form { display:flex; gap:10px; align-items:center; }
-    .search-input { width:100%; min-width:0; height:48px; padding:0 16px; border:1px solid var(--line); border-radius:14px; background:var(--surface); color:var(--text); outline:none; }
-    .search-input:focus { border-color:var(--green); box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 15%,transparent); }
-    .search-status { margin:9px 3px 0; color:var(--muted); font-size:13px; } .post-card[hidden] { display:none !important; }
-    @media(max-width:560px) { .header-inner { direction:ltr; } .site-footer { text-align:right; } .footer-inner { align-items:flex-start; flex-direction:column; gap:6px; } }
-</style>
+  </style>
 </head>
 <body>
+
   <header class="site-header">
     <div class="site-shell header-inner">
       <div class="header-left">
@@ -491,12 +509,14 @@
         </button>
       </div>
     </div>
+
     <div class="site-shell search-panel" id="searchPanel" aria-hidden="true">
       <form class="search-form" id="searchForm" role="search">
         <input class="search-input" id="searchInput" type="search" placeholder="جستجو در عنوان و توضیحات مطالب..." aria-label="عبارت جستجو">
       </form>
       <p class="search-status" id="searchStatus" aria-live="polite"></p>
     </div>
+
     <nav class="menu-panel" id="menuPanel" aria-label="منوی اصلی">
       <a href="#top">خانه</a>
       <a href="#posts">مطالب سایت</a>
@@ -507,7 +527,32 @@
   <main id="top">
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
-        <div class="slides" id="slidesContainer"></div>
+        <div class="slides">
+          <article class="slide active" aria-hidden="false">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" alt="چشم‌انداز طبیعت">
+            <div class="slide-content">
+              <span class="eyebrow">پیشنهاد سردبیر</span>
+              <h1>داستان‌هایی برای دیدن، خواندن و تجربه کردن</h1>
+              <p>مطالب منتخب سایت را اینجا قرار بده؛ هر اسلاید می‌تواند تصویر، عنوان و توضیح کوتاه یک پست باشد.</p>
+            </div>
+          </article>
+          <article class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1800&q=85" alt="کتاب باز روی میز">
+            <div class="slide-content">
+              <span class="eyebrow">مطالعه و ایده</span>
+              <h2>از یک صفحه تا یک دنیای تازه</h2>
+              <p>برای معرفی نوشته‌ها، تجربه‌ها و موضوع‌هایی که ارزش مکث کردن دارند.</p>
+            </div>
+          </article>
+          <article class="slide" aria-hidden="true">
+            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85" alt="مسیر کوهستانی">
+            <div class="slide-content">
+              <span class="eyebrow">تازه‌های سایت</span>
+              <h2>همراه تازه‌ترین مطالب سایت باش</h2>
+              <p>اسلایدر به‌صورت خودکار جابه‌جا می‌شود و با دکمه‌ها هم می‌توانی اسلایدها را کنترل کنی.</p>
+            </div>
+          </article>
+        </div>
         <div class="slider-controls">
           <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14.5 5-7 7 7 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -530,9 +575,15 @@
 
       <div class="posts-grid">
         <BLOGIX>
-          <article class="blogix-post post-card" id="post<-PostId->">
+          <article class="blogix-post post-card" id="post<-PostId->" data-aos="fade-up">
             <div class="blogix-cover">
-              <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy">
+              <img
+                src="<-PostCoverUrl->"
+                alt="<-PostTitle->"
+                loading="lazy"
+                data-fallback="https://rozup.ir/view/4366658/LOGO.webp"
+                onerror="this.onerror=null;this.src='https://rozup.ir/view/4366658/LOGO.webp';"
+              >
             </div>
             <div class="blogix-body">
               <h3 class="blogix-title"><a href="<-PostLink->">مشاهده <-PostTitle-></a></h3>
@@ -564,8 +615,18 @@
       <BlogCustomHtmlBlock><div class="blogix-custom"><-BlogCustomHtml-></div></BlogCustomHtmlBlock>
 
       <div class="blogix-stats">
-        <BlogMostVisitedBlock><section class="blogix-stat"><h3>پربازدیدترین مطالب</h3><ul><BlogMostVisited><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostVisitCount-> بازدید</small></li></BlogMostVisited></ul></section></BlogMostVisitedBlock>
-        <BlogPreviousItemsBlock><section class="blogix-stat"><h3>آخرین مطالب</h3><ul><BlogPreviousItems><li><a href="<-PostLink->">مشاهده <-PostTitle-></a></li></BlogPreviousItems></ul></section></BlogPreviousItemsBlock>
+        <BlogMostVisitedBlock>
+          <section class="blogix-stat">
+            <h3>پربازدیدترین مطالب</h3>
+            <ul><BlogMostVisited><li><a href="<-PostLink->"><-PostTitle-></a> <small><-PostVisitCount-> بازدید</small></li></BlogMostVisited></ul>
+          </section>
+        </BlogMostVisitedBlock>
+        <BlogPreviousItemsBlock>
+          <section class="blogix-stat">
+            <h3>آخرین مطالب</h3>
+            <ul><BlogPreviousItems><li><a href="<-PostLink->">مشاهده <-PostTitle-></a></li></BlogPreviousItems></ul>
+          </section>
+        </BlogPreviousItemsBlock>
       </div>
     </section>
   </main>
@@ -605,8 +666,42 @@
     </div>
   </footer>
 
-
   <script>
+    /* ==================== 初始化 AOS ==================== */
+    if (typeof AOS !== 'undefined') {
+      AOS.init({ once: true, offset: 60, duration: 650, easing: 'ease-out-cubic' });
+    }
+
+    /* ==================== 初始化 Fancybox ==================== */
+    if (typeof Fancybox !== 'undefined') {
+      Fancybox.bind('[data-fancybox]', {});
+    }
+
+    /* ==================== 初始化 Lozad（懒加载） ==================== */
+    if (typeof lozad !== 'undefined') {
+      const observer = lozad('.blogix-cover img', {
+        loaded: function(el) { el.classList.add('is-loaded'); }
+      });
+      observer.observe();
+    }
+
+    /* ==================== 初始化 Plyr（视频播放器） ==================== */
+    if (typeof Plyr !== 'undefined') {
+      const players = Plyr.setup('.blogix-content video');
+      // 如果内容区有 video 标签，会自动被包装为 Plyr 播放器
+    }
+
+    /* ==================== 分享 & 点赞（保留原有功能） ==================== */
+    function sharePost(title, url) {
+      if (navigator.share) navigator.share({ title, text: title, url }).catch(() => {});
+      else window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title), "_blank", "noopener");
+    }
+    function customLikeToggle(element, postId) {
+      if (typeof like === "function") like(postId);
+      element.classList.toggle("liked");
+    }
+
+    /* ==================== 主逻辑（主题、菜单、搜索、滑块） ==================== */
     (() => {
       const root = document.documentElement;
       const themeButton = document.getElementById('themeButton');
@@ -618,49 +713,6 @@
       const searchStatus = document.getElementById('searchStatus');
       const searchForm = document.getElementById('searchForm');
       const postCards = Array.from(document.querySelectorAll('.post-card'));
-      const defaultPostImage = 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1200&q=85';
-      document.querySelectorAll('.blogix-cover img').forEach(img => {
-        const source = (img.getAttribute('src') || '').trim();
-        if (!source || source === window.location.href || source.includes('<-PostCoverUrl->')) img.src = defaultPostImage;
-        img.addEventListener('error', () => { if (!img.dataset.fallbackApplied) { img.dataset.fallbackApplied = 'true'; img.src = defaultPostImage; } });
-      });
-      const slidesContainer = document.getElementById('slidesContainer');
-      postCards.slice(0, 3).forEach((card, index) => {
-        const titleElement = card.querySelector('.blogix-title a, .blogix-title');
-        const imageElement = card.querySelector('.blogix-cover img');
-        const descriptionElement = card.querySelector('.blogix-content');
-        const postLink = titleElement && titleElement.closest('a') ? titleElement.closest('a').href : '#posts';
-        const postTitle = (titleElement?.textContent || 'مطالب مرتجی ۳۱۳').trim();
-        const postImage = (imageElement?.getAttribute('src') || '').trim();
-        const description = (descriptionElement?.textContent || '').replace(/\\s+/g, ' ').trim().slice(0, 190);
-        const slide = document.createElement('article');
-        slide.className = 'slide' + (index === 0 ? ' active' : '');
-        slide.setAttribute('aria-hidden', String(index !== 0));
-
-        const image = document.createElement('img');
-        image.src = postImage && !postImage.includes('<-PostCoverUrl->') ? postImage : defaultPostImage;
-        image.alt = postTitle;
-        image.addEventListener('error', () => { image.src = defaultPostImage; }, { once: true });
-
-        const link = document.createElement('a');
-        link.className = 'slide-content slide-post-link';
-        link.href = postLink;
-        link.setAttribute('aria-label', 'مشاهده مطلب: ' + postTitle);
-
-        const eyebrow = document.createElement('span');
-        eyebrow.className = 'eyebrow';
-        eyebrow.textContent = 'از تازه‌ترین مطالب';
-
-        const heading = document.createElement('h2');
-        heading.textContent = postTitle;
-
-        const excerpt = document.createElement('p');
-        excerpt.textContent = description || 'برای مشاهده و خواندن این مطلب وارد صفحه نوشته شوید.';
-
-        link.append(eyebrow, heading, excerpt);
-        slide.append(image, link);
-        slidesContainer.appendChild(slide);
-      });
       const slides = Array.from(document.querySelectorAll('.slide'));
       const dotsWrap = document.getElementById('sliderDots');
       const slider = document.getElementById('slider');
@@ -668,6 +720,7 @@
       let slideTimer;
       const slideDelay = 6000;
 
+      /* ---------- 主题切换 ---------- */
       function setTheme(theme) {
         root.dataset.theme = theme;
         const isDark = theme === 'dark';
@@ -683,6 +736,7 @@
       setTheme(savedTheme === 'dark' ? 'dark' : 'light');
       themeButton.addEventListener('click', () => setTheme(root.dataset.theme === 'dark' ? 'light' : 'dark'));
 
+      /* ---------- 菜单 ---------- */
       menuButton.addEventListener('click', () => {
         const isOpen = menuPanel.classList.toggle('open');
         menuButton.setAttribute('aria-expanded', String(isOpen));
@@ -700,6 +754,7 @@
         }
       });
 
+      /* ---------- 滑块 ---------- */
       slides.forEach((_, index) => {
         const dot = document.createElement('button');
         dot.type = 'button';
@@ -734,6 +789,7 @@
       slider.addEventListener('focusout', restartTimer);
       restartTimer();
 
+      /* ---------- 搜索 ---------- */
       function runSearch() {
         const query = searchInput.value.trim().toLocaleLowerCase('fa');
         let matches = 0;
@@ -748,7 +804,7 @@
         const isOpen = searchPanel.classList.toggle('open');
         searchPanel.setAttribute('aria-hidden', String(!isOpen));
         if (isOpen) {
-          document.getElementById('posts').scrollIntoView({behavior:'smooth',block:'start'});
+          document.getElementById('posts').scrollIntoView({ behavior: 'smooth', block: 'start' });
           setTimeout(() => searchInput.focus(), 250);
         } else {
           searchInput.value = '';
