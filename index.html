@@ -709,10 +709,30 @@
       const searchInput = document.getElementById('searchInput');
       const searchStatus = document.getElementById('searchStatus');
       const searchForm = document.getElementById('searchForm');
-      const postCards = Array.from(document.querySelectorAll('.post-card'));
       const allSlides = Array.from(document.querySelectorAll('.slides .slide'));
       allSlides.slice(3).forEach(slide => slide.remove());
       const slides = Array.from(document.querySelectorAll('.slides .slide'));
+
+      /* ---------- جداسازی سه مطلب اسلایدر از فهرست مطالب ---------- */
+      const postGrid = document.querySelector('.posts-grid');
+      const postCards = Array.from(postGrid.querySelectorAll('.post-card'));
+      postCards.slice(0, 3).forEach(card => card.remove());
+
+      /* ---------- حذف قاب تصویرِ پست‌های بدون تصویر؛ بدون تصویر جایگزین ---------- */
+      document.querySelectorAll('.blogix-cover img, .slides .slide img').forEach(img => {
+        const imageUrl = (img.getAttribute('src') || '').trim();
+        if (!imageUrl || imageUrl === 'about:blank') {
+          const cover = img.closest('.blogix-cover');
+          if (cover) cover.remove();
+          else img.remove();
+          return;
+        }
+        img.addEventListener('error', () => {
+          const cover = img.closest('.blogix-cover');
+          if (cover) cover.remove();
+          else img.remove();
+        }, { once: true });
+      });
       slides.forEach((slide, index) => {
         slide.classList.toggle('active', index === 0);
         slide.setAttribute('aria-hidden', String(index !== 0));
@@ -769,6 +789,7 @@
       const dots = Array.from(dotsWrap.children);
 
       function showSlide(index, resetTimer = false) {
+        if (!slides.length) return;
         activeIndex = (index + slides.length) % slides.length;
         slides.forEach((slide, i) => {
           const active = i === activeIndex;
@@ -778,11 +799,11 @@
         });
         if (resetTimer) restartTimer();
       }
-      function nextSlide() { showSlide(activeIndex + 1); }
+      function nextSlide() { if (slides.length > 1) showSlide(activeIndex + 1); }
       function prevSlide() { showSlide(activeIndex - 1, true); }
       function restartTimer() {
         clearInterval(slideTimer);
-        slideTimer = setInterval(nextSlide, slideDelay);
+        if (slides.length > 1) slideTimer = setInterval(nextSlide, slideDelay);
       }
       document.getElementById('nextSlide').addEventListener('click', () => showSlide(activeIndex + 1, true));
       document.getElementById('prevSlide').addEventListener('click', prevSlide);
