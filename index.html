@@ -262,6 +262,18 @@
       font-size: clamp(13px, 1.5vw, 16px);
       line-height: 2;
     }
+    .slide h2 a { color: inherit; }
+    .slide-post-text {
+      max-width: 620px;
+      max-height: 6em;
+      overflow: hidden;
+      color: rgba(255,255,255,.84);
+      font-size: clamp(13px, 1.5vw, 16px);
+      line-height: 2;
+    }
+    .slide-post-text img, .slide-post-text video, .slide-post-text iframe {
+      display: none !important;
+    }
     .slider-controls {
       position: absolute; z-index: 5;
       left: clamp(18px, 3vw, 32px);
@@ -447,6 +459,7 @@
       .slide-content { padding: 24px 20px 82px; }
       .slide h1, .slide h2 { font-size: 26px; }
       .slide p { font-size: 13px; }
+      .slide-post-text { font-size: 13px; max-height: 6em; }
       .slider-controls { left: 18px; bottom: 18px; }
       .posts-section { padding-top: 32px; }
       .section-heading { align-items: start; margin-bottom: 17px; }
@@ -528,30 +541,16 @@
     <section class="site-shell hero-section" aria-label="مطالب منتخب">
       <div class="slider" id="slider">
         <div class="slides">
-          <article class="slide active" aria-hidden="false">
-            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=85" alt="چشم‌انداز طبیعت">
-            <div class="slide-content">
-              <span class="eyebrow">پیشنهاد سردبیر</span>
-              <h1>داستان‌هایی برای دیدن، خواندن و تجربه کردن</h1>
-              <p>مطالب منتخب سایت را اینجا قرار بده؛ هر اسلاید می‌تواند تصویر، عنوان و توضیح کوتاه یک پست باشد.</p>
-            </div>
-          </article>
-          <article class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1519682337058-a94d519337bc?auto=format&fit=crop&w=1800&q=85" alt="کتاب باز روی میز">
-            <div class="slide-content">
-              <span class="eyebrow">مطالعه و ایده</span>
-              <h2>از یک صفحه تا یک دنیای تازه</h2>
-              <p>برای معرفی نوشته‌ها، تجربه‌ها و موضوع‌هایی که ارزش مکث کردن دارند.</p>
-            </div>
-          </article>
-          <article class="slide" aria-hidden="true">
-            <img src="https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=1800&q=85" alt="مسیر کوهستانی">
-            <div class="slide-content">
-              <span class="eyebrow">تازه‌های سایت</span>
-              <h2>همراه تازه‌ترین مطالب سایت باش</h2>
-              <p>اسلایدر به‌صورت خودکار جابه‌جا می‌شود و با دکمه‌ها هم می‌توانی اسلایدها را کنترل کنی.</p>
-            </div>
-          </article>
+          <BLOGIX>
+            <article class="slide" aria-hidden="true">
+              <img src="<-PostCoverUrl->" alt="<-PostTitle->" onerror="this.onerror=null;this.src='https://rozup.ir/view/4366658/LOGO.webp';">
+              <div class="slide-content">
+                <span class="eyebrow">تازه‌ترین مطالب</span>
+                <h2><a href="<-PostLink->"><-PostTitle-></a></h2>
+                <div class="slide-post-text"><-PostContent-></div>
+              </div>
+            </article>
+          </BLOGIX>
         </div>
         <div class="slider-controls">
           <button class="slider-arrow" id="prevSlide" type="button" aria-label="اسلاید قبلی">
@@ -713,7 +712,13 @@
       const searchStatus = document.getElementById('searchStatus');
       const searchForm = document.getElementById('searchForm');
       const postCards = Array.from(document.querySelectorAll('.post-card'));
-      const slides = Array.from(document.querySelectorAll('.slide'));
+      const allSlides = Array.from(document.querySelectorAll('.slides .slide'));
+      allSlides.slice(3).forEach(slide => slide.remove());
+      const slides = Array.from(document.querySelectorAll('.slides .slide'));
+      slides.forEach((slide, index) => {
+        slide.classList.toggle('active', index === 0);
+        slide.setAttribute('aria-hidden', String(index !== 0));
+      });
       const dotsWrap = document.getElementById('sliderDots');
       const slider = document.getElementById('slider');
       let activeIndex = 0;
