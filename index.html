@@ -2000,6 +2000,7 @@
                                                 <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy" class="lozad post-cover-img">
                                             </span>
                                         </PostCover>
+                                        <img src="https://rozup.ir/view/4366658/LOGO.webp" alt="لوگوی سایت" class="fallback-post-cover" loading="lazy" style="display:none">
                                         <span class="view-badge" title="<-visitCount-> بازدید">
                                             <i class="material-symbols-rounded">visibility</i>
                                             <span><-visitCount-></span>
@@ -2442,6 +2443,56 @@
             });
         }
 
+        //  تصویر جایگزین فقط برای پست‌های بدون تصویر
+        function setPostCoverFallback(wrapper) {
+            if (!wrapper || wrapper.dataset.fallbackChecked === 'true') return;
+            wrapper.dataset.fallbackChecked = 'true';
+
+            const coverImage = wrapper.querySelector('img.post-cover-img, .PostCover img, img:not(.fallback-post-cover)');
+            const fallbackImage = wrapper.querySelector('.fallback-post-cover');
+
+            if (!fallbackImage) return;
+
+            const showFallback = function() {
+                if (coverImage) coverImage.style.display = 'none';
+                fallbackImage.style.display = 'block';
+            };
+
+            if (!coverImage) {
+                showFallback();
+                return;
+            }
+
+            const imageUrl = (coverImage.getAttribute('src') || '').trim();
+            if (!imageUrl || imageUrl === '<-PostCoverUrl->' || imageUrl === 'about:blank') {
+                showFallback();
+                return;
+            }
+
+            if (coverImage.complete) {
+                if (coverImage.naturalWidth > 0) {
+                    fallbackImage.style.display = 'none';
+                } else {
+                    showFallback();
+                }
+                return;
+            }
+
+            coverImage.addEventListener('load', function() {
+                if (coverImage.naturalWidth > 0) {
+                    fallbackImage.style.display = 'none';
+                } else {
+                    showFallback();
+                }
+            }, { once: true });
+
+            coverImage.addEventListener('error', showFallback, { once: true });
+        }
+
+        function initPostCoverFallbacks() {
+            document.querySelectorAll('.cover-wrapper').forEach(setPostCoverFallback);
+        }
+
         //  CONTINUE BUTTON: مخفی در صفحه کامل پست 
         function hideContinueOnFullPost() {
             const currentPath = window.location.pathname;
@@ -2478,6 +2529,7 @@
                 observer.observe();
             }
             
+            initPostCoverFallbacks();
             addCopyButtonsToCodeBlocks();
             initPlyrPlayers();
             adjustTitleFontSize();
