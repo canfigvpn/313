@@ -1513,6 +1513,118 @@
         }
         .theme-creator-box a:hover { color: #007bff; }
 
+        /* ابزارهای جستجو و تغییر تم در یک کادر مشترک */
+        .header-actions {
+            display: inline-flex;
+            align-items: center;
+            gap: 0;
+            padding: 3px;
+            border: 1px solid var(--c-border);
+            border-radius: 13px;
+            background: var(--c-bg-hover);
+            overflow: hidden;
+        }
+        .header-actions .menu-theme-btn,
+        .header-actions .menu-search-btn {
+            background: transparent;
+            border-radius: 9px;
+        }
+        .header-actions .menu-theme-btn:hover,
+        .header-actions .menu-search-btn:hover {
+            background: rgba(var(--c-main-rgba), 0.15);
+        }
+        .action-divider {
+            display: block;
+            width: 1px;
+            height: 24px;
+            margin: 0 2px;
+            background: var(--c-border);
+            flex: 0 0 1px;
+        }
+
+        /* ساختار یکپارچه فوتر داخل کادر EF3.IR */
+        .ef3-footer-box {
+            text-align: right;
+            padding: 18px 20px 14px;
+        }
+        .ef3-footer-box .creator-text {
+            text-align: center;
+            margin-bottom: 18px;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0;
+            width: 100%;
+            text-align: right;
+        }
+        .footer-column {
+            min-width: 0;
+            padding: 8px 18px;
+        }
+        .footer-about {
+            grid-column: 1 / -1;
+            padding: 8px 18px 18px;
+            border-bottom: 1px solid var(--c-border);
+            margin-bottom: 8px;
+        }
+        .footer-column h3 {
+            margin: 0 0 10px;
+            color: var(--c-text);
+            font-size: 14px;
+            font-weight: 800;
+        }
+        .footer-column p {
+            margin: 0;
+            color: var(--c-text-secondary);
+            font-size: 13px;
+            line-height: 2;
+        }
+        .footer-column ul {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+        }
+        .footer-column li {
+            margin: 0;
+            padding: 5px 0;
+            color: var(--c-text-secondary);
+            font-size: 12px;
+            line-height: 1.9;
+            overflow-wrap: anywhere;
+        }
+        .footer-column a {
+            color: inherit;
+            text-decoration: none;
+            transition: color .2s ease;
+        }
+        .footer-column a:hover { color: var(--c-main); }
+        .footer-contact {
+            border-right: 1px solid var(--c-border);
+            padding-right: 22px;
+        }
+        .footer-quick-links {
+            padding-left: 22px;
+        }
+        .ef3-footer-box .copyright-text {
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid var(--c-border);
+            text-align: center;
+        }
+        @media (max-width: 600px) {
+            .ef3-footer-box { padding: 15px 12px 12px; }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-about { grid-column: 1; padding: 8px 8px 15px; }
+            .footer-column { padding: 10px 8px; }
+            .footer-contact {
+                border-right: 0;
+                border-top: 1px solid var(--c-border);
+                padding: 15px 8px 8px;
+            }
+            .footer-quick-links { padding: 10px 8px; }
+        }
+
         .pagination-container {
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
             margin-top: 30px; padding: 12px;
@@ -1844,6 +1956,7 @@
             </div>
 
             <div class="menu-left-group">
+                <div class="header-actions" aria-label="ابزارهای جستجو و تغییر تم">
                 <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
                     <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
                     <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
@@ -1856,6 +1969,8 @@
                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
                     </span>
                 </button>
+                <span class="action-divider" aria-hidden="true"></span>
+                </div>
             </div>
         </div>
 
@@ -2046,10 +2161,39 @@
                     <!-- بالا 2 -->
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
 
-                    <div class="theme-creator-box" style="margin-bottom: 20px;">
+                    <div class="theme-creator-box ef3-footer-box" style="margin-bottom: 20px;">
                         <div class="creator-text">
                             ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
                         </div>
+
+                        <div class="footer-grid">
+                            <section class="footer-column footer-about">
+                                <h3>معرفی مرتجی ۳۱۳</h3>
+                                <p>مرتجی ۳۱۳ خانه ای برای تئاتر و هنرهای نمایشی جایی که قصه ها روی صحنه زنده میشوند و تماشاگر بخشی از روایت میشود</p>
+                            </section>
+
+                            <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
+                                <h3>دسترسی سریع</h3>
+                                <ul>
+                                    <li><a href="#posts">خرید بلیت</a></li>
+                                    <li><a href="#posts">اجراهای جدید</a></li>
+                                    <li><a href="#posts">آرشیو اجراها</a></li>
+                                    <li><a href="#posts">مجله فرهنگی</a></li>
+                                    <li><a href="#footer">سالن های نمایش</a></li>
+                                </ul>
+                            </nav>
+
+                            <section class="footer-column footer-contact" id="footer-contact">
+                                <h3>ارتباط با ما</h3>
+                                <ul>
+                                    <li>تهران خیابان شریعتی پلاک ۳۱۳، خانه ی هنر مرتجی</li>
+                                    <li><a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
+                                    <li><a href="mailto:info@mortaja313.ir">info@mortaja313.ir</a></li>
+                                    <li>هر روز از ۱۰ تا ۲۲</li>
+                                </ul>
+                            </section>
+                        </div>
+
                         <div class="copyright-text"><-CopyrightNotice-></div>
                     </div>
                 </div>
