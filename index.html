@@ -1593,6 +1593,7 @@
             gap: 0;
             width: 100%;
             text-align: right;
+            direction: rtl;
         }
         .footer-column {
             min-width: 0;
@@ -1636,11 +1637,11 @@
         }
         .footer-column a:hover { color: var(--c-main); }
         .footer-contact {
-            border-right: 1px solid var(--c-border);
-            padding-right: 22px;
+            border: 0;
+            padding: 8px 18px;
         }
         .footer-quick-links {
-            padding-left: 22px;
+            padding: 8px 18px;
         }
         .ef3-footer-box .copyright-text {
             margin-top: 14px;
@@ -1650,15 +1651,20 @@
         }
         @media (max-width: 600px) {
             .ef3-footer-box { padding: 15px 12px 12px; }
-            .footer-grid { grid-template-columns: 1fr; }
-            .footer-about { grid-column: 1; padding: 8px 8px 15px; }
-            .footer-column { padding: 10px 8px; }
-            .footer-contact {
-                border-right: 0;
-                border-top: 1px solid var(--c-border);
-                padding: 15px 8px 8px;
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                direction: rtl;
+                text-align: right;
             }
-            .footer-quick-links { padding: 10px 8px; }
+            .footer-about { grid-column: 1 / -1; padding: 8px 8px 15px; }
+            .footer-column { padding: 10px 8px; }
+            .footer-contact,
+            .footer-quick-links {
+                border: 0;
+                padding: 10px 8px;
+                text-align: right;
+                direction: rtl;
+            }
         }
 
         .pagination-container {
@@ -1939,7 +1945,7 @@
                     </div>
                 </button>
                 <div class="menu-promo" id="menuPromo">
-                    <a href="/" id="promoLink" class="menu-promo-text">فیلم و سریال</a>
+                    <a href="https://blogix.ir/@floki3/chat" id="promoLink" class="menu-promo-text">خرید بلیط</a>
                 </div>
             </div>
 
@@ -2310,37 +2316,11 @@
             });
         }
 
-        //  PROMO ROTATOR 
+        //  TICKET PURCHASE LINK
         const promoLink = document.getElementById('promoLink');
-        const promos = [
-            { text: '<-BlogTitle->', url: '/' },
-            { text: '🌞 ابزارک 🌞', url: '/page/movie' },
-            { text: '🎬 فیلم و سریال 🎬', url: '/page/movie' },
-            { text: '🎶 موزیک و ریمیکس 🎶', url: '/page/music' },
-            { text: '📚 کتاب و رمان 📚', url: '/page/book' },
-            { text: '🤖 پرامپت Ai 🤖', url: '/page/ai' },
-            { text: '📝 انتقادات پیشنهادات 📝', url: 'https://floch3.blogix.ir/form/2' },
-            { text: '👨‍💻 پشتیبانی 👨‍💻', url: 'https://blogix.ir/@floki3/chat' }
-        ];
-        let currentPromoIndex = 0;
-        
-        function updatePromoText(index) {
-            if (!promoLink) return;
-            promoLink.classList.add('promo-fade-out');
-            setTimeout(() => {
-                promoLink.textContent = promos[index].text;
-                promoLink.href = promos[index].url;
-                promoLink.classList.remove('promo-fade-out');
-            }, 400);
-        }
-        
         if (promoLink) {
-            promoLink.textContent = promos[0].text;
-            promoLink.href = promos[0].url;
-            setInterval(() => {
-                currentPromoIndex = (currentPromoIndex + 1) % promos.length;
-                updatePromoText(currentPromoIndex);
-            }, 3000);
+            promoLink.textContent = 'خرید بلیط';
+            promoLink.href = 'https://blogix.ir/@floki3/chat';
         }
 
         //  SHARE & LIKE 
