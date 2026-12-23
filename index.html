@@ -448,24 +448,27 @@
             white-space: nowrap;
         }
         .menu-promo-text {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            min-height: 40px;
-            box-sizing: border-box;
-            padding: 0 14px;
-            border-radius: 10px;
-            background: var(--c-bg-hover);
-            color: var(--c-main);
-            font-size: 13px;
+            font-size: 0.9em;
             font-weight: bold;
+            color: var(--c-main);
             text-decoration: none;
+            display: inline-block;
+            transition: transform 0.4s ease, opacity 0.4s ease;
+            transform: translateY(0);
+            opacity: 1;
+            transform-origin: center;
+            background: var(--c-bg-hover);
+            border-radius: 12px;
+            padding: 6px 16px;
             white-space: nowrap;
-            transition: background 0.3s ease, transform 0.3s ease;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            max-width: 180px;
         }
-        .menu-promo-text:hover {
-            background: rgba(var(--c-main-rgba), 0.15);
-            transform: translateY(-1px);
+        
+        .menu-promo-text.promo-fade-out {
+            opacity: 0;
+            transform: scale(0.95);
         }
 
         .menu-search-btn {
@@ -1522,33 +1525,12 @@
         .header-actions {
             display: inline-flex;
             align-items: center;
-            justify-content: center;
             gap: 0;
-            width: 40px;
-            height: 40px;
-            box-sizing: border-box;
-            padding: 0;
+            padding: 3px;
             border: 1px solid var(--c-border);
-            border-radius: 10px;
+            border-radius: 13px;
             background: var(--c-bg-hover);
             overflow: hidden;
-            flex: 0 0 40px;
-        }
-        .header-actions .menu-theme-btn,
-        .header-actions .menu-search-btn {
-            width: 18px;
-            min-width: 18px;
-            height: 38px;
-            flex: 0 0 18px;
-            border-radius: 0;
-        }
-        .header-actions .menu-theme-btn svg {
-            width: 16px;
-            height: 16px;
-        }
-        .header-actions .menu-search-btn svg {
-            width: 17px;
-            height: 17px;
         }
         .header-actions .menu-theme-btn,
         .header-actions .menu-search-btn {
@@ -1562,8 +1544,8 @@
         .action-divider {
             display: block;
             width: 1px;
-            height: 22px;
-            margin: 0 1px;
+            height: 24px;
+            margin: 0 2px;
             background: var(--c-border);
             flex: 0 0 1px;
         }
@@ -1607,38 +1589,20 @@
         }
         .footer-grid {
             display: grid;
-            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-            grid-template-areas:
-                "about about"
-                "quick contact";
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0;
             width: 100%;
-            direction: rtl;
             text-align: right;
-            align-items: start;
         }
         .footer-column {
             min-width: 0;
             padding: 8px 18px;
         }
         .footer-about {
-            grid-area: about;
             grid-column: 1 / -1;
             padding: 8px 18px 18px;
             border-bottom: 1px solid var(--c-border);
             margin-bottom: 8px;
-        }
-        .footer-quick-links {
-            grid-area: quick;
-            direction: rtl;
-            text-align: right;
-            min-width: 0;
-        }
-        .footer-contact {
-            grid-area: contact;
-            direction: rtl;
-            text-align: right;
-            min-width: 0;
         }
         .footer-column h3 {
             margin: 0 0 10px;
@@ -1674,16 +1638,9 @@
         .footer-contact {
             border-right: 1px solid var(--c-border);
             padding-right: 22px;
-            direction: rtl;
-            text-align: right;
         }
         .footer-quick-links {
             padding-left: 22px;
-            direction: rtl;
-            text-align: right;
-        }
-        .footer-grid {
-            direction: rtl;
         }
         .ef3-footer-box .copyright-text {
             margin-top: 14px;
@@ -1693,34 +1650,15 @@
         }
         @media (max-width: 600px) {
             .ef3-footer-box { padding: 15px 12px 12px; }
-            .footer-grid {
-                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-                grid-template-areas:
-                    "about about"
-                    "quick contact";
-                gap: 0;
-                direction: rtl;
-                text-align: right;
-            }
-            .footer-about { grid-column: 1 / -1; padding: 8px 8px 15px; }
-            .footer-column {
-                min-width: 0;
-                padding: 10px 8px;
-                text-align: right;
-                direction: rtl;
-            }
+            .footer-grid { grid-template-columns: 1fr; }
+            .footer-about { grid-column: 1; padding: 8px 8px 15px; }
+            .footer-column { padding: 10px 8px; }
             .footer-contact {
-                border-right: 1px solid var(--c-border);
-                border-top: 0;
-                padding: 10px 10px 8px;
-                direction: rtl;
-                text-align: right;
+                border-right: 0;
+                border-top: 1px solid var(--c-border);
+                padding: 15px 8px 8px;
             }
-            .footer-quick-links {
-                padding: 10px 8px;
-                direction: rtl;
-                text-align: right;
-            }
+            .footer-quick-links { padding: 10px 8px; }
         }
 
         .pagination-container {
@@ -2001,7 +1939,7 @@
                     </div>
                 </button>
                 <div class="menu-promo" id="menuPromo">
-                    <a href="https://blogix.ir/@floki3/chat" id="promoLink" class="menu-promo-text" target="_blank" rel="noopener noreferrer">خرید بلیط</a>
+                    <a href="/" id="promoLink" class="menu-promo-text">فیلم و سریال</a>
                 </div>
             </div>
 
@@ -2163,6 +2101,10 @@
                                 <-BlogAbout->
                             </div>
                         </section>
+                        <div class="creator-text">
+                            ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
+                        </div>
+
                         <div class="footer-grid">
                             <section class="footer-column footer-about">
                                 <h3>معرفی مرتجی ۳۱۳</h3>
@@ -2188,9 +2130,6 @@
                                     <li><a href="mailto:info@mortaja313.ir">info@mortaja313.ir</a></li>
                                     <li>هر روز از ۱۰ تا ۲۲</li>
                                 </ul>
-                                <div class="creator-text">
-                                    ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
-                                </div>
                             </section>
                         </div>
 
@@ -2371,14 +2310,37 @@
             });
         }
 
-        //  SINGLE PROMO BUTTON: خرید بلیط
+        //  PROMO ROTATOR 
         const promoLink = document.getElementById('promoLink');
+        const promos = [
+            { text: '<-BlogTitle->', url: '/' },
+            { text: '🌞 ابزارک 🌞', url: '/page/movie' },
+            { text: '🎬 فیلم و سریال 🎬', url: '/page/movie' },
+            { text: '🎶 موزیک و ریمیکس 🎶', url: '/page/music' },
+            { text: '📚 کتاب و رمان 📚', url: '/page/book' },
+            { text: '🤖 پرامپت Ai 🤖', url: '/page/ai' },
+            { text: '📝 انتقادات پیشنهادات 📝', url: 'https://floch3.blogix.ir/form/2' },
+            { text: '👨‍💻 پشتیبانی 👨‍💻', url: 'https://blogix.ir/@floki3/chat' }
+        ];
+        let currentPromoIndex = 0;
+        
+        function updatePromoText(index) {
+            if (!promoLink) return;
+            promoLink.classList.add('promo-fade-out');
+            setTimeout(() => {
+                promoLink.textContent = promos[index].text;
+                promoLink.href = promos[index].url;
+                promoLink.classList.remove('promo-fade-out');
+            }, 400);
+        }
+        
         if (promoLink) {
-            promoLink.textContent = 'خرید بلیط';
-            promoLink.href = 'https://blogix.ir/@floki3/chat';
-            promoLink.target = '_blank';
-            promoLink.rel = 'noopener noreferrer';
-            promoLink.removeAttribute('onclick');
+            promoLink.textContent = promos[0].text;
+            promoLink.href = promos[0].url;
+            setInterval(() => {
+                currentPromoIndex = (currentPromoIndex + 1) % promos.length;
+                updatePromoText(currentPromoIndex);
+            }, 3000);
         }
 
         //  SHARE & LIKE 
