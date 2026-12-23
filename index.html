@@ -613,45 +613,26 @@
             if (!wrapper || wrapper.dataset.fallbackChecked === 'true') return;
             wrapper.dataset.fallbackChecked = 'true';
 
-            const coverImage = wrapper.querySelector('img.post-cover-img, .PostCover img, img:not(.fallback-post-cover)');
-            const fallbackImage = wrapper.querySelector('.fallback-post-cover');
+            const image = wrapper.querySelector('img.post-cover-img, .PostCover img, img:not(.fallback-post-cover)');
+            const fallback = wrapper.querySelector('.fallback-post-cover');
+            if (!fallback) return;
 
-            if (!fallbackImage) return;
-
-            const showFallback = function() {
-                if (coverImage) coverImage.style.display = 'none';
-                fallbackImage.style.display = 'block';
+            const showFallback = () => {
+                if (image) image.style.display = 'none';
+                fallback.style.display = 'block';
+            };
+            const checkImage = () => {
+                if (image.naturalWidth > 0) fallback.style.display = 'none';
+                else showFallback();
             };
 
-            if (!coverImage) {
-                showFallback();
-                return;
-            }
+            if (!image) return showFallback();
+            const src = (image.getAttribute('src') || '').trim();
+            if (!src || src === '<-PostCoverUrl->' || src === 'about:blank') return showFallback();
+            if (image.complete) return checkImage();
 
-            const imageUrl = (coverImage.getAttribute('src') || '').trim();
-            if (!imageUrl || imageUrl === '<-PostCoverUrl->' || imageUrl === 'about:blank') {
-                showFallback();
-                return;
-            }
-
-            if (coverImage.complete) {
-                if (coverImage.naturalWidth > 0) {
-                    fallbackImage.style.display = 'none';
-                } else {
-                    showFallback();
-                }
-                return;
-            }
-
-            coverImage.addEventListener('load', function() {
-                if (coverImage.naturalWidth > 0) {
-                    fallbackImage.style.display = 'none';
-                } else {
-                    showFallback();
-                }
-            }, { once: true });
-
-            coverImage.addEventListener('error', showFallback, { once: true });
+            image.addEventListener('load', checkImage, { once: true });
+            image.addEventListener('error', showFallback, { once: true });
         }
 
         function initPostCoverFallbacks() {
