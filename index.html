@@ -60,6 +60,8 @@
 
     <!-- ✅ Plyr CSS از CDN معتبر jsDelivr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
 
     <style>
         :root {
@@ -768,6 +770,168 @@
             overflow: hidden;
             clip: rect(0, 0, 0, 0);
             border: 0;
+        }
+
+
+        /* LATEST POSTS — Swiper */
+        .latest-posts-slider {
+            position: relative;
+            width: 100%;
+            margin: 0 0 24px;
+            overflow: hidden;
+            border-radius: 20px;
+            isolation: isolate;
+            background: var(--c-bg-hover);
+        }
+        .latest-posts-slider .swiper,
+        .latest-posts-slider .swiper-wrapper,
+        .latest-posts-slider .swiper-slide {
+            width: 100%;
+            height: 100%;
+        }
+        .latest-posts-slider .swiper-slide {
+            position: relative;
+            aspect-ratio: 16 / 7;
+            min-height: 230px;
+            max-height: 440px;
+            overflow: hidden;
+            background: var(--c-bg-hover);
+        }
+        .latest-posts-slider .latest-slide-link {
+            position: absolute;
+            inset: 0;
+            display: block;
+            color: #fff !important;
+            text-decoration: none !important;
+            overflow: hidden;
+        }
+        .latest-posts-slider .latest-slide-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform .75s cubic-bezier(.2,.7,.2,1);
+        }
+        .latest-posts-slider .swiper-slide-active .latest-slide-image {
+            transform: scale(1.025);
+        }
+        .latest-posts-slider .latest-slide-link::after {
+            content: "";
+            position: absolute;
+            inset: 25% 0 0;
+            pointer-events: none;
+            background: linear-gradient(180deg, transparent 0%, rgba(0,0,0,.12) 35%, rgba(0,0,0,.72) 100%);
+        }
+        .latest-posts-slider .latest-slide-title {
+            position: absolute;
+            z-index: 2;
+            right: clamp(14px, 4%, 38px);
+            bottom: clamp(16px, 5%, 34px);
+            width: min( min(78%, 680px), calc(100% - 28px) );
+            margin: 0;
+            padding: 12px 20px 12px 26px;
+            color: #fff !important;
+            background: rgba(var(--c-main-rgba), .84);
+            border: 1px solid rgba(255,255,255,.2);
+            border-radius: 3px 15px 3px 15px;
+            clip-path: polygon(0 0, calc(100% - 17px) 0, 100% 17px, 100% 100%, 13px 100%, 0 calc(100% - 13px));
+            box-shadow: 0 8px 26px rgba(0,0,0,.22);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            font-size: clamp(14px, 2.2vw, 21px);
+            font-weight: 700;
+            line-height: 1.8;
+            text-align: right;
+            direction: rtl;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow: hidden;
+        }
+        .latest-posts-slider .swiper-button-prev,
+        .latest-posts-slider .swiper-button-next {
+            width: 38px;
+            height: 38px;
+            color: #fff;
+            background: rgba(0,0,0,.38);
+            border: 1px solid rgba(255,255,255,.24);
+            border-radius: 12px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            transition: background .2s ease, transform .2s ease;
+        }
+        .latest-posts-slider .swiper-button-prev:hover,
+        .latest-posts-slider .swiper-button-next:hover {
+            background: var(--c-main);
+            transform: scale(1.05);
+        }
+        .latest-posts-slider .swiper-button-prev::after,
+        .latest-posts-slider .swiper-button-next::after {
+            font-size: 14px;
+            font-weight: 900;
+        }
+        .latest-posts-slider .swiper-pagination {
+            left: 18px !important;
+            right: auto !important;
+            bottom: 18px !important;
+            width: auto !important;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .latest-posts-slider .swiper-pagination-bullet {
+            width: 7px;
+            height: 7px;
+            margin: 0 !important;
+            opacity: .7;
+            background: #fff;
+            transition: width .25s ease, opacity .25s ease;
+        }
+        .latest-posts-slider .swiper-pagination-bullet-active {
+            width: 22px;
+            border-radius: 8px;
+            opacity: 1;
+            background: #fff;
+        }
+        @media (max-width: 600px) {
+            .latest-posts-slider {
+                margin-bottom: 18px;
+                border-radius: 15px;
+            }
+            .latest-posts-slider .swiper-slide {
+                aspect-ratio: 16 / 10;
+                min-height: 210px;
+                max-height: 320px;
+            }
+            .latest-posts-slider .latest-slide-title {
+                right: 12px;
+                bottom: 13px;
+                width: calc(100% - 24px);
+                padding: 9px 13px 9px 18px;
+                font-size: 14px;
+                line-height: 1.7;
+            }
+            .latest-posts-slider .swiper-button-prev,
+            .latest-posts-slider .swiper-button-next {
+                width: 32px;
+                height: 32px;
+            }
+            .latest-posts-slider .swiper-button-prev::after,
+            .latest-posts-slider .swiper-button-next::after {
+                font-size: 12px;
+            }
+            .latest-posts-slider .swiper-pagination {
+                bottom: 17px !important;
+                left: 15px !important;
+            }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .latest-posts-slider .latest-slide-image,
+            .latest-posts-slider .swiper-button-prev,
+            .latest-posts-slider .swiper-button-next {
+                transition: none !important;
+            }
         }
 
         .post-article {
@@ -2025,6 +2189,15 @@
     <div class="wrap">
         <div class="content">
             
+            <section class="latest-posts-slider" id="latestPostsSlider" aria-label="سه مطلب جدید سایت" dir="rtl" hidden>
+                <div class="swiper latest-posts-swiper">
+                    <div class="swiper-wrapper" id="latestPostsSlides"></div>
+                    <div class="swiper-button-prev" aria-label="اسلاید قبلی"></div>
+                    <div class="swiper-button-next" aria-label="اسلاید بعدی"></div>
+                    <div class="swiper-pagination"></div>
+                </div>
+            </section>
+
             <div class="box">
                 <div class="posts">
                     
@@ -2181,6 +2354,8 @@
     <script src="https://rozup.ir/view/4274751/3.aos.2.3.1.js"></script>
     <script src="https://rozup.ir/view/4274754/4.fancybox.umd.5.0.js"></script>
     <script src="https://rozup.ir/view/4274749/5.lozad.min.1.16.0.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
 
     <!-- ✅ Plyr JS از CDN معتبر jsDelivr -->
     <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
@@ -2497,6 +2672,83 @@
             });
         }
 
+        // LATEST POSTS SLIDER — clone the three newest Blogix-rendered posts
+        function initLatestPostsSlider() {
+            if (window.location.pathname !== '/') return;
+
+            const slider = document.getElementById('latestPostsSlider');
+            const slidesContainer = document.getElementById('latestPostsSlides');
+            if (!slider || !slidesContainer || typeof Swiper === 'undefined') return;
+
+            const articles = document.querySelectorAll('.posts > article.post-article');
+            if (!articles.length) return;
+
+            const fragment = document.createDocumentFragment();
+            Array.from(articles).slice(0, 3).forEach(function(article, index) {
+                const titleLink = article.querySelector('.article-title-link, .article-title a');
+                const image = article.querySelector('.post-cover-img, .PostCover img');
+                if (!titleLink || !titleLink.href || !image || !image.getAttribute('src')) return;
+
+                const slide = document.createElement('div');
+                slide.className = 'swiper-slide';
+
+                const link = document.createElement('a');
+                link.className = 'latest-slide-link';
+                link.href = titleLink.href;
+                link.setAttribute('aria-label', titleLink.textContent.trim());
+
+                const slideImage = document.createElement('img');
+                slideImage.className = 'latest-slide-image';
+                slideImage.src = image.getAttribute('src');
+                slideImage.alt = titleLink.textContent.trim();
+                slideImage.loading = index === 0 ? 'eager' : 'lazy';
+                slideImage.decoding = 'async';
+                if (index === 0) slideImage.fetchPriority = 'high';
+
+                const title = document.createElement('span');
+                title.className = 'latest-slide-title';
+                title.textContent = titleLink.textContent.trim();
+
+                link.appendChild(slideImage);
+                link.appendChild(title);
+                slide.appendChild(link);
+                fragment.appendChild(slide);
+            });
+
+            slidesContainer.replaceChildren(fragment);
+            const slideCount = slidesContainer.children.length;
+            if (!slideCount) return;
+
+            slider.hidden = false;
+            const reduceMotion = window.matchMedia &&
+                window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+            new Swiper('.latest-posts-swiper', {
+                direction: 'horizontal',
+                slidesPerView: 1,
+                spaceBetween: 0,
+                speed: 650,
+                loop: slideCount > 1,
+                watchOverflow: true,
+                grabCursor: slideCount > 1,
+                keyboard: { enabled: true, onlyInViewport: true },
+                autoplay: slideCount > 1 && !reduceMotion ? {
+                    delay: 5000,
+                    disableOnInteraction: false,
+                    pauseOnMouseEnter: true
+                } : false,
+                navigation: {
+                    nextEl: '#latestPostsSlider .swiper-button-next',
+                    prevEl: '#latestPostsSlider .swiper-button-prev'
+                },
+                pagination: {
+                    el: '#latestPostsSlider .swiper-pagination',
+                    clickable: true
+                },
+                a11y: { enabled: true }
+            });
+        }
+
         // INIT
         $(function() {
             if (typeof AOS !== 'undefined') {
@@ -2520,6 +2772,7 @@
             initPlyrPlayers();
             adjustTitleFontSize();
             hideContinueOnFullPost();
+            initLatestPostsSlider();
 
             const articleContent = $('.article-content').get(0);
             if (articleContent && typeof MutationObserver !== 'undefined') {
