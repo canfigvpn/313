@@ -1899,97 +1899,6 @@
                 max-width: 100px;
             }
         }
-
-        /* چیدمان کارت پست: تصویر با نسبت اصلی، عنوان بلافاصله زیر تصویر */
-        .post-top {
-            display: flex !important;
-            flex-direction: column !important;
-            align-items: stretch !important;
-            gap: 10px !important;
-        }
-
-        .cover-wrapper {
-            width: 100% !important;
-            min-width: 0 !important;
-            max-width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            aspect-ratio: auto !important;
-            flex: 0 0 auto !important;
-        }
-
-        .cover-wrapper .PostCover,
-        .cover-wrapper span.PostCover,
-        .cover-wrapper .cover-link {
-            display: block !important;
-            width: 100% !important;
-            height: auto !important;
-            min-height: 0 !important;
-            aspect-ratio: auto !important;
-        }
-
-        .cover-wrapper img.post-cover-img,
-        .cover-wrapper .PostCover img,
-        .cover-wrapper img {
-            display: block !important;
-            width: 100% !important;
-            height: auto !important;
-            aspect-ratio: auto !important;
-            object-fit: contain !important;
-            object-position: center !important;
-        }
-
-        .post-info {
-            width: 100% !important;
-            min-height: 0 !important;
-            gap: 10px !important;
-            justify-content: flex-start !important;
-        }
-
-        .title-row {
-            direction: rtl !important;
-            display: flex !important;
-            align-items: flex-start !important;
-            justify-content: flex-start !important;
-            gap: 7px !important;
-            width: 100% !important;
-        }
-
-        .title-row .title-icon {
-            flex: 0 0 auto;
-            color: var(--c-main);
-            font-size: 21px;
-            line-height: 1.55;
-        }
-
-        .title-row .article-title-link {
-            flex: 1 1 auto;
-            min-width: 0;
-            text-align: right;
-        }
-
-        .post-info .tags-wrapper {
-            direction: rtl !important;
-            display: flex !important;
-            align-items: center !important;
-            justify-content: flex-start !important;
-            width: 100% !important;
-            max-height: none !important;
-            margin: 0 !important;
-            padding: 9px 10px !important;
-            box-sizing: border-box !important;
-            border: 1px solid var(--c-border-light) !important;
-            border-radius: 10px !important;
-            background: linear-gradient(to left, transparent 0%, var(--c-bg-hover) 100%) !important;
-        }
-
-        .post-info .tags-links {
-            direction: rtl !important;
-            justify-content: flex-start !important;
-            flex-wrap: wrap !important;
-            width: 100% !important;
-        }
-
     </style>
 
     <!-- ✅ اسکریپت تم (تنها نسخه - از پرش تم جلوگیری می‌کند) -->
@@ -2101,7 +2010,6 @@
                                     <div class="post-info">
                                         
                                         <div class="title-row">
-                                            <i class="material-symbols-rounded title-icon" aria-hidden="true">edit_note</i>
                                             <a href="<-PostLink->" class="article-title-link"><-PostTitle-></a>
                                         </div>
                                         
