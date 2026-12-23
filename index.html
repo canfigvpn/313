@@ -1674,9 +1674,16 @@
         .footer-contact {
             border-right: 1px solid var(--c-border);
             padding-right: 22px;
+            direction: rtl;
+            text-align: right;
         }
         .footer-quick-links {
             padding-left: 22px;
+            direction: rtl;
+            text-align: right;
+        }
+        .footer-grid {
+            direction: rtl;
         }
         .ef3-footer-box .copyright-text {
             margin-top: 14px;
@@ -1706,8 +1713,14 @@
                 border-right: 1px solid var(--c-border);
                 border-top: 0;
                 padding: 10px 10px 8px;
+                direction: rtl;
+                text-align: right;
             }
-            .footer-quick-links { padding: 10px 8px; }
+            .footer-quick-links {
+                padding: 10px 8px;
+                direction: rtl;
+                text-align: right;
+            }
         }
 
         .pagination-container {
@@ -2358,7 +2371,7 @@
             });
         }
 
-        //  PROMO BUTTON: خرید بلیط
+        //  FIXED PROMO BUTTON: خرید بلیط
         const promoLink = document.getElementById('promoLink');
         if (promoLink) {
             promoLink.textContent = 'خرید بلیط';
