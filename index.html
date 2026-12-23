@@ -1607,7 +1607,7 @@
         }
         .footer-grid {
             display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
             grid-template-areas:
                 "about about"
                 "quick contact";
@@ -1615,6 +1615,7 @@
             width: 100%;
             direction: rtl;
             text-align: right;
+            align-items: start;
         }
         .footer-column {
             min-width: 0;
@@ -1627,8 +1628,18 @@
             border-bottom: 1px solid var(--c-border);
             margin-bottom: 8px;
         }
-        .footer-quick-links { grid-area: quick; }
-        .footer-contact { grid-area: contact; }
+        .footer-quick-links {
+            grid-area: quick;
+            direction: rtl;
+            text-align: right;
+            min-width: 0;
+        }
+        .footer-contact {
+            grid-area: contact;
+            direction: rtl;
+            text-align: right;
+            min-width: 0;
+        }
         .footer-column h3 {
             margin: 0 0 10px;
             color: var(--c-text);
@@ -1676,12 +1687,13 @@
         @media (max-width: 600px) {
             .ef3-footer-box { padding: 15px 12px 12px; }
             .footer-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
                 grid-template-areas:
                     "about about"
                     "quick contact";
                 gap: 0;
                 direction: rtl;
+                text-align: right;
             }
             .footer-about { grid-column: 1 / -1; padding: 8px 8px 15px; }
             .footer-column {
@@ -2351,6 +2363,9 @@
         if (promoLink) {
             promoLink.textContent = 'خرید بلیط';
             promoLink.href = 'https://blogix.ir/@floki3/chat';
+            promoLink.target = '_blank';
+            promoLink.rel = 'noopener noreferrer';
+            promoLink.removeAttribute('onclick');
         }
 
         //  SHARE & LIKE 
