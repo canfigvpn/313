@@ -2163,211 +2163,209 @@
     </script>
 
     <script>
-        //  MENU ELEMENTS 
-        const menuHamburgerBtn = document.getElementById('menuHamburgerBtn');
-        const menuDrawer = document.getElementById('menuDrawer');
-        const menuSearchBtn = document.getElementById('menuSearchBtn');
-        const searchDropdown = document.getElementById('searchDropdown');
-        const searchDropdownInput = document.getElementById('searchDropdownInput');
-        const searchClearBtnDropdown = document.getElementById('searchClearBtnDropdown');
-        const resultsBoxDropdown = document.getElementById('liveSearchResultsDropdown');
-        const menuThemeBtn = document.getElementById('menuThemeBtn');
-        const floatingMenu = document.getElementById('floatingMenu');
+        // DOM & EVENTS — jQuery 3.7.1
+        // رفتار و ساختار صفحه حفظ شده و فقط عملیات DOM به jQuery سپرده شده است.
+
+        const $menuHamburgerBtn = $('#menuHamburgerBtn');
+        const $menuDrawer = $('#menuDrawer');
+        const $menuSearchBtn = $('#menuSearchBtn');
+        const $searchDropdown = $('#searchDropdown');
+        const $searchDropdownInput = $('#searchDropdownInput');
+        const $searchClearBtnDropdown = $('#searchClearBtnDropdown');
+        const $resultsBoxDropdown = $('#liveSearchResultsDropdown');
+        const $menuThemeBtn = $('#menuThemeBtn');
+        const $floatingMenu = $('#floatingMenu');
 
         function closeAllMenus() {
-            menuDrawer.classList.remove('show');
-            menuHamburgerBtn.classList.remove('active');
-            searchDropdown.classList.remove('show');
-            menuSearchBtn.classList.remove('show-close');
-            if (resultsBoxDropdown) resultsBoxDropdown.style.display = 'none';
+            $menuDrawer.removeClass('show');
+            $menuHamburgerBtn.removeClass('active');
+            $searchDropdown.removeClass('show');
+            $menuSearchBtn.removeClass('show-close');
+            $resultsBoxDropdown.hide();
         }
 
-        if (menuHamburgerBtn) {
-            menuHamburgerBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                const isOpen = menuDrawer.classList.contains('show');
-                if (isOpen) {
-                    closeAllMenus();
-                } else {
-                    closeAllMenus();
-                    menuDrawer.classList.add('show');
-                    menuHamburgerBtn.classList.add('active');
-                }
-            });
-        }
+        $menuHamburgerBtn.on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if ($menuDrawer.hasClass('show')) {
+                closeAllMenus();
+            } else {
+                closeAllMenus();
+                $menuDrawer.addClass('show');
+                $menuHamburgerBtn.addClass('active');
+            }
+        });
 
-        if (menuSearchBtn) {
-            menuSearchBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                const isOpen = searchDropdown.classList.contains('show');
-                if (isOpen) {
-                    closeAllMenus();
-                    searchDropdownInput.value = '';
-                    searchClearBtnDropdown.style.display = 'none';
-                } else {
-                    closeAllMenus();
-                    searchDropdown.classList.add('show');
-                    menuSearchBtn.classList.add('show-close');
-                    setTimeout(() => searchDropdownInput.focus(), 100);
-                }
-            });
-        }
+        $menuSearchBtn.on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            if ($searchDropdown.hasClass('show')) {
+                closeAllMenus();
+                $searchDropdownInput.val('');
+                $searchClearBtnDropdown.hide();
+            } else {
+                closeAllMenus();
+                $searchDropdown.addClass('show');
+                $menuSearchBtn.addClass('show-close');
+                setTimeout(function() {
+                    $searchDropdownInput.trigger('focus');
+                }, 100);
+            }
+        });
 
-        document.addEventListener('click', function(e) {
-            if (floatingMenu && !floatingMenu.contains(e.target)) {
+        $(document).on('click', function(e) {
+            if ($floatingMenu.length && !$floatingMenu.is(e.target) && !$floatingMenu.has(e.target).length) {
                 closeAllMenus();
             }
         });
 
-        // 
-        // ✅ THEME TOGGLE
-        // 
-        if (menuThemeBtn) {
-            menuThemeBtn.addEventListener('click', function(e) {
-                e.preventDefault();
-                e.stopPropagation();
-                const isDark = document.documentElement.classList.toggle('dark');
-                document.body.classList.toggle('dark', isDark);
-                localStorage.theme = isDark ? 'dark' : 'light';
-            });
-        }
+        // THEME TOGGLE
+        $menuThemeBtn.on('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            const isDark = !$('html').hasClass('dark');
+            $('html').toggleClass('dark', isDark);
+            $('body').toggleClass('dark', isDark);
+            localStorage.theme = isDark ? 'dark' : 'light';
+        });
 
-        if (searchClearBtnDropdown) {
-            searchClearBtnDropdown.addEventListener('click', function() {
-                searchDropdownInput.value = '';
-                searchDropdownInput.focus();
-                resultsBoxDropdown.style.display = 'none';
-                resultsBoxDropdown.innerHTML = '';
-                this.style.display = 'none';
-            });
-        }
+        $searchClearBtnDropdown.on('click', function() {
+            $searchDropdownInput.val('').trigger('focus');
+            $resultsBoxDropdown.hide().empty();
+            $(this).hide();
+        });
 
-        if (searchDropdownInput) {
-            searchDropdownInput.addEventListener('input', function() {
-                searchClearBtnDropdown.style.display = this.value.trim() ? 'block' : 'none';
-            });
-        }
-
-        //  LIVE SEARCH 
+        // LIVE SEARCH
         let searchTimeout = null;
-        if (searchDropdownInput) {
-            searchDropdownInput.addEventListener('input', function() {
-                const query = this.value.trim();
-                clearTimeout(searchTimeout);
-                if (query.length < 2) { 
-                    resultsBoxDropdown.style.display = 'none'; 
-                    resultsBoxDropdown.innerHTML = ''; 
-                    return; 
-                }
-                resultsBoxDropdown.style.display = 'block';
-                resultsBoxDropdown.innerHTML = '<div class="live-search-status">در حال جستجو...</div>';
+        $searchDropdownInput.on('input', function() {
+            const query = $(this).val().trim();
+            $searchClearBtnDropdown.toggle(!!query);
 
-                searchTimeout = setTimeout(() => {
-                    fetch('/search?search=' + encodeURIComponent(query))
-                        .then(response => response.text())
-                        .then(html => {
-                            const parser = new DOMParser();
-                            const doc = parser.parseFromString(html, 'text/html');
-                            const articles = doc.querySelectorAll('article');
-                            
-                            if (articles.length === 0) { 
-                                resultsBoxDropdown.innerHTML = '<div class="live-search-status">پستی یافت نشد.</div>'; 
-                                return; 
-                            }
-                            
-                            const allResultsLink = `/search?search=${encodeURIComponent(query)}`;
-                            let resultsHTML = `<a href="${allResultsLink}" class="live-search-all-btn">مشاهده تمام <span class="count">${articles.length}</span> نتیجه برای «${query}»</a>`;
-                            
-                            articles.forEach(article => {
-                                const titleEl = article.querySelector('.article-title-link') || article.querySelector('.article-title a');
-                                const imgEl = article.querySelector('.post-cover-img') || article.querySelector('.PostCover img');
-                                if (titleEl) {
-                                    const title = titleEl.textContent;
-                                    const link = titleEl.getAttribute('href');
-                                    const imgSrc = imgEl ? imgEl.getAttribute('src') : null;
-                                    const imageHTML = imgSrc ? `<img src="${imgSrc}" alt="${title}" class="live-search-img">` : `<div class="live-search-icon"><i class="material-symbols-rounded">article</i></div>`;
-                                    resultsHTML += `<a href="${link}" class="live-search-item">${imageHTML}<div class="live-search-info"><span class="live-search-title">${title}</span></div></a>`;
-                                }
-                            });
-                            
-                            resultsBoxDropdown.innerHTML = resultsHTML; 
-                        })
-                        .catch(() => { resultsBoxDropdown.innerHTML = '<div class="live-search-status">خطا در ارتباط. لطفا مجددا تلاش کنید.</div>'; });
-                }, 250); 
-            });
+            clearTimeout(searchTimeout);
+            if (query.length < 2) {
+                $resultsBoxDropdown.hide().empty();
+                return;
+            }
+
+            $resultsBoxDropdown.show().html('<div class="live-search-status">در حال جستجو...</div>');
+
+            searchTimeout = setTimeout(function() {
+                $.ajax({
+                    url: '/search?search=' + encodeURIComponent(query),
+                    method: 'GET',
+                    dataType: 'html'
+                }).done(function(html) {
+                    const parser = new DOMParser();
+                    const doc = parser.parseFromString(html, 'text/html');
+                    const $articles = $(doc).find('article');
+
+                    if (!$articles.length) {
+                        $resultsBoxDropdown.html('<div class="live-search-status">پستی یافت نشد.</div>');
+                        return;
+                    }
+
+                    const allResultsLink = '/search?search=' + encodeURIComponent(query);
+                    let resultsHTML = '<a href="' + allResultsLink + '" class="live-search-all-btn">مشاهده تمام <span class="count">' + $articles.length + '</span> نتیجه برای «' + query + '»</a>';
+
+                    $articles.each(function() {
+                        const $article = $(this);
+                        const $titleEl = $article.find('.article-title-link').first().length
+                            ? $article.find('.article-title-link').first()
+                            : $article.find('.article-title a').first();
+                        const $imgEl = $article.find('.post-cover-img').first().length
+                            ? $article.find('.post-cover-img').first()
+                            : $article.find('.PostCover img').first();
+
+                        if ($titleEl.length) {
+                            const title = $titleEl.text();
+                            const link = $titleEl.attr('href');
+                            const imgSrc = $imgEl.length ? $imgEl.attr('src') : null;
+                            const imageHTML = imgSrc
+                                ? '<img src="' + imgSrc + '" alt="' + title + '" class="live-search-img">'
+                                : '<div class="live-search-icon"><i class="material-symbols-rounded">article</i></div>';
+
+                            resultsHTML += '<a href="' + link + '" class="live-search-item">' + imageHTML + '<div class="live-search-info"><span class="live-search-title">' + title + '</span></div></a>';
+                        }
+                    });
+
+                    $resultsBoxDropdown.html(resultsHTML);
+                }).fail(function() {
+                    $resultsBoxDropdown.html('<div class="live-search-status">خطا در ارتباط. لطفا مجددا تلاش کنید.</div>');
+                });
+            }, 250);
+        });
+
+        // TICKET PURCHASE LINK
+        const $promoLink = $('#promoLink');
+        if ($promoLink.length) {
+            $promoLink.text('خرید بلیط').attr('href', 'https://blogix.ir/@floki3/chat');
         }
 
-        //  TICKET PURCHASE LINK
-        const promoLink = document.getElementById('promoLink');
-        if (promoLink) {
-            promoLink.textContent = 'خرید بلیط';
-            promoLink.href = 'https://blogix.ir/@floki3/chat';
-        }
-
-        //  SHARE & LIKE 
+        // SHARE
         function sharePost(title, url) {
-            if (navigator.share) { 
-                navigator.share({ title: title, text: title, url: url }).catch(err => console.log("Share failed", err)); 
-            } else { 
-                window.open("https://t.me/share/url?url=" + encodeURIComponent(url) + "&text=" + encodeURIComponent(title), "_blank", "width=600,height=500"); 
+            if (navigator.share) {
+                navigator.share({ title: title, text: title, url: url }).catch(function(err) {
+                    console.log('Share failed', err);
+                });
+            } else {
+                window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title), '_blank', 'width=600,height=500');
             }
         }
 
-        //  TITLE FONT SIZE 
+        // TITLE FONT SIZE
         function adjustTitleFontSize() {
-            document.querySelectorAll('.article-title-link').forEach(function(el) {
-                el.classList.remove('title-len-medium', 'title-len-long', 'title-len-xlong');
-                const textLen = (el.textContent || '').trim().length;
+            $('.article-title-link').each(function() {
+                const $el = $(this);
+                $el.removeClass('title-len-medium title-len-long title-len-xlong');
+                const textLen = ($el.text() || '').trim().length;
                 if (textLen > 100) {
-                    el.classList.add('title-len-xlong');
+                    $el.addClass('title-len-xlong');
                 } else if (textLen > 70) {
-                    el.classList.add('title-len-long');
+                    $el.addClass('title-len-long');
                 } else if (textLen > 45) {
-                    el.classList.add('title-len-medium');
+                    $el.addClass('title-len-medium');
                 }
             });
         }
 
-        //  COPY CODE 
+        // COPY CODE
         function addCopyButtonsToCodeBlocks() {
-            const pres = document.querySelectorAll('.article-content pre');
-            pres.forEach(pre => {
-                if (pre.querySelector('.copy-code-btn')) return;
-                
-                const button = document.createElement('button');
-                button.className = 'copy-code-btn';
-                button.setAttribute('aria-label', 'کپی کردن کد');
-                button.type = 'button';
-                button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>`;
-                
-                pre.style.position = 'relative';
-                pre.appendChild(button);
-                
-                button.addEventListener('click', function(e) {
+            $('.article-content pre').each(function() {
+                const $pre = $(this);
+                if ($pre.find('.copy-code-btn').length) return;
+
+                const $button = $('<button>', {
+                    class: 'copy-code-btn',
+                    type: 'button',
+                    'aria-label': 'کپی کردن کد'
+                }).html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>');
+
+                $pre.css('position', 'relative').append($button);
+
+                $button.on('click', function(e) {
                     e.stopPropagation();
-                    const code = pre.querySelector('code');
-                    const textToCopy = code ? code.innerText : pre.innerText;
-                    
-                    navigator.clipboard.writeText(textToCopy).then(() => {
-                        button.classList.add('copied');
-                        button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>`;
-                        
-                        setTimeout(() => {
-                            button.classList.remove('copied');
-                            button.innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>`;
+                    const $code = $pre.find('code').first();
+                    const textToCopy = $code.length ? $code.text() : $pre.text();
+
+                    if (!navigator.clipboard || !navigator.clipboard.writeText) {
+                        console.error('Clipboard API در این مرورگر در دسترس نیست.');
+                        return;
+                    }
+
+                    navigator.clipboard.writeText(textToCopy).then(function() {
+                        $button.addClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+
+                        setTimeout(function() {
+                            $button.removeClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>');
                         }, 2000);
-                    }).catch(err => {
+                    }).catch(function(err) {
                         console.error('خطا در کپی متن: ', err);
                     });
                 });
             });
         }
 
-        // 
-        // ✅ PLYR - نسخه نهایی با کنترل‌های سفارشی و تم تاریک کامل
-        // 
+        // PLYR
         const plyrInstances = new WeakMap();
 
         function initPlyrPlayers() {
@@ -2376,26 +2374,15 @@
                 return;
             }
 
-            const elements = document.querySelectorAll('video, audio');
-            elements.forEach(el => {
-                if (plyrInstances.has(el)) return;
-                if (el.closest('.plyr')) return;
-                if (el.tagName === 'IFRAME') return;
+            $('video, audio').each(function() {
+                const el = this;
+                if (plyrInstances.has(el) || $(el).closest('.plyr').length) return;
 
                 try {
                     const player = new Plyr(el, {
                         controls: [
-                            'play-large',
-                            'play',
-                            'progress',
-                            'current-time',
-                            'mute',
-                            'captions',
-                            'settings',
-                            'pip',
-                            'airplay',
-                            'download',
-                            'fullscreen'
+                            'play-large', 'play', 'progress', 'current-time', 'mute',
+                            'captions', 'settings', 'pip', 'airplay', 'download', 'fullscreen'
                         ],
                         settings: ['captions', 'quality'],
                         volume: 1,
@@ -2445,58 +2432,73 @@
             });
         }
 
-        //  CONTINUE BUTTON: مخفی در صفحه کامل پست 
-        function hideContinueOnFullPost() {
-            const currentPath = window.location.pathname;
-            document.querySelectorAll('.continue-btn').forEach(function(btn) {
-                const link = btn.getAttribute('href');
-                if (!link) return;
-                const linkPath = new URL(link, window.location.origin).pathname;
-                if (linkPath === currentPath) {
-                    const wrapper = btn.closest('blogextendedpost');
-                    if (wrapper) {
-                        wrapper.style.display = 'none';
-                    } else {
-                        btn.style.display = 'none';
-                    }
+        // FANCYBOX — تصاویر داخل متن پست با گالری قابل بزرگ‌نمایی
+        function prepareFancyboxImages(scope) {
+            const $scope = scope ? $(scope) : $(document);
+            $scope.find('.article-content img').addBack('.article-content img').each(function() {
+                const $img = $(this);
+                if (!$img.attr('data-fancybox')) {
+                    $img.attr('data-fancybox', 'post-gallery');
                 }
             });
         }
 
-        //  INIT 
-        document.addEventListener('DOMContentLoaded', function() {
+        // CONTINUE BUTTON: مخفی در صفحه کامل پست
+        function hideContinueOnFullPost() {
+            const currentPath = window.location.pathname;
+            $('.continue-btn').each(function() {
+                const $btn = $(this);
+                const link = $btn.attr('href');
+                if (!link) return;
+
+                const linkPath = new URL(link, window.location.origin).pathname;
+                if (linkPath === currentPath) {
+                    const $wrapper = $btn.closest('blogextendedpost');
+                    ($wrapper.length ? $wrapper : $btn).hide();
+                }
+            });
+        }
+
+        // INIT
+        $(function() {
             if (typeof AOS !== 'undefined') {
                 AOS.init({ once: true, mirror: false });
             }
 
+            prepareFancyboxImages(document);
             if (typeof Fancybox !== 'undefined') {
-                Fancybox.bind("[data-fancybox]", {});
+                Fancybox.bind('[data-fancybox]', {});
             }
 
             if (typeof lozad !== 'undefined') {
                 const observer = lozad('.lozad', {
                     rootMargin: '100px 0px',
-                    threshold: 0.1,
+                    threshold: 0.1
                 });
                 observer.observe();
             }
-            
+
             addCopyButtonsToCodeBlocks();
             initPlyrPlayers();
             adjustTitleFontSize();
             hideContinueOnFullPost();
-            
-            const articleContent = document.querySelector('.article-content');
+
+            const articleContent = $('.article-content').get(0);
             if (articleContent && typeof MutationObserver !== 'undefined') {
                 const mutationObserver = new MutationObserver(function(mutations) {
+                    let hasAddedNodes = false;
                     mutations.forEach(function(mutation) {
-                        if (mutation.addedNodes.length) {
-                            addCopyButtonsToCodeBlocks();
-                            initPlyrPlayers();
-                            adjustTitleFontSize();
-                        }
+                        if (mutation.addedNodes.length) hasAddedNodes = true;
                     });
+
+                    if (hasAddedNodes) {
+                        addCopyButtonsToCodeBlocks();
+                        initPlyrPlayers();
+                        adjustTitleFontSize();
+                        prepareFancyboxImages(articleContent);
+                    }
                 });
+
                 mutationObserver.observe(articleContent, { childList: true, subtree: true });
             }
         });
