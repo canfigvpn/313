@@ -895,17 +895,43 @@
         .title-row {
             display: flex;
             align-items: flex-start;
-            gap: 8px;
+            gap: 9px;
             width: 100%;
+            box-sizing: border-box;
+            padding: 10px 12px;
+            border-radius: 12px;
+            background: linear-gradient(to left,
+                rgba(0, 0, 0, 0.015) 0%,
+                color-mix(in srgb, var(--c-main) 5%, transparent) 28%,
+                color-mix(in srgb, var(--c-main) 13%, transparent) 68%,
+                color-mix(in srgb, var(--c-main) 20%, transparent) 100%);
+        }
+
+        .title-icon {
+            flex: 0 0 auto;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 3px;
+            color: var(--c-main);
+            font-family: 'Material Symbols Rounded';
+            font-size: 1.35em;
+            line-height: 1;
+            font-weight: normal;
+            font-style: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            font-feature-settings: 'liga';
         }
 
         .article-title-link {
             flex: 1;
+            min-width: 0;
             color: var(--c-main);
             text-decoration: none;
-            font-weight: bold;
-            font-size: 1.05em;
-            line-height: 1.55;
+            font-weight: 800;
+            font-size: 1.2em;
+            line-height: 1.6;
             word-break: break-word;
             overflow-wrap: break-word;
             text-align: right;
@@ -922,9 +948,11 @@
             color: #64b5f6;
         }
 
-        .article-title-link.title-len-medium { font-size: 1em; }
-        .article-title-link.title-len-long { font-size: 0.9em; }
-        .article-title-link.title-len-xlong { font-size: 0.82em; }
+        .article-title-link.title-len-medium,
+        .article-title-link.title-len-long,
+        .article-title-link.title-len-xlong {
+            font-size: 1.2em;
+        }
 
         .post-info .tags-wrapper {
             display: flex;
@@ -1855,8 +1883,15 @@
                 min-height: 0;
             }
             .article-title-link {
-                font-size: 0.95em;
+                font-size: 1.1em;
                 -webkit-line-clamp: 3;
+            }
+            .title-row {
+                padding: 9px 10px;
+                gap: 7px;
+            }
+            .title-icon {
+                font-size: 1.25em;
             }
             .actions-row {
                 gap: 4px;
@@ -2012,6 +2047,7 @@
                                     <div class="post-info">
                                         
                                         <div class="title-row">
+                                            <i class="title-icon" aria-hidden="true">edit_note</i>
                                             <a href="<-PostLink->" class="article-title-link"><-PostTitle-></a>
                                         </div>
                                         
