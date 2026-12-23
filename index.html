@@ -448,6 +448,11 @@
             white-space: nowrap;
         }
         .menu-promo-text {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            box-sizing: border-box;
+            height: 40px;
             font-size: 0.9em;
             font-weight: bold;
             color: var(--c-main);
@@ -664,7 +669,9 @@
             background: rgba(40, 40, 40, 0.8);
         }
         .drawer-menu-item i, .drawer-menu-item svg {
-            font-size: 16px;
+            font-size: 20px;
+            width: 22px;
+            height: 22px;
             color: var(--c-main);
             flex-shrink: 0;
         }
@@ -1534,6 +1541,9 @@
         }
         .header-actions .menu-theme-btn,
         .header-actions .menu-search-btn {
+            width: 32px;
+            height: 32px;
+            min-width: 32px;
             background: transparent;
             border-radius: 9px;
         }
@@ -1553,10 +1563,10 @@
         /* بخش درباره ما در بالای معرفی سازنده */
         .about-us-inline {
             width: 100%;
-            margin: 0 0 16px;
-            padding: 0 0 16px;
+            margin: 0 0 8px;
+            padding: 0;
             text-align: right;
-            border-bottom: 1px solid var(--c-border);
+            border-bottom: 0;
             color: var(--c-text);
         }
         .about-us-inline h3 {
@@ -1587,7 +1597,7 @@
             text-align: center;
             margin: 12px 0 0;
             padding: 10px 0 0;
-            border-top: 1px solid var(--c-border);
+            border-top: 0;
             border-bottom: 0;
         }
         .footer-grid {
@@ -1603,10 +1613,18 @@
             padding: 8px 18px;
         }
         .footer-column h3 {
+            display: flex;
+            align-items: center;
+            gap: 7px;
             margin: 0 0 10px;
-            color: var(--c-text);
+            color: var(--c-main);
             font-size: 14px;
             font-weight: 800;
+        }
+        .footer-column h3 .material-symbols-rounded {
+            font-size: 19px;
+            line-height: 1;
+            color: var(--c-main);
         }
         .footer-column p {
             margin: 0;
@@ -1641,9 +1659,9 @@
             padding: 8px 18px;
         }
         .ef3-footer-box .copyright-text {
-            margin-top: 14px;
-            padding-top: 12px;
-            border-top: 1px solid var(--c-border);
+            margin-top: 8px;
+            padding-top: 0;
+            border-top: 0;
             text-align: center;
         }
         @media (max-width: 600px) {
@@ -2105,7 +2123,7 @@
                         </section>
                         <div class="footer-grid">
                             <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
-                                <h3>دسترسی سریع</h3>
+                                <h3><i class="material-symbols-rounded" aria-hidden="true">apps</i> دسترسی سریع</h3>
                                 <ul>
                                     <li><a href="#posts">خرید بلیت</a></li>
                                     <li><a href="#posts">اجراهای جدید</a></li>
@@ -2116,7 +2134,7 @@
                             </nav>
 
                             <section class="footer-column footer-contact" id="footer-contact">
-                                <h3>ارتباط با ما</h3>
+                                <h3><i class="material-symbols-rounded" aria-hidden="true">contact_support</i> ارتباط با ما</h3>
                                 <ul>
                                     <li>تهران خیابان شریعتی پلاک ۳۱۳، خانه ی هنر مرتجی</li>
                                     <li><a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
