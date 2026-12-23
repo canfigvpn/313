@@ -1585,7 +1585,10 @@
         }
         .ef3-footer-box .creator-text {
             text-align: center;
-            margin-bottom: 18px;
+            margin: 12px 0 0;
+            padding: 10px 0 0;
+            border-top: 1px solid var(--c-border);
+            border-bottom: 0;
         }
         .footer-grid {
             display: grid;
@@ -1598,12 +1601,6 @@
         .footer-column {
             min-width: 0;
             padding: 8px 18px;
-        }
-        .footer-about {
-            grid-column: 1 / -1;
-            padding: 8px 18px 18px;
-            border-bottom: 1px solid var(--c-border);
-            margin-bottom: 8px;
         }
         .footer-column h3 {
             margin: 0 0 10px;
@@ -1656,7 +1653,6 @@
                 direction: rtl;
                 text-align: right;
             }
-            .footer-about { grid-column: 1 / -1; padding: 8px 8px 15px; }
             .footer-column { padding: 10px 8px; }
             .footer-contact,
             .footer-quick-links {
@@ -2107,16 +2103,7 @@
                                 <-BlogAbout->
                             </div>
                         </section>
-                        <div class="creator-text">
-                            ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
-                        </div>
-
                         <div class="footer-grid">
-                            <section class="footer-column footer-about">
-                                <h3>معرفی مرتجی ۳۱۳</h3>
-                                <p>مرتجی ۳۱۳ خانه ای برای تئاتر و هنرهای نمایشی جایی که قصه ها روی صحنه زنده میشوند و تماشاگر بخشی از روایت میشود</p>
-                            </section>
-
                             <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
                                 <h3>دسترسی سریع</h3>
                                 <ul>
@@ -2137,6 +2124,10 @@
                                     <li>هر روز از ۱۰ تا ۲۲</li>
                                 </ul>
                             </section>
+                        </div>
+
+                        <div class="creator-text">
+                            ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
                         </div>
 
                         <div class="copyright-text"><-CopyrightNotice-></div>
