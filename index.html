@@ -770,9 +770,6 @@
             border: 0;
         }
 
-        .post-filter-bar{margin:0 0 14px;padding:8px 10px;flex-wrap:wrap}
-        .post-filter-bar button{font:inherit;cursor:pointer}
-        .post-filter-bar button.active{background:var(--c-main);color:#fff;border-color:var(--c-main)}
         .post-article {
             padding: 0 !important;
             margin: 0 0 20px 0 !important;
@@ -2336,18 +2333,6 @@
             }, 250);
         });
 
-        function initPostTagFilter(){
-            const $a=$('.posts article.post-article'),tags=[];
-            $a.find('.tag-link').each(function(){const t=$(this).text().trim();if(t&&tags.indexOf(t)<0)tags.push(t)});
-            if(!tags.length)return;
-            const $bar=$('<div class="tags-wrapper post-filter-bar"><strong>فیلتر مطالب:</strong><div class="tags-links"></div></div>'),$b=$bar.find('.tags-links');
-            function add(t){$('<button type="button" class="tag-link">').text(t==='*'?'همه':t).on('click',function(){
-                $b.find('button').removeClass('active');$(this).addClass('active');
-                $a.each(function(){$(this).toggle(t==='*'||$(this).find('.tag-link').toArray().some(x=>$(x).text().trim()===t))});
-            }).appendTo($b)}
-            add('*');tags.forEach(add);$('.posts').first().before($bar);
-        }
-
         // TICKET PURCHASE LINK
         const $promoLink = $('#promoLink');
         if ($promoLink.length) {
@@ -2535,7 +2520,6 @@
             initPlyrPlayers();
             adjustTitleFontSize();
             hideContinueOnFullPost();
-            initPostTagFilter();
 
             const articleContent = $('.article-content').get(0);
             if (articleContent && typeof MutationObserver !== 'undefined') {
