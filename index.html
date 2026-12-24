@@ -540,14 +540,25 @@
         html:not(.dark) .icon-sun { display: block !important; }
         html.dark .icon-moon { display: block !important; }
 
+        .search-control { position: relative; display: flex; align-items: center; flex: 0 0 auto; }
         .search-dropdown {
-            display: none;
-            border-top: 1px solid var(--c-border);
-            padding: 10px 16px;
-            position: relative;
+            display: none; position: absolute; z-index: 10002; top: 50%;
+            right: calc(100% + 9px); transform: translateY(-50%);
+            width: min(320px, calc(100vw - 125px)); box-sizing: border-box;
+            padding: 8px; border: 1px solid var(--c-border); border-radius: 13px;
+            background: var(--c-bg-menu); box-shadow: 0 8px 28px rgba(0,0,0,.18);
+            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
         }
-        .search-dropdown.show {
-            display: block;
+        .search-dropdown.show { display: block; animation: searchInlineIn .2s ease both; }
+        @keyframes searchInlineIn {
+            from { opacity: 0; transform: translate(6px, -50%); }
+            to { opacity: 1; transform: translate(0, -50%); }
+        }
+        .search-dropdown .search-input-wrapper { width: 100%; }
+        .search-dropdown .search-dropdown-input { min-width: 0; width: 100%; box-sizing: border-box; }
+        .search-dropdown .live-search-results {
+            position: absolute; top: calc(100% + 7px); left: 0; right: 0;
+            width: 100%; box-sizing: border-box; margin-top: 0; z-index: 10003;
         }
 
         .search-input-wrapper {
@@ -1537,7 +1548,8 @@
             border: 1px solid var(--c-border);
             border-radius: 13px;
             background: var(--c-bg-hover);
-            overflow: hidden;
+            overflow: visible;
+            position: relative;
         }
         .header-actions .menu-theme-btn,
         .header-actions .menu-search-btn {
@@ -1974,34 +1986,16 @@
 
             <div class="menu-left-group">
                 <div class="header-actions" aria-label="ابزارهای جستجو و تغییر تم">
-                <button class="menu-search-btn" id="menuSearchBtn" aria-label="جستجو" type="button">
-                    <span class="search-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
-                    </span>
-                    <span class="close-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                    </span>
-                </button>
-                <span class="action-divider" aria-hidden="true"></span>
-                <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
-                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
-                </button>
-                </div>
-            </div>
-        </div>
-
-        <div class="search-dropdown" id="searchDropdown">
-            <div class="search-input-wrapper">
-                <input type="text" class="search-dropdown-input" id="searchDropdownInput" placeholder="جستجوی زنده..." autocomplete="off">
-                <button type="button" class="search-clear-btn" id="searchClearBtnDropdown" aria-label="پاک کردن">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
-                </button>
-            </div>
-            <div id="liveSearchResultsDropdown" class="live-search-results"></div>
-        </div>
-
-        <div class="menu-drawer" id="menuDrawer">
+                <div class="search-control">
+                    <button class="menu-search-btn" id="menuSearchBtn" aria-label="جستجو" type="button">
+                        <span class="search-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        </span>
+                        <span class="close-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        </span>
+                    </button>
+            <div class="menu-drawer" id="menuDrawer">
             <a href="/" class="drawer-menu-item">
                 <i class="material-symbols-rounded">home</i><span>خانه</span>
             </a>
