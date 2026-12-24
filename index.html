@@ -350,7 +350,7 @@
         }
         @keyframes scaleProgress { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
 
-        .floating-menu {
+        .sticky-navigation {
             position: fixed;
             top: 5px;
             left: 0;
@@ -694,7 +694,7 @@
                 padding-top: 75px;
             }
 
-            .floating-menu {
+            .sticky-navigation {
                 max-width: 340px !important;
                 width: 340px;
                 left: 0;
@@ -1950,6 +1950,54 @@
         }
     </script>
 
+
+    <style>
+        /* Sticky Navigation */
+        .sticky-navigation {
+            position: fixed;
+            top: max(5px, env(safe-area-inset-top));
+            left: 0;
+            right: 0;
+            z-index: 9999;
+            isolation: isolate;
+        }
+
+        /* Multi-Column Footer */
+        .ef3-footer-box .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            align-items: start;
+            gap: 18px;
+        }
+        .ef3-footer-box .footer-column {
+            min-width: 0;
+            padding: 10px 14px;
+        }
+        .ef3-footer-box .footer-about .about-us-content {
+            color: var(--c-text-secondary);
+            font-size: 13px;
+            line-height: 2;
+            overflow-wrap: anywhere;
+        }
+        .ef3-footer-box .footer-about .about-us-content > :first-child { margin-top: 0; }
+        .ef3-footer-box .footer-about .about-us-content > :last-child { margin-bottom: 0; }
+        @media (max-width: 700px) {
+            .ef3-footer-box .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 8px;
+            }
+            .ef3-footer-box .footer-about {
+                grid-column: 1 / -1;
+            }
+        }
+        @media (max-width: 420px) {
+            .ef3-footer-box .footer-grid {
+                grid-template-columns: minmax(0, 1fr);
+            }
+            .ef3-footer-box .footer-about { grid-column: auto; }
+        }
+    </style>
+
 </head>
 <body class="posts">  
 
@@ -1957,7 +2005,7 @@
 
     <h1 class="visually-hidden">FLOKI000 | دیالوگ، فیلم و سریال، موزیک، کتاب و رمان</h1>
 
-    <div class="floating-menu" id="floatingMenu">
+    <div class="sticky-navigation" id="floatingMenu">
         <div class="menu-main-row">
             <div class="menu-right-group">
                 <button class="menu-hamburger" id="menuHamburgerBtn" aria-label="منو" type="button">
@@ -2125,13 +2173,13 @@
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
 
                     <div class="theme-creator-box ef3-footer-box" style="margin-bottom: 20px;">
-                        <section class="about-us-inline" id="about-us" aria-labelledby="about-us-title">
-                            <h3 id="about-us-title"><i class="material-symbols-rounded">info</i> درباره ما</h3>
-                            <div class="about-us-content">
-                                <-BlogAbout->
-                            </div>
-                        </section>
                         <div class="footer-grid">
+                            <section class="footer-column footer-about" id="about-us" aria-labelledby="about-us-title">
+                                <h3 id="about-us-title"><i class="material-symbols-rounded" aria-hidden="true">info</i> درباره ما</h3>
+                                <div class="about-us-content">
+                                    <-BlogAbout->
+                                </div>
+                            </section>
                             <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
                                 <h3><i class="material-symbols-rounded" aria-hidden="true">apps</i> دسترسی سریع</h3>
                                 <ul>
