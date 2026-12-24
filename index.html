@@ -2541,5 +2541,5 @@
         });
     </script>
 
-<script>(()=>{if(location.pathname!=="/")return;let p=[...document.querySelectorAll(".posts .post-article")].slice(0,3).map(x=>[x.querySelector(".post-cover-img"),x.querySelector(".article-title-link")]).filter(x=>x[0]&&x[1]),b=document.querySelector(".wrap .content>.box"),v=document.createElement("section");if(!b||!p.length)return;v.className="home-slider";v.innerHTML=p.map(x=>"<div>"+x[0].outerHTML+x[1].outerHTML+"</div>").join("");v.firstChild.classList.add("on");b.before(v);let k=0,z=v.children;setInterval(()=>{z[k].classList.remove("on");k=(k+1)%z.length;z[k].classList.add("on")},5000)})();</script></body>
+<script>(()=>{if(location.pathname!=="/")return;let p=document.querySelector(".posts"),a=[...(p?.querySelectorAll(".post-article")||[])].slice(0,3).map(x=>[x.querySelector(".post-cover-img"),x.querySelector(".article-title-link")]).filter(x=>x[0]?.getAttribute("src")&&x[1]);if(!p||!a.length)return;let v=document.createElement("section");v.className="home-slider";a.forEach(([i,t])=>{let d=document.createElement("div"),m=i.cloneNode(),l=t.cloneNode(true);m.classList.remove("lozad");m.loading="eager";d.append(m,l);v.append(d)});p.before(v);let k=0,z=v.children;z[0].classList.add("on");setInterval(()=>{z[k].classList.remove("on");z[k=(k+1)%z.length].classList.add("on")},5000)})();</script></body>
 </html>
