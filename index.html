@@ -2027,7 +2027,7 @@
             <a href="https://blogix.ir/@floki3/chat" target="_blank" rel="noopener" class="drawer-menu-item">
                 <i class="material-symbols-rounded">support_agent</i><span>پشتیبانی</span>
             </a>
-            <a href="#about-us" class="drawer-menu-item">
+            <a href="#external-site-footer-container" class="drawer-menu-item">
                 <i class="material-symbols-rounded">info</i><span>درباره ما</span>
             </a>
         </div>
@@ -2137,41 +2137,8 @@
                     <!-- بالا 2 -->
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
 
-                    <div class="theme-creator-box ef3-footer-box" style="margin-bottom: 20px;">
-                        <section class="about-us-inline" id="about-us" aria-labelledby="about-us-title">
-                            <h3 id="about-us-title"><i class="material-symbols-rounded">info</i> درباره ما</h3>
-                            <div class="about-us-content">
-                                <-BlogAbout->
-                            </div>
-                        </section>
-                        <div class="footer-grid">
-                            <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
-                                <h3><i class="material-symbols-rounded" aria-hidden="true">apps</i> دسترسی سریع</h3>
-                                <ul>
-                                    <li><a href="#posts">خرید بلیت</a></li>
-                                    <li><a href="#posts">اجراهای جدید</a></li>
-                                    <li><a href="#posts">آرشیو اجراها</a></li>
-                                    <li><a href="#posts">مجله فرهنگی</a></li>
-                                    <li><a href="#footer">سالن های نمایش</a></li>
-                                </ul>
-                            </nav>
-
-                            <section class="footer-column footer-contact" id="footer-contact">
-                                <h3><i class="material-symbols-rounded" aria-hidden="true">contact_support</i> ارتباط با ما</h3>
-                                <ul>
-                                    <li>تهران خیابان شریعتی پلاک ۳۱۳، خانه ی هنر مرتجی</li>
-                                    <li><a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
-                                    <li><a href="mailto:info@mortaja313.ir">info@mortaja313.ir</a></li>
-                                    <li>هر روز از ۱۰ تا ۲۲</li>
-                                </ul>
-                            </section>
-                        </div>
-
-                        <div class="creator-text">
-                            ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
-                        </div>
-
-                        <div class="copyright-text"><-CopyrightNotice-></div>
+                    <div id="external-site-footer-container" aria-label="فوتر سایت">
+                        <div class="external-footer-loading" role="status">در حال بارگذاری اطلاعات فوتر...</div>
                     </div>
                 </div>
             </div>
@@ -2195,6 +2162,104 @@
 
     <!-- ✅ Plyr JS از CDN معتبر jsDelivr -->
     <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
+
+
+    <style>
+        #external-site-footer-container {
+            width: 100%;
+            min-width: 0;
+            margin: 20px auto;
+            scroll-margin-top: 90px;
+        }
+        #external-site-footer-container .external-footer-loading {
+            padding: 24px 12px;
+            text-align: center;
+            color: var(--c-text-secondary);
+            font-size: 13px;
+        }
+        #external-site-footer-container .external-footer-error {
+            padding: 18px;
+            text-align: center;
+            color: var(--c-text-secondary);
+            font-size: 13px;
+        }
+        #external-site-footer-container .external-footer-frame {
+            display: block;
+            width: 100%;
+            height: 600px;
+            border: 0;
+            overflow: hidden;
+        }
+        @media (max-width: 850px) {
+            #external-site-footer-container .external-footer-frame {
+                height: 760px;
+            }
+        }
+        @media (max-width: 480px) {
+            #external-site-footer-container .external-footer-frame {
+                height: 980px;
+            }
+        }
+    </style>
+    <script>
+        (function loadExternalSiteFooter() {
+            'use strict';
+
+            var footerUrl = 'https://rozup.ir/view/4431166/footer.html';
+            var container = document.getElementById('external-site-footer-container');
+
+            if (!container) return;
+
+            function showIframeFallback() {
+                var frame = document.createElement('iframe');
+                frame.className = 'external-footer-frame';
+                frame.src = footerUrl;
+                frame.title = 'فوتر سایت مرتجی ۳۱۳';
+                frame.loading = 'lazy';
+                frame.setAttribute('scrolling', 'no');
+                frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+                container.replaceChildren(frame);
+            }
+
+            fetch(footerUrl, {
+                method: 'GET',
+                mode: 'cors',
+                credentials: 'omit',
+                cache: 'no-cache'
+            })
+            .then(function(response) {
+                if (!response.ok) {
+                    throw new Error('Footer request failed: ' + response.status);
+                }
+                return response.text();
+            })
+            .then(function(source) {
+                var parsed = new DOMParser().parseFromString(source, 'text/html');
+                var footer = parsed.querySelector('#external-site-footer');
+                var styles = Array.prototype.slice.call(parsed.querySelectorAll('style'));
+
+                if (!footer) {
+                    throw new Error('External footer element was not found.');
+                }
+
+                var fragment = document.createDocumentFragment();
+
+                styles.forEach(function(styleElement) {
+                    var style = document.createElement('style');
+                    style.textContent = styleElement.textContent;
+                    fragment.appendChild(style);
+                });
+
+                var importedFooter = document.importNode(footer, true);
+                fragment.appendChild(importedFooter);
+                container.replaceChildren(fragment);
+            })
+            .catch(function(error) {
+                console.warn('External footer fetch failed; using iframe fallback.', error);
+                showIframeFallback();
+            });
+        })();
+    </script>
 
     <script type="application/ld+json">
         {
