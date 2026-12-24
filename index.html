@@ -1,3 +1,7 @@
+<!--EF3.IR-->
+<!--Name:FLOCH-->
+<!--Version:7.3-->
+
 
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
@@ -6,10 +10,15 @@
  <meta name="msvalidate.01" content="169695A28342AC39B8F0FECE91A777FF" />
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
      <title><-BlogAndPostTitle-></title>
+
 <link rel="canonical" href="https://floch3.blogix.ir<-PostLink->">
+
 <meta name="description" content="<-PostTitle->">
+
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+
 <meta property="og:locale" content="fa_IR">
 <meta property="og:type" content="article">
 <meta property="og:title" content="<-BlogAndPostTitle->">
@@ -20,12 +29,15 @@
 <meta property="og:image:type" content="image/png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="<-BlogAndPostTitle->">
 <meta name="twitter:description" content="<-PostTitle->">
 <meta name="twitter:image" content="<-PostCoverUrl->">
+
      <meta name="author" content="FLOKI000">
     <link rel="alternate" type="application/rss+xml" title="فید مقالات FLOKI000" href="https://floch3.blogix.ir/rss">
+
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-CBT80W2C0P"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
@@ -34,18 +46,21 @@
       gtag('config', 'G-CBT80W2C0P');
     </script>
     
+    <!-- ✅ favicon یک‌بار برای هر سایز (48x48 تکراری حذف شد) -->
     <link rel="icon" href="https://rozup.ir/view/4366658/LOGO.webp" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="https://rozup.ir/view/4366658/LOGO.webp">
     <link rel="icon" type="image/png" sizes="192x192" href="https://rozup.ir/view/4366658/LOGO.webp">
     <link rel="icon" type="image/png" sizes="512x512" href="https://rozup.ir/view/4366658/LOGO.webp">
     <link rel="apple-touch-icon" sizes="180x180" href="https://rozup.ir/view/4366658/LOGO.webp">
+
     <link rel="stylesheet" href="https://rozup.ir/view/4274740/5.style.1.3.css">
     <link href="https://rozup.ir/view/4274738/1.aos.2.3.1.css" rel="stylesheet">
     <link rel="stylesheet" href="https://rozup.ir/view/4274737/2.fancybox.5.0.css" />
     <link rel="stylesheet" href="https://rozup.ir/view/4274739/3.animate.min.4.1.1.css"/>
-    
+
+    <!-- ✅ Plyr CSS از CDN معتبر jsDelivr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+
     <style>
         :root {
             --c-main: #0056b3;
@@ -63,6 +78,7 @@
             --plyr-video-control-background-hover: var(--c-main);
             --plyr-audio-control-background-hover: var(--c-main);
         }
+
         html.dark {
             --c-main: #2196F3;
             --c-main-rgba: 33, 150, 243;
@@ -77,19 +93,22 @@
             --c-bg-hover: rgba(var(--c-main-rgba), 0.1);
             --plyr-color-main: var(--c-main);
         }
-        
+
+        /* 
+           ✅ PLYR - استایل کامل مچ با هر دو تم (روشن و تیره)
+            */
         .plyr {
             --plyr-color-main: var(--c-main);
-            
+            /* ویدیو */
             --plyr-video-control-color: #ffffff;
             --plyr-video-control-color-hover: #ffffff;
             --plyr-video-control-background-hover: var(--c-main);
-            
+            /* ✅ صدا (Audio) - متغیرهای اصلی برای تم */
             --plyr-audio-controls-background: var(--c-bg-card-solid);
             --plyr-audio-control-color: var(--c-text);
             --plyr-audio-control-color-hover: #ffffff;
             --plyr-audio-control-background-hover: var(--c-main);
-            
+            /* عمومی */
             --plyr-control-icon-size: 18px;
             --plyr-range-thumb-height: 13px;
             --plyr-range-track-height: 5px;
@@ -108,16 +127,19 @@
             direction: ltr;
             background: transparent !important;
         }
+
         html.dark .plyr {
             --plyr-menu-background: var(--c-bg-card-solid);
             --plyr-menu-color: var(--c-text);
             --plyr-menu-border-color: var(--c-border);
         }
+
         .article-content :where(figure):not(:where([class~=not-prose] *)) {
             margin-top: 0em;
             margin-bottom: -0.5em;
         }
-        
+
+        /* ✅ دکمه دانلود */
         .plyr__control[data-plyr="download"] {
             color: inherit;
         }
@@ -125,8 +147,12 @@
             background: var(--c-main) !important;
             color: #ffffff !important;
         }
-        
-        
+
+        /* 
+           ✅ رفع مشکل تم تاریک در Plyr AUDIO (بخش موزیک)
+            */
+
+        /* پلیر صدا در حالت روشن - پیش‌فرض سفید */
         .plyr--audio {
             background: var(--c-bg-card-solid);
             color: var(--c-text);
@@ -151,24 +177,29 @@
         .plyr--audio .plyr__time {
             color: var(--c-text);
         }
-        
+
+        /* 🔥 حالت تاریک - پس‌زمینه و رنگ‌ها */
         html.dark .plyr--audio {
             background: var(--c-bg-card-solid) !important;
             color: var(--c-text) !important;
         }
+
         html.dark .plyr--audio .plyr__controls {
             background: var(--c-bg-card-solid) !important;
             color: var(--c-text) !important;
             border-top: 1px solid var(--c-border-light) !important;
         }
+
         html.dark .plyr--audio .plyr__control {
             color: var(--c-text) !important;
         }
+
         html.dark .plyr--audio .plyr__control:hover,
         html.dark .plyr--audio .plyr__control[aria-expanded="true"] {
             background: var(--c-main) !important;
             color: #ffffff !important;
         }
+
         html.dark .plyr--audio .plyr__control--overlaid {
             background: var(--c-main) !important;
             color: #ffffff !important;
@@ -176,14 +207,17 @@
         html.dark .plyr--audio .plyr__control--overlaid:hover {
             background: #1565C0 !important;
         }
+
         html.dark .plyr--audio .plyr__time {
             color: var(--c-text) !important;
         }
-        
+
+        /* نوار پیشرفت (buffer) در تم تاریک */
         html.dark .plyr--audio .plyr__progress__buffer {
             color: rgba(255, 255, 255, 0.15) !important;
         }
-        
+
+        /* اسلایدر پیشرفت در تم تاریک */
         html.dark .plyr--audio input[type="range"] {
             color: var(--c-main);
         }
@@ -193,7 +227,8 @@
         html.dark .plyr--audio input[type="range"]::-moz-range-thumb {
             background: var(--c-main) !important;
         }
-        
+
+        /* منوی چرخ‌دنده در تم تاریک */
         html.dark .plyr--audio .plyr__menu__container {
             background: var(--c-bg-card-solid) !important;
             color: var(--c-text) !important;
@@ -209,7 +244,8 @@
         html.dark .plyr--audio .plyr__menu__container::after {
             border-top-color: var(--c-bg-card-solid) !important;
         }
-        
+
+        /* تولتیپ در تم تاریک */
         html.dark .plyr--audio .plyr__tooltip {
             background: var(--c-main) !important;
             color: #ffffff !important;
@@ -217,11 +253,13 @@
         html.dark .plyr--audio .plyr__tooltip::before {
             border-top-color: var(--c-main) !important;
         }
-        
+
+        /* پلیر ویدیو در تم تاریک هم پس‌زمینه تاریک */
         html.dark .plyr--video {
             background: #000 !important;
         }
-        
+
+        /* استایل منو در هر دو تم */
         html.dark .plyr__menu__container {
             background: var(--c-bg-card-solid);
             color: var(--c-text);
@@ -233,9 +271,11 @@
             background: var(--c-main);
             color: #ffffff;
         }
+
         .plyr--video, .plyr--audio {
             box-shadow: none;
         }
+
         .plyr--audio .plyr__control.plyr__tab-focus,
         .plyr--audio .plyr__control:hover,
         .plyr--audio .plyr__control[aria-expanded=true] {
@@ -243,6 +283,7 @@
             color: #ffffff;
         }
     </style>
+  
     <style>
         @font-face {
             font-family: Vazir;
@@ -271,6 +312,7 @@
             src: url('https://blogix.ir/assets/font/Material-symbol/Round.woff2') format('woff2');
             font-display: block;
         }
+
         body {
             -webkit-user-select: none;
             -webkit-touch-callout: none;
@@ -286,25 +328,28 @@
             margin: 0;
             overflow-x: hidden;
         }
+
         .wrap, .content {
             padding: 5px !important;
             width: 100% !important;
             box-sizing: border-box !important;
         }
+
         #progressBar {
-            position: fixed;
+            position: fixed; 
             top: 0;
-            left: 0;
-            width: 100%;
-            height: 4px;
+            left: 0; 
+            width: 100%; 
+            height: 4px; 
             z-index: 100000;
-            background: linear-gradient(90deg, var(--c-main), #007bff);
+            background: linear-gradient(90deg, var(--c-main), #007bff); 
             box-shadow: 0px 1px 3px rgba(0,0,0,0.2);
-            transform-origin: 0 50%;
-            animation: scaleProgress auto linear;
+            transform-origin: 0 50%; 
+            animation: scaleProgress auto linear; 
             animation-timeline: scroll(root);
         }
         @keyframes scaleProgress { 0% { transform: scaleX(0); } 100% { transform: scaleX(1); } }
+
         .floating-menu {
             position: fixed;
             top: 5px;
@@ -322,6 +367,7 @@
             box-sizing: border-box;
             padding: 0 5px;
         }
+
         .menu-main-row {
             display: flex;
             align-items: center;
@@ -330,18 +376,21 @@
             gap: 10px;
             margin: 0;
         }
+
         .menu-right-group {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
         }
+
         .menu-left-group {
             display: flex;
             align-items: center;
             gap: 8px;
             flex-shrink: 0;
         }
+
         .menu-hamburger {
             background: var(--c-bg-hover);
             border: none;
@@ -360,6 +409,7 @@
         .menu-hamburger:hover {
             background: rgba(var(--c-main-rgba), 0.15);
         }
+
         .hamburger-icon {
             width: 20px;
             height: 16px;
@@ -378,6 +428,7 @@
         .hamburger-icon span:nth-child(1) { top: 0; }
         .hamburger-icon span:nth-child(2) { top: 7px; }
         .hamburger-icon span:nth-child(3) { top: 14px; }
+
         .menu-hamburger.active .hamburger-icon span:nth-child(1) {
             top: 7px;
             transform: rotate(135deg);
@@ -390,6 +441,7 @@
             top: 7px;
             transform: rotate(-135deg);
         }
+
         .menu-promo {
             display: flex;
             align-items: center;
@@ -418,10 +470,12 @@
             text-overflow: ellipsis;
             max-width: 180px;
         }
+        
         .menu-promo-text.promo-fade-out {
             opacity: 0;
             transform: scale(0.95);
         }
+
         .menu-search-btn {
             background: var(--c-bg-hover);
             border: none;
@@ -463,6 +517,7 @@
             opacity: 1;
             pointer-events: auto;
         }
+
         .menu-theme-btn {
             background: var(--c-bg-hover);
             border: none;
@@ -484,6 +539,7 @@
         .icon-sun, .icon-moon { width: 18px; height: 18px; stroke-width: 2; stroke: var(--c-main); display: none; }
         html:not(.dark) .icon-sun { display: block !important; }
         html.dark .icon-moon { display: block !important; }
+
         .search-dropdown {
             display: none;
             border-top: 1px solid var(--c-border);
@@ -493,6 +549,7 @@
         .search-dropdown.show {
             display: block;
         }
+
         .search-input-wrapper {
             display: flex;
             align-items: center;
@@ -527,46 +584,48 @@
         }
         .search-clear-btn svg { width: 20px; height: 20px; fill: currentColor; }
         .search-dropdown-input:not(:placeholder-shown) ~ .search-clear-btn { display: block; }
-        .live-search-results {
+
+        .live-search-results { 
             margin-top: 8px;
-            background: rgba(255, 255, 255, 0.98);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            background: rgba(255, 255, 255, 0.98); 
+            backdrop-filter: blur(10px); 
+            border-radius: 12px; 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2); 
             max-height: 400px;
-            overflow-y: auto;
-            display: none;
-            padding: 8px;
+            overflow-y: auto; 
+            display: none; 
+            padding: 8px; 
         }
-        html.dark .live-search-results {
-            background: rgba(20, 20, 20, 0.98);
-            box-shadow: 0 10px 40px rgba(0,0,0,0.7);
+        html.dark .live-search-results { 
+            background: rgba(20, 20, 20, 0.98); 
+            box-shadow: 0 10px 40px rgba(0,0,0,0.7); 
         }
-        .live-search-item {
-            display: flex; align-items: center; gap: 10px; padding: 8px;
-            border: 1px solid transparent; border-radius: 8px;
-            text-decoration: none; color: var(--c-text);
-            transition: all 0.2s ease; margin-bottom: 4px;
-            background: var(--c-bg-hover);
+        .live-search-item { 
+            display: flex; align-items: center; gap: 10px; padding: 8px; 
+            border: 1px solid transparent; border-radius: 8px; 
+            text-decoration: none; color: var(--c-text); 
+            transition: all 0.2s ease; margin-bottom: 4px; 
+            background: var(--c-bg-hover); 
         }
-        .live-search-item:hover {
-            background: rgba(var(--c-main-rgba), 0.05);
-            border-color: var(--c-border);
-            transform: translateY(-1px);
+        .live-search-item:hover { 
+            background: rgba(var(--c-main-rgba), 0.05); 
+            border-color: var(--c-border); 
+            transform: translateY(-1px); 
         }
         .live-search-img { width: 45px; height: 45px; border-radius: 8px; object-fit: cover; flex-shrink: 0; }
         .live-search-icon { width: 45px; height: 45px; border-radius: 8px; background: var(--c-bg-hover); color: var(--c-main); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
         .live-search-info { display: flex; flex-direction: column; overflow: hidden; }
         .live-search-title { font-size: 13px; font-weight: bold; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--c-main); }
         .live-search-status { text-align: center; padding: 20px; color: var(--c-text); font-size: 13px; font-weight: bold; }
-        .live-search-all-btn {
-            display: flex; justify-content: center; align-items: center; gap: 5px;
-            padding: 10px; margin-bottom: 8px; background: var(--c-bg-hover);
-            border-radius: 8px; color: var(--c-main); text-decoration: none;
-            font-size: 13px; font-weight: bold; transition: all 0.3s ease;
+        .live-search-all-btn { 
+            display: flex; justify-content: center; align-items: center; gap: 5px; 
+            padding: 10px; margin-bottom: 8px; background: var(--c-bg-hover); 
+            border-radius: 8px; color: var(--c-main); text-decoration: none; 
+            font-size: 13px; font-weight: bold; transition: all 0.3s ease; 
         }
         .live-search-all-btn:hover { background: var(--c-main); color: #fff; }
         .live-search-all-btn .count { color: #ff4b4b; margin: 0 4px; }
+
         .menu-drawer {
             display: none;
             border-top: 1px solid var(--c-border);
@@ -581,6 +640,7 @@
         .menu-drawer.show {
             display: flex;
         }
+
         .drawer-menu-item {
             display: flex;
             align-items: center;
@@ -620,6 +680,7 @@
             color: var(--c-main);
             transform: translateY(-1px);
         }
+
         .box {
             width: 100% !important;
             max-width: 1280px !important;
@@ -627,10 +688,12 @@
             padding: 0 !important;
             box-sizing: border-box !important;
         }
+
         @media (max-width: 768px) {
             body {
                 padding-top: 75px;
             }
+
             .floating-menu {
                 max-width: 340px !important;
                 width: 340px;
@@ -640,16 +703,20 @@
                 border-radius: 10px;
                 padding: 0 5px !important;
             }
+
             .box {
                 max-width: 340px !important;
                 width: 100% !important;
             }
+
             .menu-main-row {
                 padding: 7px 2px !important;
             }
+
             .search-dropdown {
                 padding: 8px 8px;
             }
+
             .menu-drawer {
                 display: none;
                 flex-direction: column;
@@ -675,11 +742,13 @@
                 text-align: right;
                 box-sizing: border-box;
             }
+
             .footer-stats-container {
                 display: grid !important;
                 grid-template-columns: 1fr !important;
                 gap: 15px !important;
             }
+
             .tags-links {
                 flex-wrap: nowrap;
                 overflow-x: auto;
@@ -689,6 +758,7 @@
                 max-width: 120px;
             }
         }
+
         .visually-hidden {
             position: absolute;
             width: 1px;
@@ -699,13 +769,14 @@
             clip: rect(0, 0, 0, 0);
             border: 0;
         }
-        .latest-posts-slider{position:relative;margin:0 0 20px;overflow:hidden;border-radius:16px;direction:ltr}.latest-posts-slider .swiper{overflow:hidden}.latest-posts-slider .swiper-slide{position:relative;flex-shrink:0;width:100%;aspect-ratio:16/7;min-height:210px;overflow:hidden}.latest-slide-link{position:absolute;inset:0;display:block;color:#fff!important}.latest-slide-image{width:100%;height:100%;object-fit:cover;display:block}.latest-slide-title{position:absolute;z-index:2;right:4%;bottom:7%;max-width:78%;padding:10px 18px;color:#fff!important;background:rgba(var(--c-main-rgba),.86);border-radius:3px 14px;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,12px 100%,0 calc(100% - 12px));backdrop-filter:blur(10px);font-size:clamp(14px,2vw,20px);font-weight:700;line-height:1.7;direction:rtl;text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+
         .post-article {
             padding: 0 !important;
             margin: 0 0 20px 0 !important;
             background: transparent;
             border-bottom: none !important;
         }
+
         .post-card {
             background: var(--c-bg-card);
             border-radius: 14px;
@@ -715,12 +786,14 @@
             border: 1px solid var(--c-border-light);
             transition: background 0.3s ease, border-color 0.3s ease;
         }
+
         .post-article,
         .post-card,
         .article-body,
         .article-body.post-card {
             border-bottom: none !important;
         }
+
         .post-top {
             display: flex;
             flex-direction: column;
@@ -729,6 +802,7 @@
             margin-bottom: 0;
             padding: 0;
         }
+
         .cover-wrapper {
             position: relative;
             width: 100%;
@@ -742,6 +816,7 @@
             background: var(--c-bg-hover);
             display: block;
         }
+
         .cover-wrapper .PostCover,
         .cover-wrapper span.PostCover,
         .cover-wrapper .cover-link {
@@ -760,6 +835,7 @@
             position: relative !important;
             line-height: 0 !important;
         }
+
         .cover-wrapper img.post-cover-img,
         .cover-wrapper .PostCover img,
         .cover-wrapper img {
@@ -775,6 +851,7 @@
             border: none !important;
             box-sizing: border-box !important;
         }
+
         .view-badge {
             position: absolute;
             bottom: 6px;
@@ -795,6 +872,7 @@
             pointer-events: none;
             font-family: Vazir, sans-serif;
         }
+
         .view-badge i,
         .view-badge .material-symbols-rounded {
             font-size: 13px;
@@ -802,6 +880,7 @@
             color: #fff !important;
             font-weight: normal;
         }
+
         .post-info {
             flex: 0 0 auto;
             display: flex;
@@ -812,6 +891,7 @@
             gap: 8px;
             padding: 0;
         }
+
         .title-row {
             display: flex;
             align-items: center;
@@ -826,6 +906,7 @@
                 color-mix(in srgb, var(--c-main) 13%, transparent) 68%,
                 color-mix(in srgb, var(--c-main) 20%, transparent) 100%);
         }
+
         .title-icon {
             flex: 0 0 auto;
             display: inline-flex;
@@ -843,6 +924,7 @@
             -webkit-font-feature-settings: 'liga';
             font-feature-settings: 'liga';
         }
+
         .article-title-link {
             flex: 1;
             min-width: 0;
@@ -866,11 +948,13 @@
         html.dark .article-title-link:hover {
             color: #64b5f6;
         }
+
         .article-title-link.title-len-medium,
         .article-title-link.title-len-long,
         .article-title-link.title-len-xlong {
             font-size: 1.2em;
         }
+
         .post-info .tags-wrapper {
             display: flex;
             align-items: center;
@@ -882,6 +966,7 @@
             background: transparent;
             border: none;
         }
+
         .post-info .tags-links {
             display: flex;
             flex-wrap: wrap;
@@ -892,6 +977,7 @@
             justify-content: flex-start;
             align-items: center;
         }
+
         .post-info .tag-link {
             flex: 0 1 auto;
             display: inline-flex;
@@ -916,6 +1002,7 @@
             color: #ffffff;
             border-color: var(--c-main);
         }
+
         .actions-row {
             display: flex;
             gap: 6px;
@@ -925,6 +1012,7 @@
             margin-top: 10px;
             padding-top: 0;
         }
+
         .actions-row .info-box,
         .actions-row .continue-btn {
             display: inline-flex;
@@ -947,18 +1035,21 @@
             font-family: Vazir, sans-serif;
             height: 34px;
         }
+
         .actions-row .info-box i,
         .actions-row .info-box .material-symbols-rounded {
             font-size: 16px;
             color: inherit;
             line-height: 1;
         }
+
         .actions-row .info-box svg,
         .actions-row .continue-btn svg {
             width: 16px;
             height: 16px;
             fill: currentColor;
         }
+
         .actions-row .info-box:hover,
         .actions-row .continue-btn:hover {
             background: var(--c-main);
@@ -973,6 +1064,7 @@
             fill: #ffffff !important;
             stroke: #ffffff !important;
         }
+
         .actions-row .share-btn {
             background: var(--c-main);
             color: #ffffff;
@@ -985,6 +1077,7 @@
             background: #003f80;
             border-color: #003f80;
         }
+
         .actions-row .continue-btn {
             background: linear-gradient(135deg, var(--c-main), rgba(var(--c-main-rgba), 0.85));
             color: #ffffff !important;
@@ -1001,6 +1094,7 @@
             fill: none;
             stroke: currentColor;
         }
+
         .article-content {
             background: transparent;
             padding: 0 !important;
@@ -1013,6 +1107,7 @@
             overflow: hidden;
             font-family: Vazir, sans-serif;
         }
+
         .article-content img,
         .article-content video,
         .article-content iframe {
@@ -1029,6 +1124,7 @@
         html.dark .article-content iframe {
             border-color: rgba(255,255,255,0.1);
         }
+
         .article-content p img,
         .article-content a:not(.PostCover) img,
         .article-content figure img,
@@ -1043,6 +1139,7 @@
             display: block !important;
             margin-top: 0em !important;
         }
+
         .article-content .swiper,
         .article-content .swiper-wrapper,
         .article-content .swiper-slide,
@@ -1061,6 +1158,7 @@
         .article-content picture {
             margin-top: 0em !important;
         }
+
         .PostCover {
             display: block !important;
             margin: 0 !important;
@@ -1083,11 +1181,13 @@
             box-sizing: border-box !important;
             margin-top: 0em !important;
         }
+
         .article-content b,
         .article-content strong {
             color: inherit;
             font-weight: bold;
         }
+
         .article-content p,
         .article-content ul,
         .article-content ol,
@@ -1095,6 +1195,7 @@
             margin-top: 0.5em !important;
             margin-bottom: 0.5em !important;
         }
+
         .article-content blockquote {
             margin: 15px 0;
             padding: 5px;
@@ -1119,17 +1220,20 @@
             font-family: serif;
             opacity: 0.6;
         }
+
         .article-content :where(blockquote p:last-of-type):not(:where([class~=not-prose] *))::after,
         .article-content :where(blockquote p:first-of-type):not(:where([class~=not-prose] *))::before {
             content: none !important;
             display: none !important;
         }
+
         .article-content :where(blockquote p:last-of-type):not(:where([class~=not-prose] *)),
         .article-content :where(blockquote p:first-of-type):not(:where([class~=not-prose] *)) {
             margin-top: 0 !important;
             margin-bottom: 0 !important;
         }
         .article-content blockquote p { margin: 0; }
+
         .article-content ul,
         .article-content ol {
             list-style-type: none;
@@ -1152,6 +1256,7 @@
         }
         .article-content li:last-child { margin-bottom: 0; }
         .article-content li p { margin: 0; padding: 0; line-height: inherit; }
+
         .article-content figure.table,
         .article-content .table {
             margin: 7px -8px !important;
@@ -1166,6 +1271,7 @@
             overflow-x: auto !important;
             overflow-y: visible !important;
         }
+
         .article-content figure.table table,
         .article-content .table table {
             width: 100% !important;
@@ -1177,6 +1283,7 @@
             margin: 0 !important;
             box-sizing: border-box !important;
         }
+
         .article-content figure.table th,
         .article-content .table th {
             background: var(--c-bg-hover) !important;
@@ -1190,6 +1297,7 @@
             word-break: break-word !important;
             box-sizing: border-box !important;
         }
+
         .article-content figure.table td,
         .article-content .table td {
             background: var(--c-bg-card-solid) !important;
@@ -1206,11 +1314,13 @@
             line-height: 1.6 !important;
             box-sizing: border-box !important;
         }
+
         .article-content figure.table td p,
         .article-content .table td p {
             margin: 0 !important;
             padding: 0 !important;
         }
+
         .article-content pre {
             background: var(--c-bg-card-solid);
             border-radius: 8px;
@@ -1273,6 +1383,7 @@
             background: #2e7d32;
             color: #fff;
         }
+
         .tags-wrapper {
             display: flex;
             align-items: center;
@@ -1282,6 +1393,7 @@
             background: transparent;
             border: none;
         }
+
         .tags-links {
             display: flex;
             flex-wrap: wrap;
@@ -1292,6 +1404,7 @@
             justify-content: flex-start;
             align-items: center;
         }
+
         .tag-link {
             flex: 0 1 auto;
             display: inline-flex;
@@ -1316,6 +1429,7 @@
             color: #ffffff;
             border-color: var(--c-main);
         }
+
         .footer-stats-container {
             display: flex;
             flex-wrap: nowrap;
@@ -1337,6 +1451,7 @@
             height: 100%;
         }
         html.dark .stat-box { background: rgba(30, 30, 30, 0.6); }
+
         .stat-box h3 {
             display: flex;
             align-items: center;
@@ -1352,6 +1467,7 @@
             white-space: nowrap;
         }
         .stat-box h3 i { font-size: 16px; }
+
         .stat-box ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 6px; }
         .stat-box li {
             display: flex;
@@ -1368,6 +1484,7 @@
         }
         html.dark .stat-box li { background: rgba(40, 40, 40, 0.9) !important; }
         .stat-box li:hover { background: var(--c-bg-hover) !important; }
+
         .stat-box li a { color: var(--c-text); text-decoration: none; font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-left: 6px; transition: color 0.3s ease; flex-grow: 1; font-weight: bold; }
         .stat-box li a:hover { color: var(--c-main); }
         .stat-box li span.stat-badge {
@@ -1380,6 +1497,7 @@
             flex-shrink: 0;
             font-weight: bold;
         }
+
         .theme-creator-box {
             text-align: center;
             margin: 0 auto 20px;
@@ -1411,7 +1529,8 @@
             transition: color 0.3s ease;
         }
         .theme-creator-box a:hover { color: #007bff; }
-        
+
+        /* ابزارهای جستجو و تغییر تم در یک کادر مشترک */
         .header-actions {
             display: inline-flex;
             align-items: center;
@@ -1442,7 +1561,8 @@
             background: var(--c-border);
             flex: 0 0 1px;
         }
-        
+
+        /* بخش درباره ما در بالای معرفی سازنده */
         .about-us-inline {
             width: 100%;
             margin: 0 0 8px;
@@ -1469,7 +1589,8 @@
         }
         .about-us-content > :first-child { margin-top: 0; }
         .about-us-content > :last-child { margin-bottom: 0; }
-        
+
+        /* ساختار یکپارچه فوتر داخل کادر EF3.IR */
         .ef3-footer-box {
             text-align: right;
             padding: 18px 20px 14px;
@@ -1561,6 +1682,7 @@
                 direction: rtl;
             }
         }
+
         .pagination-container {
             display: flex; justify-content: space-between; align-items: center; gap: 10px;
             margin-top: 30px; padding: 12px;
@@ -1580,7 +1702,9 @@
         }
         .pagination-container a:hover { color: #fff; background: var(--c-main); }
         .pagination-container svg { width: 18px; height: 18px; fill: currentColor; }
+
         html { scroll-behavior: smooth; }
+
         .floating-actions-container {
             position: fixed;
             right: 20px;
@@ -1591,6 +1715,7 @@
             align-items: center;
             gap: 8px;
         }
+
         #scrollBtn, #supportBtn {
             width: 40px;
             height: 40px;
@@ -1623,11 +1748,13 @@
         #supportBtn:hover {
             background-color: #d32f2f;
         }
+
         .actions-row .continue-btn {
             margin-right: auto !important;
             margin-left: 0 !important;
             flex-shrink: 0 !important;
         }
+
         .continue-btn .continue-icon-stack {
             position: relative;
             width: 22px;
@@ -1662,6 +1789,7 @@
             opacity: 1;
             transform: translateX(4px);
         }
+
         .actions-row .share-btn {
             width: 34px !important;
             min-width: 34px !important;
@@ -1682,6 +1810,7 @@
             height: 17px !important;
             margin: 0 !important;
         }
+
         .cover-wrapper .view-badge {
             display: inline-flex !important;
             flex-direction: row !important;
@@ -1712,6 +1841,7 @@
         .cover-wrapper .view-badge > span {
             white-space: nowrap !important;
         }
+
         @media (max-width: 480px) {
             .actions-row .continue-btn {
                 margin-right: auto !important;
@@ -1741,6 +1871,7 @@
                 height: 15px !important;
             }
         }
+
         @media (max-width: 480px) {
             .cover-wrapper {
                 width: 100%;
@@ -1809,20 +1940,25 @@
             }
         }
     </style>
-    
+
+    <!-- ✅ اسکریپت تم (تنها نسخه - از پرش تم جلوگیری می‌کند) -->
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
-            document.body.classList.add('dark');
+            document.body.classList.add('dark'); 
         } else {
             document.documentElement.classList.remove('dark');
-            document.body.classList.remove('dark');
+            document.body.classList.remove('dark'); 
         }
     </script>
+
 </head>
-<body class="posts">
+<body class="posts">  
+
     <div id="progressBar"></div>
+
     <h1 class="visually-hidden">FLOKI000 | دیالوگ، فیلم و سریال، موزیک، کتاب و رمان</h1>
+
     <div class="floating-menu" id="floatingMenu">
         <div class="menu-main-row">
             <div class="menu-right-group">
@@ -1837,6 +1973,7 @@
                     <a href="https://blogix.ir/@floki3/chat" id="promoLink" class="menu-promo-text">خرید بلیط</a>
                 </div>
             </div>
+
             <div class="menu-left-group">
                 <div class="header-actions" aria-label="ابزارهای جستجو و تغییر تم">
                 <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
@@ -1855,6 +1992,7 @@
                 </div>
             </div>
         </div>
+
         <div class="search-dropdown" id="searchDropdown">
             <div class="search-input-wrapper">
                 <input type="text" class="search-dropdown-input" id="searchDropdownInput" placeholder="جستجوی زنده..." autocomplete="off">
@@ -1864,6 +2002,7 @@
             </div>
             <div id="liveSearchResultsDropdown" class="live-search-results"></div>
         </div>
+
         <div class="menu-drawer" id="menuDrawer">
             <a href="/" class="drawer-menu-item">
                 <i class="material-symbols-rounded">home</i><span>خانه</span>
@@ -1882,15 +2021,19 @@
             </a>
         </div>
     </div>
+
     <div class="wrap">
         <div class="content">
-            <section class="latest-posts-slider" id="latestPostsSlider" aria-label="سه پست آخر" hidden><div class="swiper latest-posts-swiper"><div class="swiper-wrapper" id="latestPostsSlides"></div><div class="swiper-button-prev" aria-label="قبلی"></div><div class="swiper-button-next" aria-label="بعدی"></div><div class="swiper-pagination"></div></div></section>
+            
             <div class="box">
                 <div class="posts">
+                    
                     <BLOGIX>
                         <article id="post<-PostId->" class="post-article" data-aos="fade-up" data-aos-duration="600">
                             <div class="article-body post-card">
+                                
                                 <div class="post-top">
+                                    
                                     <div class="cover-wrapper">
                                         <PostCover>
                                             <span class="PostCover cover-inner">
@@ -1902,11 +2045,14 @@
                                             <span><-visitCount-></span>
                                         </span>
                                     </div>
+                                    
                                     <div class="post-info">
+                                        
                                         <div class="title-row">
                                             <i class="title-icon" aria-hidden="true">edit_note</i>
                                             <a href="<-PostLink->" class="article-title-link"><-PostTitle-></a>
                                         </div>
+                                        
                                         <BlogPostTagsBlock>
                                             <div class="tags-wrapper">
                                                 <div class="tags-links">
@@ -1916,12 +2062,15 @@
                                                 </div>
                                             </div>
                                         </BlogPostTagsBlock>
+                                        
                                     </div>
                                 </div>
+                                
                                 <div class="article-content">
                                     <-PostContent->
                                     <div class="clear"></div>
                                 </div>
+                                
                                 <div class="actions-row">
                                     <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
                                         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.7,16.14C17.84,16.14,17.09,16.45,16.52,16.92L8.63,12.76C8.7,12.51,8.74,12.28,8.74,12.05C8.74,11.8,8.7,11.56,8.63,11.34L16.44,7.21C17.02,7.72,17.81,8.02,18.7,8.02C20.52,8.02,22,6.69,22,5.01C22,3.35,20.52,2,18.7,2C16.85,2,15.36,3.35,15.36,5.01C15.36,5.26,15.4,5.48,15.47,5.72L7.66,9.82C7.07,9.34,6.29,9.02,5.41,9.02C3.58,9.02,2.1,10.38,2.1,12.05C2.1,13.72,3.58,15.06,5.41,15.06C6.29,15.06,7.07,14.74,7.66,14.24L15.55,18.41C15.48,18.64,15.45,18.85,15.45,19.07C15.45,20.69,16.92,22,18.7,22C20.48,22,21.91,20.69,21.91,19.07C21.91,17.44,20.48,16.14,18.7,16.14z"/></svg>
@@ -1937,16 +2086,20 @@
                                         </a>
                                     </BlogExtendedPost>
                                 </div>
+                                
                             </div>
                         </article>
                     </BLOGIX>
+                    
                     <BlogNextAndPreviousBlock>
                         <div class="pagination-container" style="margin-top: 0px; margin-bottom: 50px;">
                             <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg><span>صفحه قبل</span></a></BlogPreviousPageBlock>
                             <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a></BlogNextPageBlock>
                         </div>
                     </BlogNextAndPreviousBlock>
+
                     <BlogCustomHtmlBlock><div class="sidebar-box-code"><-BlogCustomHtml-><div class="clear"></div></div></BlogCustomHtmlBlock>
+
                     <div class="footer-stats-container">
                         <BlogMostVisitedBlock>
                             <div class="stat-box" data-aos="fade-right" data-aos-duration="500">
@@ -1969,8 +2122,10 @@
                             </div>
                         </BlogPreviousItemsBlock>
                     </div>
-                    
+
+                    <!-- بالا 2 -->
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
+
                     <div class="theme-creator-box ef3-footer-box" style="margin-bottom: 20px;">
                         <section class="about-us-inline" id="about-us" aria-labelledby="about-us-title">
                             <h3 id="about-us-title"><i class="material-symbols-rounded">info</i> درباره ما</h3>
@@ -1989,6 +2144,7 @@
                                     <li><a href="#footer">سالن های نمایش</a></li>
                                 </ul>
                             </nav>
+
                             <section class="footer-column footer-contact" id="footer-contact">
                                 <h3><i class="material-symbols-rounded" aria-hidden="true">contact_support</i> ارتباط با ما</h3>
                                 <ul>
@@ -1999,15 +2155,18 @@
                                 </ul>
                             </section>
                         </div>
+
                         <div class="creator-text">
                             ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
                         </div>
+
                         <div class="copyright-text"><-CopyrightNotice-></div>
                     </div>
                 </div>
             </div>
         </div>
     </div>
+
     <div class="floating-actions-container">
         <button id="scrollBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="رفتن به بالا" title="بازگشت به بالا" type="button">
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
@@ -2016,14 +2175,16 @@
             <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36,2 12.28,2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         </a>
     </div>
+
     <script src="https://rozup.ir/view/4274752/1.jquery.min.3.7.1.js"></script>
     <script src="https://rozup.ir/view/4274748/2.script1.0.js"></script>
     <script src="https://rozup.ir/view/4274751/3.aos.2.3.1.js"></script>
     <script src="https://rozup.ir/view/4274754/4.fancybox.umd.5.0.js"></script>
     <script src="https://rozup.ir/view/4274749/5.lozad.min.1.16.0.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    
+
+    <!-- ✅ Plyr JS از CDN معتبر jsDelivr -->
     <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
+
     <script type="application/ld+json">
         {
           "@context": "https://schema.org",
@@ -2038,7 +2199,11 @@
           }
         }
     </script>
+
     <script>
+        // DOM & EVENTS — jQuery 3.7.1
+        // رفتار و ساختار صفحه حفظ شده و فقط عملیات DOM به jQuery سپرده شده است.
+
         const $menuHamburgerBtn = $('#menuHamburgerBtn');
         const $menuDrawer = $('#menuDrawer');
         const $menuSearchBtn = $('#menuSearchBtn');
@@ -2048,6 +2213,7 @@
         const $resultsBoxDropdown = $('#liveSearchResultsDropdown');
         const $menuThemeBtn = $('#menuThemeBtn');
         const $floatingMenu = $('#floatingMenu');
+
         function closeAllMenus() {
             $menuDrawer.removeClass('show');
             $menuHamburgerBtn.removeClass('active');
@@ -2055,6 +2221,7 @@
             $menuSearchBtn.removeClass('show-close');
             $resultsBoxDropdown.hide();
         }
+
         $menuHamburgerBtn.on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -2066,6 +2233,7 @@
                 $menuHamburgerBtn.addClass('active');
             }
         });
+
         $menuSearchBtn.on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -2082,11 +2250,14 @@
                 }, 100);
             }
         });
+
         $(document).on('click', function(e) {
             if ($floatingMenu.length && !$floatingMenu.is(e.target) && !$floatingMenu.has(e.target).length) {
                 closeAllMenus();
             }
         });
+
+        // THEME TOGGLE
         $menuThemeBtn.on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -2095,21 +2266,27 @@
             $('body').toggleClass('dark', isDark);
             localStorage.theme = isDark ? 'dark' : 'light';
         });
+
         $searchClearBtnDropdown.on('click', function() {
             $searchDropdownInput.val('').trigger('focus');
             $resultsBoxDropdown.hide().empty();
             $(this).hide();
         });
+
+        // LIVE SEARCH
         let searchTimeout = null;
         $searchDropdownInput.on('input', function() {
             const query = $(this).val().trim();
             $searchClearBtnDropdown.toggle(!!query);
+
             clearTimeout(searchTimeout);
             if (query.length < 2) {
                 $resultsBoxDropdown.hide().empty();
                 return;
             }
+
             $resultsBoxDropdown.show().html('<div class="live-search-status">در حال جستجو...</div>');
+
             searchTimeout = setTimeout(function() {
                 $.ajax({
                     url: '/search?search=' + encodeURIComponent(query),
@@ -2119,12 +2296,15 @@
                     const parser = new DOMParser();
                     const doc = parser.parseFromString(html, 'text/html');
                     const $articles = $(doc).find('article');
+
                     if (!$articles.length) {
                         $resultsBoxDropdown.html('<div class="live-search-status">پستی یافت نشد.</div>');
                         return;
                     }
+
                     const allResultsLink = '/search?search=' + encodeURIComponent(query);
                     let resultsHTML = '<a href="' + allResultsLink + '" class="live-search-all-btn">مشاهده تمام <span class="count">' + $articles.length + '</span> نتیجه برای «' + query + '»</a>';
+
                     $articles.each(function() {
                         const $article = $(this);
                         const $titleEl = $article.find('.article-title-link').first().length
@@ -2133,6 +2313,7 @@
                         const $imgEl = $article.find('.post-cover-img').first().length
                             ? $article.find('.post-cover-img').first()
                             : $article.find('.PostCover img').first();
+
                         if ($titleEl.length) {
                             const title = $titleEl.text();
                             const link = $titleEl.attr('href');
@@ -2140,19 +2321,25 @@
                             const imageHTML = imgSrc
                                 ? '<img src="' + imgSrc + '" alt="' + title + '" class="live-search-img">'
                                 : '<div class="live-search-icon"><i class="material-symbols-rounded">article</i></div>';
+
                             resultsHTML += '<a href="' + link + '" class="live-search-item">' + imageHTML + '<div class="live-search-info"><span class="live-search-title">' + title + '</span></div></a>';
                         }
                     });
+
                     $resultsBoxDropdown.html(resultsHTML);
                 }).fail(function() {
                     $resultsBoxDropdown.html('<div class="live-search-status">خطا در ارتباط. لطفا مجددا تلاش کنید.</div>');
                 });
             }, 250);
         });
+
+        // TICKET PURCHASE LINK
         const $promoLink = $('#promoLink');
         if ($promoLink.length) {
             $promoLink.text('خرید بلیط').attr('href', 'https://blogix.ir/@floki3/chat');
         }
+
+        // SHARE
         function sharePost(title, url) {
             if (navigator.share) {
                 navigator.share({ title: title, text: title, url: url }).catch(function(err) {
@@ -2162,6 +2349,8 @@
                 window.open('https://t.me/share/url?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(title), '_blank', 'width=600,height=500');
             }
         }
+
+        // TITLE FONT SIZE
         function adjustTitleFontSize() {
             $('.article-title-link').each(function() {
                 const $el = $(this);
@@ -2176,26 +2365,34 @@
                 }
             });
         }
+
+        // COPY CODE
         function addCopyButtonsToCodeBlocks() {
             $('.article-content pre').each(function() {
                 const $pre = $(this);
                 if ($pre.find('.copy-code-btn').length) return;
+
                 const $button = $('<button>', {
                     class: 'copy-code-btn',
                     type: 'button',
                     'aria-label': 'کپی کردن کد'
                 }).html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>');
+
                 $pre.css('position', 'relative').append($button);
+
                 $button.on('click', function(e) {
                     e.stopPropagation();
                     const $code = $pre.find('code').first();
                     const textToCopy = $code.length ? $code.text() : $pre.text();
+
                     if (!navigator.clipboard || !navigator.clipboard.writeText) {
                         console.error('Clipboard API در این مرورگر در دسترس نیست.');
                         return;
                     }
+
                     navigator.clipboard.writeText(textToCopy).then(function() {
                         $button.addClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+
                         setTimeout(function() {
                             $button.removeClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>');
                         }, 2000);
@@ -2205,15 +2402,20 @@
                 });
             });
         }
+
+        // PLYR
         const plyrInstances = new WeakMap();
+
         function initPlyrPlayers() {
             if (typeof Plyr === 'undefined') {
                 console.warn('⚠️ Plyr library not loaded yet.');
                 return;
             }
+
             $('video, audio').each(function() {
                 const el = this;
                 if (plyrInstances.has(el) || $(el).closest('.plyr').length) return;
+
                 try {
                     const player = new Plyr(el, {
                         controls: [
@@ -2267,6 +2469,8 @@
                 }
             });
         }
+
+        // FANCYBOX — تصاویر داخل متن پست با گالری قابل بزرگ‌نمایی
         function prepareFancyboxImages(scope) {
             const $scope = scope ? $(scope) : $(document);
             $scope.find('.article-content img').addBack('.article-content img').each(function() {
@@ -2276,12 +2480,15 @@
                 }
             });
         }
+
+        // CONTINUE BUTTON: مخفی در صفحه کامل پست
         function hideContinueOnFullPost() {
             const currentPath = window.location.pathname;
             $('.continue-btn').each(function() {
                 const $btn = $(this);
                 const link = $btn.attr('href');
                 if (!link) return;
+
                 const linkPath = new URL(link, window.location.origin).pathname;
                 if (linkPath === currentPath) {
                     const $wrapper = $btn.closest('blogextendedpost');
@@ -2289,15 +2496,18 @@
                 }
             });
         }
-        function initLatestPostsSlider(){if(location.pathname!=='/'||typeof Swiper==='undefined')return;const root=document.getElementById('latestPostsSlider'),wrap=document.getElementById('latestPostsSlides'),posts=document.querySelectorAll('.posts article.post-article');if(!root||!wrap||!posts.length)return;Array.from(posts).slice(0,3).forEach((p,i)=>{const a=p.querySelector('.article-title-link,.article-title a'),im=p.querySelector('.post-cover-img,.PostCover img');if(!a||!im||!(im.getAttribute('data-src')||im.getAttribute('src')))return;const slide=document.createElement('div'),link=document.createElement('a'),img=document.createElement('img'),title=document.createElement('span');slide.className='swiper-slide';link.className='latest-slide-link';link.href=a.href;img.className='latest-slide-image';img.src=im.getAttribute('data-src')||im.getAttribute('src');img.alt=a.textContent.trim();img.loading=i?'lazy':'eager';title.className='latest-slide-title';title.textContent=a.textContent.trim();link.append(img,title);slide.append(link);wrap.append(slide)});if(!wrap.children.length)return;root.hidden=false;new Swiper('.latest-posts-swiper',{slidesPerView:1,loop:wrap.children.length>1,speed:600,autoplay:wrap.children.length>1&&!matchMedia('(prefers-reduced-motion: reduce)').matches?{delay:5000,disableOnInteraction:false,pauseOnMouseEnter:true}:false,navigation:{nextEl:'#latestPostsSlider .swiper-button-next',prevEl:'#latestPostsSlider .swiper-button-prev'},pagination:{el:'#latestPostsSlider .swiper-pagination',clickable:true},a11y:{enabled:true}})}
+
+        // INIT
         $(function() {
             if (typeof AOS !== 'undefined') {
                 AOS.init({ once: true, mirror: false });
             }
+
             prepareFancyboxImages(document);
             if (typeof Fancybox !== 'undefined') {
                 Fancybox.bind('[data-fancybox]', {});
             }
+
             if (typeof lozad !== 'undefined') {
                 const observer = lozad('.lozad', {
                     rootMargin: '100px 0px',
@@ -2305,11 +2515,12 @@
                 });
                 observer.observe();
             }
+
             addCopyButtonsToCodeBlocks();
             initPlyrPlayers();
             adjustTitleFontSize();
             hideContinueOnFullPost();
-            initLatestPostsSlider();
+
             const articleContent = $('.article-content').get(0);
             if (articleContent && typeof MutationObserver !== 'undefined') {
                 const mutationObserver = new MutationObserver(function(mutations) {
@@ -2317,6 +2528,7 @@
                     mutations.forEach(function(mutation) {
                         if (mutation.addedNodes.length) hasAddedNodes = true;
                     });
+
                     if (hasAddedNodes) {
                         addCopyButtonsToCodeBlocks();
                         initPlyrPlayers();
@@ -2324,9 +2536,11 @@
                         prepareFancyboxImages(articleContent);
                     }
                 });
+
                 mutationObserver.observe(articleContent, { childList: true, subtree: true });
             }
         });
     </script>
+
 </body>
 </html>
