@@ -2210,15 +2210,33 @@
 
             if (!container) return;
 
-            function showIframeFallback() {
-                var frame = document.createElement('iframe');
-                frame.className = 'external-footer-frame';
-                frame.src = footerUrl;
-                frame.title = 'فوتر سایت مرتجی ۳۱۳';
-                frame.loading = 'lazy';
-                frame.setAttribute('scrolling', 'no');
-                frame.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
-                container.replaceChildren(frame);
+            function removeFooterSections(footer) {
+                var headings = Array.prototype.slice.call(
+                    footer.querySelectorAll('h1,h2,h3,h4,h5,h6,.footer-title,.footer-heading,[class*="footer-title"],[class*="footer-heading"]')
+                );
+                var targets = ['دسترسی آسان', 'دسترسی سریع', 'ارتباط با ما'];
+
+                headings.forEach(function(heading) {
+                    var title = (heading.textContent || '').replace(/\\s+/g, ' ').trim();
+                    if (targets.indexOf(title) === -1) return;
+
+                    var section = heading.closest(
+                        'section,.footer-column,.footer-widget,.footer-section,.footer-item,[class*="column"],[class*="col-"]'
+                    );
+
+                    if (!section || section === footer) {
+                        section = heading.parentElement;
+                        if (section && section.parentElement && section.parentElement !== footer) {
+                            section = section.parentElement;
+                        }
+                    }
+
+                    if (section && section !== footer) section.remove();
+                });
+            }
+
+            function showLoadError() {
+                container.textContent = 'بارگذاری فوتر با مشکل مواجه شد.';
             }
 
             fetch(footerUrl, {
@@ -2251,12 +2269,13 @@
                 });
 
                 var importedFooter = document.importNode(footer, true);
+                removeFooterSections(importedFooter);
                 fragment.appendChild(importedFooter);
                 container.replaceChildren(fragment);
             })
             .catch(function(error) {
-                console.warn('External footer fetch failed; using iframe fallback.', error);
-                showIframeFallback();
+                console.warn('External footer fetch failed.', error);
+                showLoadError();
             });
         })();
     </script>
