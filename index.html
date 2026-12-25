@@ -1091,14 +1091,23 @@
         }
 
         .actions-row .share-btn {
-            background: var(--c-main);
-            color: #ffffff;
-            border-color: var(--c-main);
+            background: rgba(255, 255, 255, 0.28);
+            color: var(--c-main);
+            border-color: rgba(255, 255, 255, 0.55);
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+            backdrop-filter: blur(12px) saturate(150%);
+            -webkit-backdrop-filter: blur(12px) saturate(150%);
         }
-        .actions-row .share-btn .material-symbols-rounded { fill: #ffffff; }
+        html.dark .actions-row .share-btn {
+            background: rgba(255, 255, 255, 0.10);
+            color: var(--c-text);
+            border-color: rgba(255, 255, 255, 0.16);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+        }
+        .actions-row .share-btn .material-symbols-rounded { fill: currentColor; }
         .actions-row .share-btn:hover {
-            background: #003f80;
-            border-color: #003f80;
+            background: rgba(var(--c-main-rgba), 0.22);
+            border-color: rgba(var(--c-main-rgba), 0.45);
         }
 
         .actions-row .continue-btn {
