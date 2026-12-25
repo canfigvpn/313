@@ -1200,7 +1200,7 @@
         }
 
 
-        .hero-slider{position:relative;width:100%;max-width:1280px;height:240px;margin:0 auto 20px;box-sizing:border-box;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);background:var(--c-bg-card-solid)}.slider-track{display:flex;height:100%;transition:transform 0.5s ease-in-out}.slider-slide{min-width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;background:var(--c-bg-card-solid);border-radius:16px}.slider-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}.slide-caption-top{position:absolute;top:auto;bottom:2px;left:auto;right:2px;width:max-content;height:36px;max-width:calc(100% - 102px);padding:0 6px;display:flex;align-items:center;justify-content:center;z-index:3;text-align:right;border-radius:12px;background:rgba(20,20,20,0.42);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.12);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);pointer-events:none;box-sizing:border-box;overflow:hidden}.slide-caption-top a{color:#fff;text-decoration:none;font-size:0.95rem;font-weight:bold;display:block;white-space:nowrap;overflow-wrap:normal;line-height:1.2;text-shadow:0 1px 5px rgba(0,0,0,0.45);pointer-events:auto;max-width:100%;box-sizing:border-box}.slide-caption-top.has-image a{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,0.45)}.slide-caption-top.long-title a{line-height:1.2}.slider-arrows{position:absolute;bottom:2px;left:0;right:auto;transform:none;width:auto;height:36px;display:flex;flex-direction:row-reverse;direction:ltr;justify-content:flex-start;align-items:center;gap:8px;padding:0 2px;box-sizing:border-box;pointer-events:none;z-index:4}
+        .hero-slider{position:relative;width:100%;max-width:1280px;height:240px;margin:0 auto 20px;box-sizing:border-box;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);background:var(--c-bg-card-solid)}.slider-track{display:flex;height:100%;transition:transform 0.5s ease-in-out}.slider-slide{min-width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;background:var(--c-bg-card-solid);border-radius:16px}.slider-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}.slide-caption-top{position:absolute;top:auto;bottom:3px;left:auto;right:3px;width:max-content;height:36px;max-width:calc(100% - 102px);padding:0 6px;display:flex;align-items:center;justify-content:center;z-index:3;text-align:right;border-radius:12px;background:rgba(20,20,20,0.42);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.12);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);pointer-events:none;box-sizing:border-box;overflow:hidden}.slide-caption-top a{color:#fff;text-decoration:none;font-size:0.95rem;font-weight:bold;display:block;white-space:nowrap;overflow-wrap:normal;line-height:1.2;text-shadow:0 1px 5px rgba(0,0,0,0.45);pointer-events:auto;max-width:100%;box-sizing:border-box}.slide-caption-top.has-image a{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,0.45)}.slide-caption-top.long-title a{line-height:1.2}.slider-arrows{position:absolute;bottom:3px;left:0;right:auto;transform:none;width:auto;height:36px;display:flex;flex-direction:row-reverse;direction:ltr;justify-content:flex-start;align-items:center;gap:8px;padding:0 3px;box-sizing:border-box;pointer-events:none;z-index:4}
 @media (max-width: 768px){.hero-slider{width:calc(100% - 32px)!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}.slider-arrow{width:36px;height:36px;border-radius:12px;background:rgba(20,20,20,0.42);border:1px solid rgba(255,255,255,0.2);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:all;transition:background 0.2s,border-color 0.2s,box-shadow 0.2s;backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 4px 16px rgba(0,0,0,0.12);box-sizing:border-box}.slider-arrow:hover{background:rgba(20,20,20,0.58);border-color:rgba(255,255,255,0.3)}.slider-arrow svg{width:18px;height:18px;stroke:currentColor}
 
         .article-content b,
@@ -2004,6 +2004,42 @@
         });
     </script>
 
+
+    <style>
+      /* Post action layout */
+      .post-cover-share{
+        position:absolute;top:6px;left:6px;z-index:5;
+        width:34px;height:34px;display:flex;align-items:center;justify-content:center;
+        border-radius:10px;color:#fff;text-decoration:none;
+        background:rgba(35,35,35,.38);border:1px solid rgba(255,255,255,.28);
+        backdrop-filter:blur(10px) saturate(140%);-webkit-backdrop-filter:blur(10px) saturate(140%);
+        box-shadow:0 2px 8px rgba(0,0,0,.14);transition:background .2s ease,transform .2s ease;
+      }
+      .post-cover-share:hover{background:rgba(35,35,35,.58);transform:translateY(-1px)}
+      .post-cover-share .material-symbols-rounded{font-size:19px;line-height:1}
+      .post-info .title-row{gap:7px}
+      .post-info .title-row .view-badge{
+        position:static!important;inset:auto!important;flex:0 0 34px;
+        width:34px!important;min-width:34px!important;max-width:34px!important;
+        height:34px!important;min-height:34px!important;max-height:34px!important;
+        padding:0!important;margin:0!important;display:inline-flex!important;
+        align-items:center!important;justify-content:center!important;
+        border-radius:9px!important;background:var(--c-bg-hover)!important;
+        border:1px solid var(--c-border-light);color:var(--c-main)!important;
+        font-size:11px!important;font-weight:800;line-height:1!important;
+        white-space:nowrap;overflow:hidden;backdrop-filter:none!important;
+        -webkit-backdrop-filter:none!important;pointer-events:none;
+      }
+      .post-info .title-row .article-title-link{min-width:0}
+      .actions-row .tags-wrapper{display:flex;align-items:center;max-width:100%;min-width:0;max-height:70px;overflow:hidden;margin:0;padding:0;background:transparent;border:0}
+      .actions-row .tags-links{display:flex;flex-wrap:wrap;gap:4px;min-width:0;align-items:center;justify-content:flex-start;overflow:hidden}
+      .actions-row .tag-link{display:inline-flex;align-items:center;justify-content:center;max-width:130px;padding:5px 12px;border:1px solid var(--c-border-light);border-radius:8px;background:var(--c-bg-card-solid);color:var(--c-main);font-size:11.5px;font-weight:bold;text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:all .3s ease}
+      .actions-row .tag-link:hover{background:var(--c-main);color:#fff;border-color:var(--c-main)}
+      .floating-actions-container{gap:8px}
+      #scrollBtn{width:40px;height:40px}
+      @media(max-width:480px){.post-cover-share{width:30px;height:30px;border-radius:9px}.post-info .title-row .view-badge{flex-basis:30px;width:30px!important;min-width:30px!important;max-width:30px!important;height:30px!important;min-height:30px!important;max-height:30px!important}}
+    </style>
+
 </head>
 <body class="posts">  
 
@@ -2093,29 +2129,21 @@
                                                 <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy" class="lozad post-cover-img">
                                             </span>
                                         </PostCover>
-                                        <span class="view-badge" title="<-visitCount-> بازدید">
-                                            <i class="material-symbols-rounded">visibility</i>
-                                            <span><-visitCount-></span>
-                                        </span>
+                                        <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="post-cover-share" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
+                                            <i class="material-symbols-rounded">share</i>
+                                        </a>
                                     </div>
                                     
                                     <div class="post-info">
                                         
                                         <div class="title-row">
-                                            <i class="title-icon" aria-hidden="true">edit_note</i>
+                                            <span class="view-badge" title="بازدید">
+                                                <-visitCount->
+                                            </span>
                                             <a href="<-PostLink->" class="article-title-link"><-PostTitle-></a>
                                         </div>
                                         
-                                        <BlogPostTagsBlock>
-                                            <div class="tags-wrapper">
-                                                <div class="tags-links">
-                                                    <BlogPostTags>
-                                                        <a href="<-TagLink->" class="tag-link"><-TagName-></a>
-                                                    </BlogPostTags>
-                                                </div>
-                                            </div>
-                                        </BlogPostTagsBlock>
-                                        
+                                         
                                     </div>
                                 </div>
                                 
@@ -2125,10 +2153,15 @@
                                 </div>
                                 
                                 <div class="actions-row">
-                                    <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
-                                        <i class="material-symbols-rounded">share</i>
-                                        <span>اشتراک</span>
-                                    </a>
+                                    <BlogPostTagsBlock>
+                                        <div class="tags-wrapper">
+                                            <div class="tags-links">
+                                                <BlogPostTags>
+                                                    <a href="<-TagLink->" class="tag-link"><-TagName-></a>
+                                                </BlogPostTags>
+                                            </div>
+                                        </div>
+                                    </BlogPostTagsBlock>
 <BlogExtendedPost>
                                         <a href="<-PostLink->" class="continue-btn" title="<-PostTitle->">
                                             <span>ادامه مطالب</span>
@@ -2200,9 +2233,6 @@
         <button id="scrollBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="رفتن به بالا" title="بازگشت به بالا" type="button">
             <i class="material-symbols-rounded">keyboard_arrow_up</i>
         </button>
-        <a href="https://daramet.com/Floki" target="_blank" rel="noopener" id="supportBtn" title="حمایت مالی">
-            <i class="material-symbols-rounded">favorite</i>
-        </a>
     </div>
 
     <script src="https://rozup.ir/view/4274752/1.jquery.min.3.7.1.js"></script>
