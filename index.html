@@ -500,7 +500,7 @@
             position: absolute;
             transition: opacity 0.3s ease;
         }
-        .search-icon svg, .close-icon svg {
+        .search-icon .material-symbols-rounded, .close-icon .material-symbols-rounded {
             width: 20px;
             height: 20px;
             fill: currentColor;
@@ -593,7 +593,7 @@
             color: var(--c-main);
             z-index: 2;
         }
-        .search-clear-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .search-clear-btn .material-symbols-rounded { width: 20px; height: 20px; fill: currentColor; }
         .search-dropdown-input:not(:placeholder-shown) ~ .search-clear-btn { display: block; }
 
         .live-search-results { 
@@ -1079,7 +1079,7 @@
             color: #ffffff;
             border-color: var(--c-main);
         }
-        .actions-row .share-btn svg {
+        .actions-row .share-btn .material-symbols-rounded {
             fill: #ffffff;
         }
         .actions-row .share-btn:hover {
@@ -1382,7 +1382,7 @@
             background: var(--c-main);
             color: #ffffff;
         }
-        .copy-code-btn svg {
+        .copy-code-btn .material-symbols-rounded {
             width: 16px;
             height: 16px;
             fill: currentColor;
@@ -1741,7 +1741,7 @@
             box-shadow: 0 4px 12px rgba(var(--c-main-rgba), 0.4);
             padding: 0;
         }
-        #scrollBtn svg, #supportBtn svg {
+        #scrollBtn .material-symbols-rounded, #supportBtn .material-symbols-rounded {
             width: 18px;
             height: 18px;
             fill: currentColor;
@@ -1775,7 +1775,7 @@
             flex-shrink: 0;
             direction: ltr;
         }
-        .continue-btn .continue-icon-stack svg {
+        .continue-btn .continue-icon-stack .material-symbols-rounded {
             position: absolute;
             width: 17px !important;
             height: 17px !important;
@@ -1815,7 +1815,7 @@
         .actions-row .share-btn span {
             display: none !important;
         }
-        .actions-row .share-btn svg {
+        .actions-row .share-btn .material-symbols-rounded {
             width: 17px !important;
             height: 17px !important;
             margin: 0 !important;
@@ -1868,7 +1868,7 @@
                 padding: 0 !important;
                 border-radius: 8px !important;
             }
-            .actions-row .share-btn svg {
+            .actions-row .share-btn .material-symbols-rounded {
                 width: 15px !important;
                 height: 15px !important;
             }
@@ -1876,7 +1876,7 @@
                 width: 20px;
                 height: 16px;
             }
-            .continue-btn .continue-icon-stack svg {
+            .continue-btn .continue-icon-stack .material-symbols-rounded {
                 width: 15px !important;
                 height: 15px !important;
             }
@@ -1989,17 +1989,17 @@
                     <div class="search-control">
                         <button class="menu-search-btn" id="menuSearchBtn" aria-label="جستجو" type="button">
                             <span class="search-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                                <span class="material-symbols-rounded" aria-hidden="true">search</span>
                             </span>
                             <span class="close-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                <span class="material-symbols-rounded" aria-hidden="true">close</span>
                             </span>
                         </button>
                         <div class="search-dropdown" id="searchDropdown">
                             <div class="search-input-wrapper">
                                 <input type="text" class="search-dropdown-input" id="searchDropdownInput" placeholder="جستجوی زنده..." autocomplete="off">
                                 <button type="button" class="search-clear-btn" id="searchClearBtnDropdown" aria-label="پاک کردن">
-                                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
                                 </button>
                             </div>
                             <div id="liveSearchResultsDropdown" class="live-search-results"></div>
@@ -2007,8 +2007,8 @@
                     </div>
                     <span class="action-divider" aria-hidden="true"></span>
                     <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
-                        <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                        <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                        <span class="icon-sun material-symbols-rounded" aria-hidden="true">light_mode</span>
+                        <span class="icon-moon material-symbols-rounded" aria-hidden="true">dark_mode</span>
                     </button>
                 </div>
             </div>
@@ -2084,15 +2084,15 @@
                                 
                                 <div class="actions-row">
                                     <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.7,16.14C17.84,16.14,17.09,16.45,16.52,16.92L8.63,12.76C8.7,12.51,8.74,12.28,8.74,12.05C8.74,11.8,8.7,11.56,8.63,11.34L16.44,7.21C17.02,7.72,17.81,8.02,18.7,8.02C20.52,8.02,22,6.69,22,5.01C22,3.35,20.52,2,18.7,2C16.85,2,15.36,3.35,15.36,5.01C15.36,5.26,15.4,5.48,15.47,5.72L7.66,9.82C7.07,9.34,6.29,9.02,5.41,9.02C3.58,9.02,2.1,10.38,2.1,12.05C2.1,13.72,3.58,15.06,5.41,15.06C6.29,15.06,7.07,14.74,7.66,14.24L15.55,18.41C15.48,18.64,15.45,18.85,15.45,19.07C15.45,20.69,16.92,22,18.7,22C20.48,22,21.91,20.69,21.91,19.07C21.91,17.44,20.48,16.14,18.7,16.14z"/></svg>
+                                        <span class="material-symbols-rounded" aria-hidden="true">share</span>
                                         <span>اشتراک</span>
                                     </a>
 <BlogExtendedPost>
                                         <a href="<-PostLink->" class="continue-btn" title="<-PostTitle->">
                                             <span>ادامه مطالب</span>
                                             <span class="continue-icon-stack" aria-hidden="true">
-                                                <svg class="continue-icon-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                                <svg class="continue-icon-secondary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                                <span class="continue-icon-primary material-symbols-rounded" aria-hidden="true">chevron_left</span>
+                                                <span class="continue-icon-secondary material-symbols-rounded" aria-hidden="true">chevron_left</span>
                                             </span>
                                         </a>
                                     </BlogExtendedPost>
@@ -2104,8 +2104,8 @@
                     
                     <BlogNextAndPreviousBlock>
                         <div class="pagination-container" style="margin-top: 0px; margin-bottom: 50px;">
-                            <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg><span>صفحه قبل</span></a></BlogPreviousPageBlock>
-                            <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a></BlogNextPageBlock>
+                            <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span><span>صفحه قبل</span></a></BlogPreviousPageBlock>
+                            <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></a></BlogNextPageBlock>
                         </div>
                     </BlogNextAndPreviousBlock>
 
@@ -2147,10 +2147,10 @@
 
     <div class="floating-actions-container">
         <button id="scrollBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="رفتن به بالا" title="بازگشت به بالا" type="button">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
+            <span class="material-symbols-rounded" aria-hidden="true">expand_less</span>
         </button>
         <a href="https://daramet.com/Floki" target="_blank" rel="noopener" id="supportBtn" title="حمایت مالی">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36,2 12.28,2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <span class="material-symbols-rounded" aria-hidden="true">favorite</span>
         </a>
     </div>
 
@@ -2463,7 +2463,7 @@
 
         // COPY CODE
         function addCopyButtonsToCodeBlocks() {
-            const copyIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
+            const copyIconSvg = '<span class="material-symbols-rounded" aria-hidden="true">content_copy</span>';
             $('.article-content pre').each(function() {
                 const $pre = $(this);
                 if ($pre.find('.copy-code-btn').length) return;
@@ -2487,7 +2487,7 @@
                     }
 
                     navigator.clipboard.writeText(textToCopy).then(function() {
-                        $button.addClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+                        $button.addClass('copied').html('<span class="material-symbols-rounded" aria-hidden="true">check</span>');
 
                         setTimeout(function() {
                             $button.removeClass('copied').html(copyIconSvg);
