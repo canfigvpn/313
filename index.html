@@ -1192,6 +1192,154 @@
             margin-top: 0em !important;
         }
 
+        .featured-slider {
+            position: relative;
+            width: 100%;
+            height: 240px;
+            margin: 0 0 14px;
+            overflow: hidden;
+            border-radius: 16px;
+            background: var(--c-bg-card-solid);
+            border: 1px solid var(--c-border-light);
+            box-sizing: border-box;
+        }
+        .featured-slider-track {
+            display: flex;
+            width: 100%;
+            height: 100%;
+            direction: ltr;
+            transition: transform 0.5s ease-in-out;
+            will-change: transform;
+        }
+        .featured-slide {
+            position: relative;
+            flex: 0 0 100%;
+            min-width: 100%;
+            height: 100%;
+            overflow: hidden;
+            direction: rtl;
+            background: var(--c-bg-card-solid);
+        }
+        .featured-slide-link {
+            display: block;
+            position: relative;
+            width: 100%;
+            height: 100%;
+            color: #fff;
+            text-decoration: none;
+            overflow: hidden;
+        }
+        .featured-slide-image {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            transition: transform 0.6s ease;
+        }
+        .featured-slide-link:hover .featured-slide-image {
+            transform: scale(1.035);
+        }
+        .featured-slide-title {
+            position: absolute;
+            right: 12px;
+            bottom: 12px;
+            left: 12px;
+            max-width: 100%;
+            padding: 10px 14px;
+            box-sizing: border-box;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.48);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 14px 5px 14px 5px;
+            backdrop-filter: blur(14px) saturate(150%);
+            -webkit-backdrop-filter: blur(14px) saturate(150%);
+            font-size: 1.05em;
+            font-weight: 800;
+            line-height: 1.7;
+            text-align: right;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.45);
+        }
+        .featured-slider-controls {
+            position: absolute;
+            left: 12px;
+            bottom: 14px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            z-index: 4;
+            direction: ltr;
+        }
+        .featured-slider-arrow {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            color: #fff;
+            background: rgba(15, 23, 42, 0.52);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            cursor: pointer;
+            transition: background 0.2s ease, transform 0.2s ease;
+        }
+        .featured-slider-arrow:hover {
+            background: var(--c-main);
+            transform: scale(1.06);
+        }
+        .featured-slider-arrow .material-symbols-rounded {
+            font-size: 21px;
+        }
+        .featured-slider-dots {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .featured-slider-dot {
+            width: 7px;
+            height: 7px;
+            padding: 0;
+            border: 0;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.58);
+            cursor: pointer;
+            transition: width 0.25s ease, background 0.25s ease;
+        }
+        .featured-slider-dot.active {
+            width: 19px;
+            background: #fff;
+        }
+        @media (max-width: 600px) {
+            .featured-slider {
+                height: 205px;
+                border-radius: 13px;
+            }
+            .featured-slide-title {
+                right: 9px;
+                bottom: 9px;
+                left: 9px;
+                padding: 8px 11px;
+                font-size: 0.95em;
+            }
+            .featured-slider-controls {
+                left: 9px;
+                bottom: 11px;
+                gap: 6px;
+            }
+            .featured-slider-arrow {
+                width: 29px;
+                height: 29px;
+            }
+        }
+
+
         .article-content b,
         .article-content strong {
             color: inherit;
@@ -2062,6 +2210,19 @@
         </div>
     </div>
 
+    <section class="featured-slider" id="featuredSlider" aria-label="مطالب منتخب" hidden>
+        <div class="featured-slider-track" id="featuredSliderTrack"></div>
+        <div class="featured-slider-controls">
+            <button class="featured-slider-arrow" id="featuredPrev" type="button" aria-label="اسلاید قبلی">
+                <i class="material-symbols-rounded">chevron_left</i>
+            </button>
+            <div class="featured-slider-dots" id="featuredSliderDots" aria-label="انتخاب اسلاید"></div>
+            <button class="featured-slider-arrow" id="featuredNext" type="button" aria-label="اسلاید بعدی">
+                <i class="material-symbols-rounded">chevron_right</i>
+            </button>
+        </div>
+    </section>
+
     <div class="wrap">
         <div class="content">
             
@@ -2352,6 +2513,142 @@
             $promoLink.text('خرید بلیط').attr('href', 'https://blogix.ir/@floki3/chat');
         }
 
+        function buildFeaturedSlider() {
+            const slider = document.getElementById('featuredSlider');
+            const track = document.getElementById('featuredSliderTrack');
+            const dots = document.getElementById('featuredSliderDots');
+            const nextButton = document.getElementById('featuredNext');
+            const prevButton = document.getElementById('featuredPrev');
+
+            if (!slider || !track || !dots || !nextButton || !prevButton) return;
+
+            const posts = Array.from(document.querySelectorAll('.post-article'));
+            const slides = [];
+
+            posts.some(function(post) {
+                if (slides.length >= 5) return true;
+
+                const titleLink = post.querySelector('.article-title-link');
+                const image = post.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img');
+                if (!titleLink || !image) return false;
+
+                const imageUrl = image.getAttribute('src') || image.getAttribute('data-src') || image.getAttribute('data-lazy-src') || '';
+                const cleanImageUrl = imageUrl.trim();
+
+                if (!cleanImageUrl || cleanImageUrl === '#' || cleanImageUrl.startsWith('data:image/gif')) return false;
+
+                slides.push({
+                    title: (titleLink.textContent || '').trim(),
+                    url: titleLink.getAttribute('href') || '',
+                    image: cleanImageUrl
+                });
+
+                return false;
+            });
+
+            if (!slides.length) {
+                slider.hidden = true;
+                return;
+            }
+
+            track.textContent = '';
+            dots.textContent = '';
+            let currentIndex = 0;
+            let autoplayTimer = null;
+
+            slides.forEach(function(item, index) {
+                const slide = document.createElement('article');
+                slide.className = 'featured-slide';
+
+                const link = document.createElement('a');
+                link.className = 'featured-slide-link';
+                link.href = item.url;
+
+                const image = document.createElement('img');
+                image.className = 'featured-slide-image';
+                image.src = item.image;
+                image.alt = item.title;
+                image.loading = index === 0 ? 'eager' : 'lazy';
+                image.decoding = 'async';
+
+                const title = document.createElement('span');
+                title.className = 'featured-slide-title';
+                title.textContent = item.title;
+
+                link.appendChild(image);
+                link.appendChild(title);
+                slide.appendChild(link);
+                track.appendChild(slide);
+
+                const dot = document.createElement('button');
+                dot.className = 'featured-slider-dot' + (index === 0 ? ' active' : '');
+                dot.type = 'button';
+                dot.setAttribute('aria-label', 'رفتن به اسلاید ' + (index + 1));
+                dot.addEventListener('click', function() {
+                    goToSlide(index);
+                    restartAutoplay();
+                });
+                dots.appendChild(dot);
+            });
+
+            slider.hidden = false;
+
+            function goToSlide(index) {
+                currentIndex = (index + slides.length) % slides.length;
+                track.style.transform = 'translateX(' + (-currentIndex * 100) + '%)';
+                Array.from(dots.children).forEach(function(dot, dotIndex) {
+                    dot.classList.toggle('active', dotIndex === currentIndex);
+                });
+            }
+
+            function stopAutoplay() {
+                if (autoplayTimer) {
+                    window.clearInterval(autoplayTimer);
+                    autoplayTimer = null;
+                }
+            }
+
+            function startAutoplay() {
+                stopAutoplay();
+                if (slides.length > 1) {
+                    autoplayTimer = window.setInterval(function() {
+                        goToSlide(currentIndex + 1);
+                    }, 4000);
+                }
+            }
+
+            function restartAutoplay() {
+                startAutoplay();
+            }
+
+            nextButton.addEventListener('click', function() {
+                goToSlide(currentIndex + 1);
+                restartAutoplay();
+            });
+            prevButton.addEventListener('click', function() {
+                goToSlide(currentIndex - 1);
+                restartAutoplay();
+            });
+
+            slider.addEventListener('mouseenter', stopAutoplay);
+            slider.addEventListener('mouseleave', startAutoplay);
+            slider.addEventListener('focusin', stopAutoplay);
+            slider.addEventListener('focusout', startAutoplay);
+
+            if (slides.length < 2) {
+                nextButton.hidden = true;
+                prevButton.hidden = true;
+                dots.hidden = true;
+            } else {
+                nextButton.hidden = false;
+                prevButton.hidden = false;
+                dots.hidden = false;
+            }
+
+            goToSlide(0);
+            startAutoplay();
+        }
+
         function sharePost(title, url) {
             if (navigator.share) {
                 navigator.share({ title: title, text: title, url: url }).catch(function(err) {
@@ -2509,6 +2806,8 @@
             if (typeof AOS !== 'undefined') {
                 AOS.init({ once: true, mirror: false });
             }
+
+            buildFeaturedSlider();
 
             prepareFancyboxImages(document);
             if (typeof Fancybox !== 'undefined') {
