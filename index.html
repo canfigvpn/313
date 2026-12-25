@@ -2217,7 +2217,7 @@
                 var targets = ['دسترسی آسان', 'دسترسی سریع', 'ارتباط با ما'];
 
                 headings.forEach(function(heading) {
-                    var title = (heading.textContent || '').replace(/\\s+/g, ' ').trim();
+                    var title = (heading.textContent || '').replace(/\s+/g, ' ').trim();
                     if (targets.indexOf(title) === -1) return;
 
                     var section = heading.closest(
