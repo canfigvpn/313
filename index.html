@@ -500,7 +500,7 @@
             position: absolute;
             transition: opacity 0.3s ease;
         }
-        .search-icon .material-symbols-rounded, .close-icon .material-symbols-rounded {
+        .search-icon svg, .close-icon svg {
             width: 20px;
             height: 20px;
             fill: currentColor;
@@ -540,25 +540,14 @@
         html:not(.dark) .icon-sun { display: block !important; }
         html.dark .icon-moon { display: block !important; }
 
-        .search-control { position: relative; display: flex; align-items: center; flex: 0 0 auto; }
         .search-dropdown {
-            display: none; position: absolute; z-index: 10002; top: 50%;
-            right: calc(100% + 9px); transform: translateY(-50%);
-            width: min(320px, calc(100vw - 125px)); box-sizing: border-box;
-            padding: 8px; border: 1px solid var(--c-border); border-radius: 13px;
-            background: var(--c-bg-menu); box-shadow: 0 8px 28px rgba(0,0,0,.18);
-            backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+            display: none;
+            border-top: 1px solid var(--c-border);
+            padding: 10px 16px;
+            position: relative;
         }
-        .search-dropdown.show { display: block; animation: searchInlineIn .2s ease both; }
-        @keyframes searchInlineIn {
-            from { opacity: 0; transform: translate(6px, -50%); }
-            to { opacity: 1; transform: translate(0, -50%); }
-        }
-        .search-dropdown .search-input-wrapper { width: 100%; }
-        .search-dropdown .search-dropdown-input { min-width: 0; width: 100%; box-sizing: border-box; }
-        .search-dropdown .live-search-results {
-            position: absolute; top: calc(100% + 7px); left: 0; right: 0;
-            width: 100%; box-sizing: border-box; margin-top: 0; z-index: 10003;
+        .search-dropdown.show {
+            display: block;
         }
 
         .search-input-wrapper {
@@ -593,7 +582,7 @@
             color: var(--c-main);
             z-index: 2;
         }
-        .search-clear-btn .material-symbols-rounded { width: 20px; height: 20px; fill: currentColor; }
+        .search-clear-btn svg { width: 20px; height: 20px; fill: currentColor; }
         .search-dropdown-input:not(:placeholder-shown) ~ .search-clear-btn { display: block; }
 
         .live-search-results { 
@@ -679,7 +668,7 @@
         html.dark .drawer-menu-item {
             background: rgba(40, 40, 40, 0.8);
         }
-        .drawer-menu-item i, .drawer-menu-item .material-symbols-rounded {
+        .drawer-menu-item i, .drawer-menu-item svg {
             font-size: 20px;
             width: 22px;
             height: 22px;
@@ -1052,8 +1041,8 @@
             line-height: 1;
         }
 
-        .actions-row .info-box .material-symbols-rounded,
-        .actions-row .continue-btn .material-symbols-rounded {
+        .actions-row .info-box svg,
+        .actions-row .continue-btn svg {
             width: 16px;
             height: 16px;
             fill: currentColor;
@@ -1065,10 +1054,10 @@
             color: #ffffff !important;
             border-color: var(--c-main);
         }
-        .actions-row .info-box:hover .material-symbols-rounded,
+        .actions-row .info-box:hover svg,
         .actions-row .info-box:hover i,
         .actions-row .info-box:hover .material-symbols-rounded,
-        .actions-row .continue-btn:hover .material-symbols-rounded {
+        .actions-row .continue-btn:hover svg {
             color: #ffffff !important;
             fill: #ffffff !important;
             stroke: #ffffff !important;
@@ -1079,7 +1068,7 @@
             color: #ffffff;
             border-color: var(--c-main);
         }
-        .actions-row .share-btn .material-symbols-rounded {
+        .actions-row .share-btn svg {
             fill: #ffffff;
         }
         .actions-row .share-btn:hover {
@@ -1099,7 +1088,7 @@
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(var(--c-main-rgba), 0.4);
         }
-        .actions-row .continue-btn .material-symbols-rounded {
+        .actions-row .continue-btn svg {
             fill: none;
             stroke: currentColor;
         }
@@ -1382,7 +1371,7 @@
             background: var(--c-main);
             color: #ffffff;
         }
-        .copy-code-btn .material-symbols-rounded {
+        .copy-code-btn svg {
             width: 16px;
             height: 16px;
             fill: currentColor;
@@ -1548,8 +1537,7 @@
             border: 1px solid var(--c-border);
             border-radius: 13px;
             background: var(--c-bg-hover);
-            overflow: visible;
-            position: relative;
+            overflow: hidden;
         }
         .header-actions .menu-theme-btn,
         .header-actions .menu-search-btn {
@@ -1711,7 +1699,7 @@
             flex: 1; justify-content: center;
         }
         .pagination-container a:hover { color: #fff; background: var(--c-main); }
-        .pagination-container .material-symbols-rounded { width: 18px; height: 18px; fill: currentColor; }
+        .pagination-container svg { width: 18px; height: 18px; fill: currentColor; }
 
         html { scroll-behavior: smooth; }
 
@@ -1741,7 +1729,7 @@
             box-shadow: 0 4px 12px rgba(var(--c-main-rgba), 0.4);
             padding: 0;
         }
-        #scrollBtn .material-symbols-rounded, #supportBtn .material-symbols-rounded {
+        #scrollBtn svg, #supportBtn svg {
             width: 18px;
             height: 18px;
             fill: currentColor;
@@ -1775,7 +1763,7 @@
             flex-shrink: 0;
             direction: ltr;
         }
-        .continue-btn .continue-icon-stack .material-symbols-rounded {
+        .continue-btn .continue-icon-stack svg {
             position: absolute;
             width: 17px !important;
             height: 17px !important;
@@ -1815,7 +1803,7 @@
         .actions-row .share-btn span {
             display: none !important;
         }
-        .actions-row .share-btn .material-symbols-rounded {
+        .actions-row .share-btn svg {
             width: 17px !important;
             height: 17px !important;
             margin: 0 !important;
@@ -1868,7 +1856,7 @@
                 padding: 0 !important;
                 border-radius: 8px !important;
             }
-            .actions-row .share-btn .material-symbols-rounded {
+            .actions-row .share-btn svg {
                 width: 15px !important;
                 height: 15px !important;
             }
@@ -1876,7 +1864,7 @@
                 width: 20px;
                 height: 16px;
             }
-            .continue-btn .continue-icon-stack .material-symbols-rounded {
+            .continue-btn .continue-icon-stack svg {
                 width: 15px !important;
                 height: 15px !important;
             }
@@ -1920,8 +1908,8 @@
             .actions-row .info-box .material-symbols-rounded {
                 font-size: 13px;
             }
-            .actions-row .info-box .material-symbols-rounded,
-            .actions-row .continue-btn .material-symbols-rounded {
+            .actions-row .info-box svg,
+            .actions-row .continue-btn svg {
                 width: 13px;
                 height: 13px;
             }
@@ -1986,32 +1974,31 @@
 
             <div class="menu-left-group">
                 <div class="header-actions" aria-label="ابزارهای جستجو و تغییر تم">
-                    <div class="search-control">
-                        <button class="menu-search-btn" id="menuSearchBtn" aria-label="جستجو" type="button">
-                            <span class="search-icon">
-                                <span class="material-symbols-rounded" aria-hidden="true">search</span>
-                            </span>
-                            <span class="close-icon">
-                                <span class="material-symbols-rounded" aria-hidden="true">close</span>
-                            </span>
-                        </button>
-                        <div class="search-dropdown" id="searchDropdown">
-                            <div class="search-input-wrapper">
-                                <input type="text" class="search-dropdown-input" id="searchDropdownInput" placeholder="جستجوی زنده..." autocomplete="off">
-                                <button type="button" class="search-clear-btn" id="searchClearBtnDropdown" aria-label="پاک کردن">
-                                    <span class="material-symbols-rounded" aria-hidden="true">close</span>
-                                </button>
-                            </div>
-                            <div id="liveSearchResultsDropdown" class="live-search-results"></div>
-                        </div>
-                    </div>
-                    <span class="action-divider" aria-hidden="true"></span>
-                    <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
-                        <span class="icon-sun material-symbols-rounded" aria-hidden="true">light_mode</span>
-                        <span class="icon-moon material-symbols-rounded" aria-hidden="true">dark_mode</span>
-                    </button>
+                <button class="menu-search-btn" id="menuSearchBtn" aria-label="جستجو" type="button">
+                    <span class="search-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                    </span>
+                    <span class="close-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    </span>
+                </button>
+                <span class="action-divider" aria-hidden="true"></span>
+                <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
+                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                </button>
                 </div>
             </div>
+        </div>
+
+        <div class="search-dropdown" id="searchDropdown">
+            <div class="search-input-wrapper">
+                <input type="text" class="search-dropdown-input" id="searchDropdownInput" placeholder="جستجوی زنده..." autocomplete="off">
+                <button type="button" class="search-clear-btn" id="searchClearBtnDropdown" aria-label="پاک کردن">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                </button>
+            </div>
+            <div id="liveSearchResultsDropdown" class="live-search-results"></div>
         </div>
 
         <div class="menu-drawer" id="menuDrawer">
@@ -2027,7 +2014,7 @@
             <a href="https://blogix.ir/@floki3/chat" target="_blank" rel="noopener" class="drawer-menu-item">
                 <i class="material-symbols-rounded">support_agent</i><span>پشتیبانی</span>
             </a>
-            <a href="#external-site-footer-container" class="drawer-menu-item">
+            <a href="#about-us" class="drawer-menu-item">
                 <i class="material-symbols-rounded">info</i><span>درباره ما</span>
             </a>
         </div>
@@ -2084,15 +2071,15 @@
                                 
                                 <div class="actions-row">
                                     <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
-                                        <span class="material-symbols-rounded" aria-hidden="true">share</span>
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.7,16.14C17.84,16.14,17.09,16.45,16.52,16.92L8.63,12.76C8.7,12.51,8.74,12.28,8.74,12.05C8.74,11.8,8.7,11.56,8.63,11.34L16.44,7.21C17.02,7.72,17.81,8.02,18.7,8.02C20.52,8.02,22,6.69,22,5.01C22,3.35,20.52,2,18.7,2C16.85,2,15.36,3.35,15.36,5.01C15.36,5.26,15.4,5.48,15.47,5.72L7.66,9.82C7.07,9.34,6.29,9.02,5.41,9.02C3.58,9.02,2.1,10.38,2.1,12.05C2.1,13.72,3.58,15.06,5.41,15.06C6.29,15.06,7.07,14.74,7.66,14.24L15.55,18.41C15.48,18.64,15.45,18.85,15.45,19.07C15.45,20.69,16.92,22,18.7,22C20.48,22,21.91,20.69,21.91,19.07C21.91,17.44,20.48,16.14,18.7,16.14z"/></svg>
                                         <span>اشتراک</span>
                                     </a>
 <BlogExtendedPost>
                                         <a href="<-PostLink->" class="continue-btn" title="<-PostTitle->">
                                             <span>ادامه مطالب</span>
                                             <span class="continue-icon-stack" aria-hidden="true">
-                                                <span class="continue-icon-primary material-symbols-rounded" aria-hidden="true">chevron_left</span>
-                                                <span class="continue-icon-secondary material-symbols-rounded" aria-hidden="true">chevron_left</span>
+                                                <svg class="continue-icon-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                                <svg class="continue-icon-secondary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
                                             </span>
                                         </a>
                                     </BlogExtendedPost>
@@ -2104,8 +2091,8 @@
                     
                     <BlogNextAndPreviousBlock>
                         <div class="pagination-container" style="margin-top: 0px; margin-bottom: 50px;">
-                            <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><span class="material-symbols-rounded" aria-hidden="true">chevron_right</span><span>صفحه قبل</span></a></BlogPreviousPageBlock>
-                            <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><span class="material-symbols-rounded" aria-hidden="true">chevron_left</span></a></BlogNextPageBlock>
+                            <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg><span>صفحه قبل</span></a></BlogPreviousPageBlock>
+                            <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a></BlogNextPageBlock>
                         </div>
                     </BlogNextAndPreviousBlock>
 
@@ -2137,8 +2124,41 @@
                     <!-- بالا 2 -->
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
 
-                    <div id="external-site-footer-container" aria-label="فوتر سایت">
-                        <div class="external-footer-loading" role="status">در حال بارگذاری اطلاعات فوتر...</div>
+                    <div class="theme-creator-box ef3-footer-box" style="margin-bottom: 20px;">
+                        <section class="about-us-inline" id="about-us" aria-labelledby="about-us-title">
+                            <h3 id="about-us-title"><i class="material-symbols-rounded">info</i> درباره ما</h3>
+                            <div class="about-us-content">
+                                <-BlogAbout->
+                            </div>
+                        </section>
+                        <div class="footer-grid">
+                            <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
+                                <h3><i class="material-symbols-rounded" aria-hidden="true">apps</i> دسترسی سریع</h3>
+                                <ul>
+                                    <li><a href="#posts">خرید بلیت</a></li>
+                                    <li><a href="#posts">اجراهای جدید</a></li>
+                                    <li><a href="#posts">آرشیو اجراها</a></li>
+                                    <li><a href="#posts">مجله فرهنگی</a></li>
+                                    <li><a href="#footer">سالن های نمایش</a></li>
+                                </ul>
+                            </nav>
+
+                            <section class="footer-column footer-contact" id="footer-contact">
+                                <h3><i class="material-symbols-rounded" aria-hidden="true">contact_support</i> ارتباط با ما</h3>
+                                <ul>
+                                    <li>تهران خیابان شریعتی پلاک ۳۱۳، خانه ی هنر مرتجی</li>
+                                    <li><a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
+                                    <li><a href="mailto:info@mortaja313.ir">info@mortaja313.ir</a></li>
+                                    <li>هر روز از ۱۰ تا ۲۲</li>
+                                </ul>
+                            </section>
+                        </div>
+
+                        <div class="creator-text">
+                            ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
+                        </div>
+
+                        <div class="copyright-text"><-CopyrightNotice-></div>
                     </div>
                 </div>
             </div>
@@ -2147,10 +2167,10 @@
 
     <div class="floating-actions-container">
         <button id="scrollBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="رفتن به بالا" title="بازگشت به بالا" type="button">
-            <span class="material-symbols-rounded" aria-hidden="true">expand_less</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
         </button>
         <a href="https://daramet.com/Floki" target="_blank" rel="noopener" id="supportBtn" title="حمایت مالی">
-            <span class="material-symbols-rounded" aria-hidden="true">favorite</span>
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36,2 12.28,2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
         </a>
     </div>
 
@@ -2162,123 +2182,6 @@
 
     <!-- ✅ Plyr JS از CDN معتبر jsDelivr -->
     <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
-
-
-    <style>
-        #external-site-footer-container {
-            width: 100%;
-            min-width: 0;
-            margin: 20px auto;
-            scroll-margin-top: 90px;
-        }
-        #external-site-footer-container .external-footer-loading {
-            padding: 24px 12px;
-            text-align: center;
-            color: var(--c-text-secondary);
-            font-size: 13px;
-        }
-        #external-site-footer-container .external-footer-error {
-            padding: 18px;
-            text-align: center;
-            color: var(--c-text-secondary);
-            font-size: 13px;
-        }
-        #external-site-footer-container .external-footer-frame {
-            display: block;
-            width: 100%;
-            height: 600px;
-            border: 0;
-            overflow: hidden;
-        }
-        @media (max-width: 850px) {
-            #external-site-footer-container .external-footer-frame {
-                height: 760px;
-            }
-        }
-        @media (max-width: 480px) {
-            #external-site-footer-container .external-footer-frame {
-                height: 980px;
-            }
-        }
-    </style>
-    <script>
-        (function loadExternalSiteFooter() {
-            'use strict';
-
-            var footerUrl = 'https://rozup.ir/view/4431166/footer.html';
-            var container = document.getElementById('external-site-footer-container');
-
-            if (!container) return;
-
-            function removeFooterSections(footer) {
-                var headings = Array.prototype.slice.call(
-                    footer.querySelectorAll('h1,h2,h3,h4,h5,h6,.footer-title,.footer-heading,[class*="footer-title"],[class*="footer-heading"]')
-                );
-                var targets = ['دسترسی آسان', 'دسترسی سریع', 'ارتباط با ما'];
-
-                headings.forEach(function(heading) {
-                    var title = (heading.textContent || '').replace(/\s+/g, ' ').trim();
-                    if (targets.indexOf(title) === -1) return;
-
-                    var section = heading.closest(
-                        'section,.footer-column,.footer-widget,.footer-section,.footer-item,[class*="column"],[class*="col-"]'
-                    );
-
-                    if (!section || section === footer) {
-                        section = heading.parentElement;
-                        if (section && section.parentElement && section.parentElement !== footer) {
-                            section = section.parentElement;
-                        }
-                    }
-
-                    if (section && section !== footer) section.remove();
-                });
-            }
-
-            function showLoadError() {
-                container.textContent = 'بارگذاری فوتر با مشکل مواجه شد.';
-            }
-
-            fetch(footerUrl, {
-                method: 'GET',
-                mode: 'cors',
-                credentials: 'omit',
-                cache: 'no-cache'
-            })
-            .then(function(response) {
-                if (!response.ok) {
-                    throw new Error('Footer request failed: ' + response.status);
-                }
-                return response.text();
-            })
-            .then(function(source) {
-                var parsed = new DOMParser().parseFromString(source, 'text/html');
-                var footer = parsed.querySelector('#external-site-footer');
-                var styles = Array.prototype.slice.call(parsed.querySelectorAll('style'));
-
-                if (!footer) {
-                    throw new Error('External footer element was not found.');
-                }
-
-                var fragment = document.createDocumentFragment();
-
-                styles.forEach(function(styleElement) {
-                    var style = document.createElement('style');
-                    style.textContent = styleElement.textContent;
-                    fragment.appendChild(style);
-                });
-
-                var importedFooter = document.importNode(footer, true);
-                removeFooterSections(importedFooter);
-                fragment.appendChild(importedFooter);
-                container.replaceChildren(fragment);
-            })
-            .catch(function(error) {
-                console.warn('External footer fetch failed.', error);
-                showLoadError();
-            });
-        })();
-    </script>
 
     <script type="application/ld+json">
         {
@@ -2463,7 +2366,7 @@
 
         // COPY CODE
         function addCopyButtonsToCodeBlocks() {
-            const copyIconSvg = '<span class="material-symbols-rounded" aria-hidden="true">content_copy</span>';
+            const copyIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
             $('.article-content pre').each(function() {
                 const $pre = $(this);
                 if ($pre.find('.copy-code-btn').length) return;
@@ -2487,7 +2390,7 @@
                     }
 
                     navigator.clipboard.writeText(textToCopy).then(function() {
-                        $button.addClass('copied').html('<span class="material-symbols-rounded" aria-hidden="true">check</span>');
+                        $button.addClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
 
                         setTimeout(function() {
                             $button.removeClass('copied').html(copyIconSvg);
