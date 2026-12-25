@@ -2562,95 +2562,7 @@
                     if (!navigator.clipboard || !navigator.clipboard.writeText) {
                         console.error('Clipboard API در این مرورگر در دسترس نیست.');
          
-    <script>
-    (function () {
-        function initLatestSlider() {
-            const slider = document.getElementById('latestSlider');
-            const image = document.getElementById('latestSliderImage');
-            const title = document.getElementById('latestSliderTitle');
-            const dots = document.getElementById('latestSliderDots');
-            const prev = document.getElementById('latestSliderPrev');
-            const next = document.getElementById('latestSliderNext');
-            const posts = Array.from(document.querySelectorAll('.posts .post-article')).slice(0, 3);
-            if (!slider || !image || !title || !dots || !posts.length) return;
-
-            const slides = posts.map(function (post) {
-                const cover = post.querySelector('.cover-wrapper img, img.post-cover-img, .PostCover img');
-                const heading = post.querySelector('.article-title-link');
-                if (!cover || !heading) return null;
-                const src = cover.getAttribute('data-src') || cover.getAttribute('data-lazy-src') || cover.getAttribute('src');
-                const href = heading.getAttribute('href');
-                const text = (heading.textContent || '').trim();
-                if (!src || !href || !text || src.indexOf('<-') === 0) return null;
-                return { image: src, href: href, title: text };
-            }).filter(Boolean);
-
-            if (!slides.length) return;
-            let current = 0;
-            let timer = null;
-            let transitionTimer = null;
-
-            function render(index, animate) {
-                current = (index + slides.length) % slides.length;
-                const slide = slides[current];
-                if (animate) {
-                    slider.classList.add('is-changing');
-                    window.clearTimeout(transitionTimer);
-                    transitionTimer = window.setTimeout(function () {
-                        image.style.backgroundImage = 'url("' + slide.image.replace(/["\\\\]/g, '\\\\$&') + '")';
-                        title.textContent = slide.title;
-                        title.href = slide.href;
-                        slider.classList.remove('is-changing');
-                    }, 220);
-                } else {
-                    image.style.backgroundImage = 'url("' + slide.image.replace(/["\\\\]/g, '\\\\$&') + '")';
-                    title.textContent = slide.title;
-                    title.href = slide.href;
-                }
-                Array.from(dots.children).forEach(function (dot, i) {
-                    dot.setAttribute('aria-current', i === current ? 'true' : 'false');
-                });
-            }
-
-            slides.forEach(function (slide, i) {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'latest-slider-dot';
-                dot.setAttribute('aria-label', 'نمایش اسلاید ' + (i + 1));
-                dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
-                dot.addEventListener('click', function () {
-                    render(i, true);
-                    restartTimer();
-                });
-                dots.appendChild(dot);
-            });
-
-            function restartTimer() {
-                window.clearInterval(timer);
-                if (slides.length > 1) {
-                    timer = window.setInterval(function () { render(current + 1, true); }, 5000);
-                }
-            }
-
-            prev.addEventListener('click', function () { render(current - 1, true); restartTimer(); });
-            next.addEventListener('click', function () { render(current + 1, true); restartTimer(); });
-            slider.addEventListener('mouseenter', function () { window.clearInterval(timer); });
-            slider.addEventListener('mouseleave', restartTimer);
-            slider.addEventListener('focusin', function () { window.clearInterval(timer); });
-            slider.addEventListener('focusout', restartTimer);
-
-            render(0, false);
-            slider.hidden = false;
-            restartTimer();
-        }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initLatestSlider, { once: true });
-        } else {
-            initLatestSlider();
-        }
-    })();
-    </script>
+    
                return;
                     }
 
@@ -2800,6 +2712,96 @@
                 mutationObserver.observe(articleContent, { childList: true, subtree: true });
             }
         });
+    </script>
+
+<script>
+    (function () {
+        function initLatestSlider() {
+            const slider = document.getElementById('latestSlider');
+            const image = document.getElementById('latestSliderImage');
+            const title = document.getElementById('latestSliderTitle');
+            const dots = document.getElementById('latestSliderDots');
+            const prev = document.getElementById('latestSliderPrev');
+            const next = document.getElementById('latestSliderNext');
+            const posts = Array.from(document.querySelectorAll('.posts .post-article')).slice(0, 3);
+            if (!slider || !image || !title || !dots || !posts.length) return;
+
+            const slides = posts.map(function (post) {
+                const cover = post.querySelector('.cover-wrapper img, img.post-cover-img, .PostCover img');
+                const heading = post.querySelector('.article-title-link');
+                if (!cover || !heading) return null;
+                const src = cover.getAttribute('data-src') || cover.getAttribute('data-lazy-src') || cover.getAttribute('src');
+                const href = heading.getAttribute('href');
+                const text = (heading.textContent || '').trim();
+                if (!src || !href || !text || src.indexOf('<-') === 0) return null;
+                return { image: src, href: href, title: text };
+            }).filter(Boolean);
+
+            if (!slides.length) return;
+            let current = 0;
+            let timer = null;
+            let transitionTimer = null;
+
+            function render(index, animate) {
+                current = (index + slides.length) % slides.length;
+                const slide = slides[current];
+                if (animate) {
+                    slider.classList.add('is-changing');
+                    window.clearTimeout(transitionTimer);
+                    transitionTimer = window.setTimeout(function () {
+                        image.style.backgroundImage = 'url("' + slide.image.replace(/["\\\\]/g, '\\\\$&') + '")';
+                        title.textContent = slide.title;
+                        title.href = slide.href;
+                        slider.classList.remove('is-changing');
+                    }, 220);
+                } else {
+                    image.style.backgroundImage = 'url("' + slide.image.replace(/["\\\\]/g, '\\\\$&') + '")';
+                    title.textContent = slide.title;
+                    title.href = slide.href;
+                }
+                Array.from(dots.children).forEach(function (dot, i) {
+                    dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+                });
+            }
+
+            slides.forEach(function (slide, i) {
+                const dot = document.createElement('button');
+                dot.type = 'button';
+                dot.className = 'latest-slider-dot';
+                dot.setAttribute('aria-label', 'نمایش اسلاید ' + (i + 1));
+                dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
+                dot.addEventListener('click', function () {
+                    render(i, true);
+                    restartTimer();
+                });
+                dots.appendChild(dot);
+            });
+
+            function restartTimer() {
+                window.clearInterval(timer);
+                if (slides.length > 1) {
+                    timer = window.setInterval(function () { render(current + 1, true); }, 5000);
+                }
+            }
+
+            prev.addEventListener('click', function () { render(current - 1, true); restartTimer(); });
+            next.addEventListener('click', function () { render(current + 1, true); restartTimer(); });
+            slider.addEventListener('mouseenter', function () { window.clearInterval(timer); });
+            slider.addEventListener('mouseleave', restartTimer);
+            slider.addEventListener('focusin', function () { window.clearInterval(timer); });
+            slider.addEventListener('focusout', restartTimer);
+
+            render(0, false);
+            slider.hidden = false;
+            restartTimer();
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', initLatestSlider, { once: true });
+        } else {
+            initLatestSlider();
+        }
+    })();
     </script>
 
 </body>
