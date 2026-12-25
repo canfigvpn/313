@@ -459,6 +459,19 @@
             transform: scale(0.95);
         }
 
+        .material-symbols-rounded {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            vertical-align: middle;
+            line-height: 1;
+            font-style: normal;
+            font-weight: normal;
+            font-feature-settings: 'liga';
+            -webkit-font-feature-settings: 'liga';
+            flex: 0 0 auto;
+        }
+
         .menu-search-btn {
             background: var(--c-bg-hover);
             border: none;
@@ -484,9 +497,11 @@
             transition: opacity 0.3s ease;
         }
         .search-icon .material-symbols-rounded, .close-icon .material-symbols-rounded {
-            width: 20px;
-            height: 20px;
-            fill: currentColor;
+            width: 22px;
+            height: 22px;
+            font-size: 22px;
+            line-height: 1;
+            margin: 0;
         }
         .close-icon {
             opacity: 0;
@@ -519,9 +534,14 @@
         .menu-theme-btn:hover {
             background: rgba(var(--c-main-rgba), 0.15);
         }
-        .icon-sun, .icon-moon { width: 20px; height: 20px; font-size: 20px; line-height: 1; color: var(--c-main); display: none; }
-        html:not(.dark) .icon-sun { display: block !important; }
-        html.dark .icon-moon { display: block !important; }
+        .menu-theme-btn .material-symbols-rounded {
+            width: 22px;
+            height: 22px;
+            font-size: 22px;
+            line-height: 1;
+            color: var(--c-main);
+            margin: 0;
+        }
 
         .search-dropdown {
             display: none;
@@ -1019,9 +1039,16 @@
 
         .actions-row .info-box i,
         .actions-row .info-box .material-symbols-rounded {
-            font-size: 16px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 18px;
+            height: 18px;
+            font-size: 18px;
             color: inherit;
             line-height: 1;
+            margin: 0;
+            flex: 0 0 auto;
         }
 
         .actions-row .info-box .material-symbols-rounded,
@@ -1060,6 +1087,8 @@
         }
 
         .actions-row .continue-btn {
+            gap: 7px;
+            line-height: 1;
             background: linear-gradient(135deg, var(--c-main), rgba(var(--c-main-rgba), 0.85));
             color: #ffffff !important;
             border-color: transparent;
@@ -1355,9 +1384,11 @@
             color: #ffffff;
         }
         .copy-code-btn .material-symbols-rounded {
-            width: 16px;
-            height: 16px;
-            fill: currentColor;
+            width: 20px;
+            height: 20px;
+            font-size: 20px;
+            line-height: 1;
+            margin: 0;
             pointer-events: none;
         }
         .copy-code-btn.copied {
@@ -1652,7 +1683,17 @@
             flex: 1; justify-content: center;
         }
         .pagination-container a:hover { color: #fff; background: var(--c-main); }
-        .pagination-container .material-symbols-rounded { width: 18px; height: 18px; fill: currentColor; }
+        .pagination-container .material-symbols-rounded {
+            width: 20px;
+            height: 20px;
+            font-size: 20px;
+            line-height: 1;
+            margin: 0;
+        }
+        .pagination-container a {
+            min-height: 40px;
+            box-sizing: border-box;
+        }
 
         html { scroll-behavior: smooth; }
 
@@ -1683,9 +1724,11 @@
             padding: 0;
         }
         #scrollBtn .material-symbols-rounded, #supportBtn .material-symbols-rounded {
-            width: 18px;
-            height: 18px;
-            fill: currentColor;
+            width: 22px;
+            height: 22px;
+            font-size: 22px;
+            line-height: 1;
+            margin: 0;
         }
         #scrollBtn:hover, #supportBtn:hover {
             background-color: #003f80;
@@ -1706,8 +1749,15 @@
             flex-shrink: 0 !important;
         }
 
+        .continue-btn > span:first-child {
+            display: inline-flex;
+            align-items: center;
+            line-height: 1.25;
+        }
         .continue-btn .continue-icon-stack {
             position: relative;
+            align-self: center;
+            vertical-align: middle;
             width: 22px;
             height: 18px;
             display: inline-flex;
@@ -1900,6 +1950,12 @@
             document.documentElement.classList.remove('dark');
             document.body.classList.remove('dark'); 
         }
+        const initialThemeIcon = document.getElementById('themeIcon');
+        if (initialThemeIcon) {
+            const darkThemeActive = document.documentElement.classList.contains('dark');
+            initialThemeIcon.textContent = darkThemeActive ? 'dark_mode' : 'light_mode';
+            document.getElementById('menuThemeBtn')?.setAttribute('aria-label', darkThemeActive ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
+        }
     </script>
 
 </head>
@@ -1936,8 +1992,7 @@
                 </button>
                 <span class="action-divider" aria-hidden="true"></span>
                 <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
-                    <i class="material-symbols-rounded icon-sun">light_mode</i>
-                    <i class="material-symbols-rounded icon-moon">dark_mode</i>
+                    <i class="material-symbols-rounded" id="themeIcon" aria-hidden="true">light_mode</i>
                 </button>
                 </div>
             </div>
@@ -2187,6 +2242,9 @@
             $('html').toggleClass('dark', isDark);
             $('body').toggleClass('dark', isDark);
             localStorage.theme = isDark ? 'dark' : 'light';
+            const themeIcon = document.getElementById('themeIcon');
+            if (themeIcon) themeIcon.textContent = isDark ? 'dark_mode' : 'light_mode';
+            $menuThemeBtn.attr('aria-label', isDark ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
         });
 
         $searchClearBtnDropdown.on('click', function() {
