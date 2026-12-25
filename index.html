@@ -519,7 +519,7 @@
         .menu-theme-btn:hover {
             background: rgba(var(--c-main-rgba), 0.15);
         }
-        .icon-sun, .icon-moon { width: 18px; height: 18px; stroke-width: 2; stroke: var(--c-main); display: none; }
+        .icon-sun, .icon-moon { width: 20px; height: 20px; font-size: 20px; line-height: 1; color: var(--c-main); display: none; }
         html:not(.dark) .icon-sun { display: block !important; }
         html.dark .icon-moon { display: block !important; }
 
@@ -1936,8 +1936,8 @@
                 </button>
                 <span class="action-divider" aria-hidden="true"></span>
                 <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
-                    <i class="material-symbols-rounded">light_mode</i>
-                    <i class="material-symbols-rounded">dark_mode</i>
+                    <i class="material-symbols-rounded icon-sun">light_mode</i>
+                    <i class="material-symbols-rounded icon-moon">dark_mode</i>
                 </button>
                 </div>
             </div>
