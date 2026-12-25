@@ -1081,37 +1081,13 @@
             stroke: #ffffff !important;
         }
 
-        .post-card > .post-share-btn {
-            position: absolute;
-            top: 10px;
-            left: 10px;
-            z-index: 5;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 34px;
-            min-width: 34px;
-            max-width: 34px;
-            height: 34px;
-            min-height: 34px;
-            max-height: 34px;
-            padding: 0;
-            gap: 0;
-            border-radius: 9px;
+        .actions-row .share-btn {
             background: var(--c-main);
             color: #ffffff;
-            border: 1px solid var(--c-main);
-            text-decoration: none;
-            box-sizing: border-box;
+            border-color: var(--c-main);
         }
-        .post-card > .post-share-btn .material-symbols-rounded {
-            width: 17px;
-            height: 17px;
-            margin: 0;
-            color: #ffffff;
-            fill: #ffffff;
-        }
-        .post-card > .post-share-btn:hover {
+        .actions-row .share-btn .material-symbols-rounded { fill: #ffffff; }
+        .actions-row .share-btn:hover {
             background: #003f80;
             border-color: #003f80;
         }
@@ -1818,6 +1794,10 @@
         }
 
         .actions-row .share-btn {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            z-index: 5;
             width: 34px !important;
             min-width: 34px !important;
             max-width: 34px !important;
@@ -2099,10 +2079,6 @@
                     <BLOGIX>
                         <article id="post<-PostId->" class="post-article" data-aos="fade-up" data-aos-duration="600">
                             <div class="article-body post-card">
-                                <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box post-share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
-                                    <i class="material-symbols-rounded">share</i>
-                                </a>
-                                
                                 <div class="post-top">
                                     
                                     <div class="cover-wrapper">
@@ -2143,6 +2119,10 @@
                                 </div>
                                 
                                 <div class="actions-row">
+                                    <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
+                                        <i class="material-symbols-rounded">share</i>
+                                        <span>اشتراک</span>
+                                    </a>
 <BlogExtendedPost>
                                         <a href="<-PostLink->" class="continue-btn" title="<-PostTitle->">
                                             <span>ادامه مطالب</span>
