@@ -916,6 +916,15 @@
                 color-mix(in srgb, var(--c-main) 20%, transparent) 100%);
         }
 
+        .title-row .view-badge {
+            position: static;
+            flex: 0 0 auto;
+            padding: 3px 7px;
+            font-size: 10px;
+            white-space: nowrap;
+            pointer-events: none;
+        }
+
         .title-icon {
             flex: 0 0 auto;
             display: inline-flex;
@@ -2087,16 +2096,12 @@
                                                 <img src="<-PostCoverUrl->" alt="<-PostTitle->" loading="lazy" class="lozad post-cover-img">
                                             </span>
                                         </PostCover>
-                                        <span class="view-badge" title="<-visitCount-> بازدید">
-                                            <i class="material-symbols-rounded">visibility</i>
-                                            <span><-visitCount-></span>
-                                        </span>
                                     </div>
                                     
                                     <div class="post-info">
                                         
                                         <div class="title-row">
-                                            <i class="title-icon" aria-hidden="true">edit_note</i>
+                                            <span class="view-badge" title="<-visitCount-> بازدید"><-visitCount-> بازدید</span>
                                             <a href="<-PostLink->" class="article-title-link"><-PostTitle-></a>
                                         </div>
                                         
