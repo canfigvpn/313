@@ -1200,7 +1200,7 @@
         }
 
 
-        .hero-slider{position:relative;width:100%;max-width:1280px;height:240px;margin:0 auto 20px;box-sizing:border-box;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);background:var(--c-bg-card-solid)}.slider-track{display:flex;height:100%;transition:transform 0.5s ease-in-out}.slider-slide{min-width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;background:var(--c-bg-card-solid);border-radius:16px}.slider-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}.slide-caption-top{position:absolute;top:auto;bottom:2px;left:auto;right:2px;width:max-content;height:36px;max-width:calc(100% - 102px);padding:0 6px;display:flex;align-items:center;justify-content:center;z-index:3;text-align:right;border-radius:12px;background:rgba(20,20,20,0.42);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.12);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);pointer-events:none;box-sizing:border-box;overflow:hidden}.slide-caption-top a{color:#fff;text-decoration:none;font-size:0.95rem;font-weight:bold;display:block;white-space:nowrap;overflow-wrap:normal;line-height:1.2;text-shadow:0 1px 5px rgba(0,0,0,0.45);pointer-events:auto;max-width:100%;box-sizing:border-box}.slide-caption-top.has-image a{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,0.45)}.slide-caption-top.long-title a{line-height:1.2}.slider-arrows{position:absolute;bottom:2px;left:0;right:auto;transform:none;width:auto;height:36px;display:flex;flex-direction:row-reverse;direction:ltr;justify-content:flex-start;align-items:center;gap:8px;padding:0 2px;box-sizing:border-box;pointer-events:none;z-index:4}
+        .hero-slider{position:relative;width:100%;max-width:1280px;height:240px;margin:0 auto 20px;box-sizing:border-box;border-radius:16px;overflow:hidden;box-shadow:0 2px 8px rgba(0,0,0,0.12);background:var(--c-bg-card-solid)}.slider-track{display:flex;height:100%;transition:transform 0.5s ease-in-out}.slider-slide{min-width:100%;height:100%;position:relative;display:flex;align-items:center;justify-content:center;background:var(--c-bg-card-solid);border-radius:16px}.slider-slide img{max-width:100%;max-height:100%;object-fit:contain;border-radius:16px}.slide-caption-top{position:absolute;top:auto;bottom:3px;left:auto;right:3px;width:max-content;height:36px;max-width:calc(100% - 102px);padding:0 6px;display:flex;align-items:center;justify-content:center;z-index:3;text-align:right;border-radius:12px;background:rgba(20,20,20,0.42);border:1px solid rgba(255,255,255,0.2);box-shadow:0 4px 16px rgba(0,0,0,0.12);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);pointer-events:none;box-sizing:border-box;overflow:hidden}.slide-caption-top a{color:#fff;text-decoration:none;font-size:0.95rem;font-weight:bold;display:block;white-space:nowrap;overflow-wrap:normal;line-height:1.2;text-shadow:0 1px 5px rgba(0,0,0,0.45);pointer-events:auto;max-width:100%;box-sizing:border-box}.slide-caption-top.has-image a{color:#fff;text-shadow:0 1px 5px rgba(0,0,0,0.45)}.slide-caption-top.long-title a{line-height:1.2}.slider-arrows{position:absolute;bottom:3px;left:3px;right:auto;transform:none;width:auto;height:36px;display:flex;flex-direction:row-reverse;direction:ltr;justify-content:flex-start;align-items:center;gap:8px;padding:0;box-sizing:border-box;pointer-events:none;z-index:4}
 @media (max-width: 768px){.hero-slider{width:calc(100% - 32px)!important;max-width:1280px!important;margin-left:auto!important;margin-right:auto!important;box-sizing:border-box!important}}.slider-arrow{width:36px;height:36px;border-radius:12px;background:rgba(20,20,20,0.42);border:1px solid rgba(255,255,255,0.2);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;pointer-events:all;transition:background 0.2s,border-color 0.2s,box-shadow 0.2s;backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);box-shadow:0 4px 16px rgba(0,0,0,0.12);box-sizing:border-box}.slider-arrow:hover{background:rgba(20,20,20,0.58);border-color:rgba(255,255,255,0.3)}.slider-arrow svg{width:18px;height:18px;stroke:currentColor}
 
         .article-content b,
@@ -1719,7 +1719,7 @@
             gap: 8px;
         }
 
-        #scrollBtn, #supportBtn {
+        #scrollBtn {
             width: 40px;
             height: 40px;
             background-color: var(--c-main);
@@ -1734,26 +1734,18 @@
             box-shadow: 0 4px 12px rgba(var(--c-main-rgba), 0.4);
             padding: 0;
         }
-        #scrollBtn .material-symbols-rounded, #supportBtn .material-symbols-rounded {
+        #scrollBtn .material-symbols-rounded {
             width: 22px;
             height: 22px;
             font-size: 22px;
             line-height: 1;
             margin: 0;
         }
-        #scrollBtn:hover, #supportBtn:hover {
+        #scrollBtn:hover {
             background-color: #003f80;
             transform: translateY(-2px);
             box-shadow: 0 8px 16px rgba(var(--c-main-rgba), 0.6);
         }
-        #supportBtn {
-            background-color: #ff4b4b;
-            border-color: rgba(255,255,255,0.3);
-        }
-        #supportBtn:hover {
-            background-color: #d32f2f;
-        }
-
         .actions-row .continue-btn {
             margin-right: auto !important;
             margin-left: 0 !important;
@@ -2200,9 +2192,6 @@
         <button id="scrollBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="رفتن به بالا" title="بازگشت به بالا" type="button">
             <i class="material-symbols-rounded">keyboard_arrow_up</i>
         </button>
-        <a href="https://daramet.com/Floki" target="_blank" rel="noopener" id="supportBtn" title="حمایت مالی">
-            <i class="material-symbols-rounded">favorite</i>
-        </a>
     </div>
 
     <script src="https://rozup.ir/view/4274752/1.jquery.min.3.7.1.js"></script>
