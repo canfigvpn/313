@@ -1193,22 +1193,275 @@
         }
 
 
-        .featured-slider{position:relative;width:100%;height:240px;margin:0 0 14px;overflow:hidden;border-radius:16px;background:var(--c-bg-card-solid);border:1px solid var(--c-border-light);box-sizing:border-box}
-        .featured-slider-track{display:flex;width:100%;height:100%;direction:ltr;transition:transform .5s ease-in-out;will-change:transform}
-        .featured-slide{position:relative;flex:0 0 100%;min-width:100%;height:100%;overflow:hidden;direction:rtl}
-        .featured-slide-link{display:block;position:relative;width:100%;height:100%;color:#fff;text-decoration:none;overflow:hidden}
-        .featured-slide-image{display:block;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .6s ease}
-        .featured-slide-link:hover .featured-slide-image{transform:scale(1.035)}
-        .featured-slide-title{position:absolute;right:12px;bottom:12px;left:12px;padding:10px 14px;box-sizing:border-box;color:#fff;background:rgba(15,23,42,.48);border:1px solid rgba(255,255,255,.2);border-radius:14px 5px;backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);font-size:1.05em;font-weight:800;line-height:1.7;text-align:right;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;text-shadow:0 1px 3px rgba(0,0,0,.45)}
-        .featured-slider-controls{position:absolute;left:12px;bottom:14px;display:flex;align-items:center;gap:8px;z-index:4;direction:ltr}
-        .featured-slider-arrow{display:inline-flex;align-items:center;justify-content:center;width:32px;height:32px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:50%;color:#fff;background:rgba(15,23,42,.52);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);cursor:pointer;transition:background .2s,transform .2s}
-        .featured-slider-arrow:hover{background:var(--c-main);transform:scale(1.06)}
-        .featured-slider-arrow .material-symbols-rounded{font-size:21px}
-        .featured-slider-dots{display:flex;align-items:center;gap:5px}
-        .featured-slider-dot{width:7px;height:7px;padding:0;border:0;border-radius:10px;background:rgba(255,255,255,.58);cursor:pointer;transition:width .25s,background .25s}
-        .featured-slider-dot.active{width:19px;background:#fff}
-        @media(max-width:600px){.featured-slider{height:205px;border-radius:13px}.featured-slide-title{right:9px;bottom:9px;left:9px;padding:8px 11px;font-size:.95em}.featured-slider-controls{left:9px;bottom:11px;gap:6px}.featured-slider-arrow{width:29px;height:29px}}
+        /* ===== HERO SLIDER (auto + buttons, no swipe) ===== */
 
+        .hero-slider {
+
+            position: relative;
+
+            width: 100%;
+
+            height: 240px;
+
+            border-radius: 16px;
+
+            overflow: hidden;
+
+            margin-bottom: 20px;
+
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+
+            background: var(--c-bg-card-solid);
+
+        }
+
+        .slider-track {
+
+            display: flex;
+
+            height: 100%;
+
+            transition: transform 0.5s ease-in-out;
+
+        }
+
+        .slider-slide {
+
+            min-width: 100%;
+
+            height: 100%;
+
+            position: relative;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: var(--c-bg-card-solid);
+
+            border-radius: 16px;
+
+        }
+
+        .slider-slide img {
+
+            max-width: 100%;
+
+            max-height: 100%;
+
+            object-fit: contain;
+
+            border-radius: 16px;
+
+        }
+
+        .slide-excerpt {
+
+            width: 100%;
+
+            height: 100%;
+
+            padding: 16px 50px;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            background: var(--c-bg-card-solid);
+
+            border: 1px solid var(--c-border);
+
+            border-radius: 16px;
+
+            color: var(--text);
+
+            font-size: 0.85rem;
+
+            line-height: 1.8;
+
+            text-align: center;
+
+            overflow: hidden;
+
+            white-space: pre-wrap;
+
+            word-break: break-word;
+
+        }
+
+        .slide-excerpt a {
+
+            color: inherit;
+
+            text-decoration: none;
+
+        }
+
+        .slide-caption-top {
+
+            position: absolute;
+
+            top: 0;
+
+            left: 0;
+
+            right: 0;
+
+            padding: 12px 16px;
+
+            z-index: 3;
+
+            text-align: right;
+
+            border-radius: 16px 16px 0 0;
+
+            background: transparent;
+
+            pointer-events: none;
+
+        }
+
+        .slide-caption-top a {
+
+            color: var(--c-main);
+
+            text-decoration: none;
+
+            font-size: 0.95rem;
+
+            font-weight: bold;
+
+            display: block;
+
+            text-shadow: none;
+
+            pointer-events: auto;
+
+        }
+
+        .slide-caption-top.has-image a {
+
+            color: #ffffff;
+
+            text-shadow: 0 2px 12px rgba(0,0,0,0.85), 0 1px 4px rgba(0,0,0,0.7);
+
+        }
+
+        .slider-arrows {
+
+            position: absolute;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            width: 100%;
+
+            display: flex;
+
+            justify-content: space-between;
+
+            padding: 0 8px;
+
+            pointer-events: none;
+
+            z-index: 4;
+
+        }
+
+        .slider-arrow {
+
+            width: 36px;
+
+            height: 36px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.8);
+
+            border: none;
+
+            color: #333;
+
+            display: flex;
+
+            align-items: center;
+
+            justify-content: center;
+
+            cursor: pointer;
+
+            pointer-events: all;
+
+            transition: background 0.2s;
+
+            backdrop-filter: blur(4px);
+
+        }
+
+        .slider-arrow:hover {
+
+            background: #fff;
+
+        }
+
+        .slider-arrow svg {
+
+            width: 18px;
+
+            height: 18px;
+
+        }
+
+        .slider-dots {
+
+            position: absolute;
+
+            bottom: 12px;
+
+            left: 0;
+
+            right: 0;
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 8px;
+
+            z-index: 3;
+
+        }
+
+        .slider-dot {
+
+            width: 8px;
+
+            height: 8px;
+
+            border-radius: 50%;
+
+            background: rgba(255, 255, 255, 0.5);
+
+            cursor: pointer;
+
+            transition: background 0.2s;
+
+        }
+
+        .slider-dot.active {
+
+            background: #fff;
+
+        }
+
+
+
+        
         .article-content b,
         .article-content strong {
             color: inherit;
@@ -2079,14 +2332,15 @@
         </div>
     </div>
 
-    <section class="featured-slider" id="featuredSlider" aria-label="مطالب منتخب" hidden>
-        <div class="featured-slider-track" id="featuredSliderTrack"></div>
-        <div class="featured-slider-controls">
-            <button class="featured-slider-arrow" id="featuredPrev" type="button" aria-label="اسلاید قبلی"><i class="material-symbols-rounded">chevron_left</i></button>
-            <div class="featured-slider-dots" id="featuredSliderDots"></div>
-            <button class="featured-slider-arrow" id="featuredNext" type="button" aria-label="اسلاید بعدی"><i class="material-symbols-rounded">chevron_right</i></button>
+    <!-- ===== HERO SLIDER ===== -->
+    <div class="hero-slider" id="heroSlider">
+        <div class="slider-track" id="sliderTrack"></div>
+        <div class="slider-arrows">
+            <button class="slider-arrow" id="prevSlide" type="button" aria-label="قبلی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+            <button class="slider-arrow" id="nextSlide" type="button" aria-label="بعدی"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
         </div>
-    </section>
+        <div class="slider-dots" id="sliderDots"></div>
+    </div>
 
     <div class="wrap">
         <div class="content">
@@ -2379,34 +2633,118 @@
         }
 
 
-        function buildFeaturedSlider() {
-            const slider=document.getElementById('featuredSlider'),track=document.getElementById('featuredSliderTrack'),dots=document.getElementById('featuredSliderDots'),next=document.getElementById('featuredNext'),prev=document.getElementById('featuredPrev');
-            if(!slider||!track||!dots||!next||!prev)return;
-            const slides=[];
-            document.querySelectorAll('.post-article').forEach(post=>{
-                if(slides.length>=5)return;
-                const title=post.querySelector('.article-title-link'),img=post.querySelector('.cover-wrapper .post-cover-img,.cover-wrapper .PostCover img');
-                const src=img&&(img.getAttribute('src')||img.getAttribute('data-src')||img.getAttribute('data-lazy-src')||'').trim();
-                if(title&&title.getAttribute('href')&&src&&src!=='#'&&!src.startsWith('data:image/gif'))slides.push({title:title.textContent.trim(),url:title.getAttribute('href'),src});
+(function buildSlider() {
+
+            const articles = document.querySelectorAll('.post-article');
+
+            const sliderTrack = document.getElementById('sliderTrack');
+
+            const dotsContainer = document.getElementById('sliderDots');
+
+            const maxSlides = 5;
+
+            let slides = [];
+
+            for (let i = 0; i < articles.length && slides.length < maxSlides; i++) {
+
+                const card = articles[i];
+
+                const coverImg = card.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img');
+
+                const titleLink = card.querySelector('.article-title-link');
+
+                const contentEl = card.querySelector('.article-content');
+
+                const excerpt = contentEl ? contentEl.innerText.trim().substring(0, 300) : '';
+
+                if (titleLink) slides.push({ title: titleLink.textContent, link: titleLink.href, cover: coverImg ? (coverImg.getAttribute('src') || coverImg.getAttribute('data-src') || coverImg.getAttribute('data-lazy-src')) : null, excerpt });
+
+            }
+
+            if (slides.length === 0) {
+
+                document.getElementById('heroSlider').style.display = 'none';
+
+                return;
+
+            }
+
+
+
+            sliderTrack.innerHTML = slides.map((s, idx) => {
+
+                const hasImage = !!s.cover;
+
+                const captionClass = 'slide-caption-top' + (hasImage ? ' has-image' : '');
+
+                const titleOverlay =
+
+                    `<div class="${captionClass}"><a href="${s.link}">${s.title}</a></div>`;
+
+                return s.cover ?
+
+                    `<div class="slider-slide" data-index="${idx}">${titleOverlay}<a href="${s.link}"><img src="${s.cover}" alt="${s.title}"></a></div>` :
+
+                    `<div class="slider-slide" data-index="${idx}">${titleOverlay}<div class="slide-excerpt"><a href="${s.link}">${s.excerpt || s.title}</a></div></div>`;
+
+            }).join('');
+
+
+
+            slides.forEach((_, idx) => {
+
+                const dot = document.createElement('span');
+
+                dot.className = 'slider-dot' + (idx === 0 ? ' active' : '');
+
+                dot.dataset.index = idx;
+
+                dot.addEventListener('click', () => goToSlide(idx));
+
+                dotsContainer.appendChild(dot);
+
             });
-            if(!slides.length){slider.hidden=true;return}
-            track.textContent='';dots.textContent='';
-            let current=0,timer=null;
-            slides.forEach((item,i)=>{
-                const article=document.createElement('article'),link=document.createElement('a'),img=document.createElement('img'),label=document.createElement('span'),dot=document.createElement('button');
-                article.className='featured-slide';link.className='featured-slide-link';link.href=item.url;
-                img.className='featured-slide-image';img.src=item.src;img.alt=item.title;img.loading=i?'lazy':'eager';img.decoding='async';
-                label.className='featured-slide-title';label.textContent=item.title;link.append(img,label);article.append(link);track.append(article);
-                dot.className='featured-slider-dot'+(!i?' active':'');dot.type='button';dot.setAttribute('aria-label','رفتن به اسلاید '+(i+1));dot.addEventListener('click',()=>{go(i);start()});dots.append(dot);
-            });
-            slider.hidden=false;
-            function go(i){current=(i+slides.length)%slides.length;track.style.transform='translateX('+(-current*100)+'%)';Array.from(dots.children).forEach((d,n)=>d.classList.toggle('active',n===current))}
-            function stop(){if(timer){clearInterval(timer);timer=null}}
-            function start(){stop();if(slides.length>1)timer=setInterval(()=>go(current+1),4000)}
-            next.addEventListener('click',()=>{go(current+1);start()});prev.addEventListener('click',()=>{go(current-1);start()});
-            slider.addEventListener('mouseenter',stop);slider.addEventListener('mouseleave',start);slider.addEventListener('focusin',stop);slider.addEventListener('focusout',start);
-            next.hidden=prev.hidden=dots.hidden=slides.length<2;go(0);start();
-        }
+
+
+
+            let currentIndex = 0;
+
+            const totalSlides = slides.length;
+
+            const track = sliderTrack;
+
+
+
+            function goToSlide(index) {
+
+                if (index < 0) index = totalSlides - 1;
+
+                if (index >= totalSlides) index = 0;
+
+                currentIndex = index;
+
+                track.style.transform = `translateX(${currentIndex * 100}%)`;
+
+                document.querySelectorAll('.slider-dot').forEach(d => d.classList.remove('active'));
+
+                dotsContainer.querySelector(`[data-index="${currentIndex}"]`).classList.add('active');
+
+            }
+
+
+
+            document.getElementById('nextSlide').addEventListener('click', () => goToSlide(currentIndex + 1));
+
+            document.getElementById('prevSlide').addEventListener('click', () => goToSlide(currentIndex - 1));
+
+
+
+            // auto play
+
+            setInterval(() => goToSlide(currentIndex + 1), 4000);
+
+        })();
+
 
         function sharePost(title, url) {
             if (navigator.share) {
@@ -2565,9 +2903,6 @@
             if (typeof AOS !== 'undefined') {
                 AOS.init({ once: true, mirror: false });
             }
-
-            buildFeaturedSlider();
-
             prepareFancyboxImages(document);
             if (typeof Fancybox !== 'undefined') {
                 Fancybox.bind('[data-fancybox]', {});
