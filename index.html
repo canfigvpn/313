@@ -2375,9 +2375,12 @@
  }
  if(!slides.length){document.getElementById('heroSlider').style.display='none';return}
  track.innerHTML=slides.map((s,i)=>{
-  const caption='slide-caption-top'+(s.cover?' has-image':'')+(Array.from(s.title.trim()).length>27?' long-title':'');
-  const title='<div class="'+caption+'"><a href="'+s.link+'">'+s.title+'</a></div>';
-  return '<div class="slider-slide" data-index="'+i+'">'+title+(s.cover?'<a href="'+s.link+'"><img src="'+s.cover+'" alt="'+s.title+'"></a>':'')+'</div>';
+  const originalTitle=Array.from(s.title.trim());
+  const titleLength=Math.min(originalTitle.length,100);
+  const displayTitle=originalTitle.slice(0,100).join('')+(originalTitle.length>100?'…':'');
+  const caption='slide-caption-top'+(s.cover?' has-image':'')+(titleLength>27&&titleLength<=100?' long-title':'');
+  const title='<div class="'+caption+'"><a href="'+s.link+'">'+displayTitle+'</a></div>';
+  return '<div class="slider-slide" data-index="'+i+'">'+title+(s.cover?'<a href="'+s.link+'"><img src="'+s.cover+'" alt="'+displayTitle+'"></a>':'')+'</div>';
  }).join('');
  let current=0;const total=slides.length;
  function goToSlide(index){if(index<0)index=total-1;if(index>=total)index=0;current=index;track.style.transform='translateX('+(current*100)+'%)'}
