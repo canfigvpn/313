@@ -1950,12 +1950,14 @@
             document.documentElement.classList.remove('dark');
             document.body.classList.remove('dark'); 
         }
-        const initialThemeIcon = document.getElementById('themeIcon');
-        if (initialThemeIcon) {
-            const darkThemeActive = document.documentElement.classList.contains('dark');
-            initialThemeIcon.textContent = darkThemeActive ? 'dark_mode' : 'light_mode';
-            document.getElementById('menuThemeBtn')?.setAttribute('aria-label', darkThemeActive ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
-        }
+        document.addEventListener('DOMContentLoaded', function() {
+            const initialThemeIcon = document.getElementById('themeIcon');
+            if (initialThemeIcon) {
+                const darkThemeActive = document.documentElement.classList.contains('dark');
+                initialThemeIcon.textContent = darkThemeActive ? 'dark_mode' : 'light_mode';
+                document.getElementById('menuThemeBtn')?.setAttribute('aria-label', darkThemeActive ? 'تغییر به تم روشن' : 'تغییر به تم تاریک');
+            }
+        });
     </script>
 
 </head>
