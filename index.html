@@ -1974,157 +1974,24 @@
         }
 
     
-        /* اسلایدر سه پست جدید */
-        .latest-slider {
-            position: relative;
-            width: 100%;
-            height: clamp(190px, 34vw, 360px);
-            margin: 0 0 20px;
-            overflow: hidden;
-            isolation: isolate;
-            border: 1px solid var(--c-border-light);
-            border-radius: 16px;
-            background: var(--c-bg-card);
-            box-sizing: border-box;
-        }
-        .latest-slider[hidden] { display: none !important; }
-        .latest-slider-image {
-            position: absolute;
-            inset: 0;
-            z-index: -2;
-            background-position: center;
-            background-size: cover;
-            transform: scale(1.015);
-            transition: opacity .55s ease, transform 5.2s ease;
-            opacity: 1;
-        }
-        .latest-slider::before {
-            content: "";
-            position: absolute;
-            inset: 0;
-            z-index: -1;
-            background: linear-gradient(0deg, rgba(0,0,0,.88) 0%, rgba(0,0,0,.42) 48%, rgba(0,0,0,.04) 100%);
-        }
-        .latest-slider.is-changing .latest-slider-image {
-            opacity: .2;
-            transform: scale(1.06);
-        }
-        .latest-slider-content {
-            position: absolute;
-            right: 0;
-            bottom: 0;
-            left: 0;
-            display: flex;
-            align-items: flex-end;
-            justify-content: space-between;
-            gap: 14px;
-            padding: 22px 20px 18px;
-            box-sizing: border-box;
-        }
-        .latest-slider-title {
-            display: inline-block;
-            max-width: min(78%, 760px);
-            margin: 0;
-            padding: 10px 15px;
-            border: 1px solid rgba(255,255,255,.2);
-            border-radius: 12px 12px 4px 12px;
-            background: rgba(20,20,20,.42);
-            color: #fff !important;
-            font-family: Vazir, sans-serif;
-            font-size: clamp(14px, 2.2vw, 21px);
-            font-weight: 700;
-            line-height: 1.8;
-            text-decoration: none;
-            text-align: right;
-            direction: rtl;
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            transition: opacity .25s ease, transform .25s ease;
-        }
-        .latest-slider.is-changing .latest-slider-title {
-            opacity: 0;
-            transform: translateY(8px);
-        }
-        .latest-slider-controls {
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            flex: 0 0 auto;
-        }
-        .latest-slider-arrow {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            width: 38px;
-            height: 38px;
-            padding: 0;
-            border: 1px solid rgba(255,255,255,.3);
-            border-radius: 11px;
-            background: rgba(20,20,20,.45);
-            color: #fff;
-            cursor: pointer;
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            transition: background .2s ease, transform .2s ease;
-        }
-        .latest-slider-arrow:hover {
-            background: var(--c-main);
-            transform: translateY(-2px);
-        }
-        .latest-slider-arrow .material-symbols-rounded {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 22px;
-            line-height: 1;
-        }
-        .latest-slider-dots {
-            position: absolute;
-            left: 20px;
-            top: 18px;
-            display: flex;
-            align-items: center;
-            gap: 7px;
-            direction: ltr;
-        }
-        .latest-slider-dot {
-            width: 8px;
-            height: 8px;
-            padding: 0;
-            border: 0;
-            border-radius: 20px;
-            background: rgba(255,255,255,.55);
-            cursor: pointer;
-            transition: width .25s ease, background .25s ease;
-        }
-        .latest-slider-dot[aria-current="true"] {
-            width: 23px;
-            background: #fff;
-        }
-        @media (max-width: 600px) {
-            .latest-slider {
-                height: clamp(190px, 58vw, 270px);
- 
-
-                               margin-bottom: 15px;
-                border-radius: 13px;
-            }
-            .latest-slider-content { padding: 14px 12px 13px; gap: 8px; }
-            .latest-slider-title {
-                max-width: calc(100% - 92px);
-                padding: 8px 10px;
-                font-size: 13px;
-                line-height: 1.7;
-            }
-            .latest-slider-arrow { width: 34px; height: 34px; border-radius: 9px; }
-            .latest-slider-dots { left: 13px; top: 13px; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-            .latest-slider-image, .latest-slider-title, .latest-slider-dot, .latest-slider-arrow {
-                transition: none !important;
-            }
-        }
-
+        /* اسلایدر سه مطلب اخیر */
+        .latest-slider{position:relative;width:100%;height:clamp(190px,34vw,360px);margin:0 0 20px;overflow:hidden;isolation:isolate;border:1px solid var(--c-border-light);border-radius:16px;background:var(--c-bg-card);box-sizing:border-box}
+        .latest-slider[hidden]{display:none!important}
+        .latest-slider-image{position:absolute;inset:0;z-index:-2;background:center/cover no-repeat;transform:scale(1.01);transition:opacity .45s ease,transform .6s ease}
+        .latest-slider:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(0deg,rgba(0,0,0,.88),rgba(0,0,0,.38) 52%,rgba(0,0,0,.04))}
+        .latest-slider.is-changing .latest-slider-image{opacity:.18;transform:scale(1.055)}
+        .latest-slider-content{position:absolute;inset:auto 0 0;display:flex;align-items:flex-end;justify-content:space-between;gap:14px;padding:22px 20px 18px;box-sizing:border-box}
+        .latest-slider-title{display:inline-block;max-width:min(78%,760px);padding:10px 15px;border:1px solid rgba(255,255,255,.2);border-radius:12px 12px 4px 12px;background:rgba(20,20,20,.45);color:#fff!important;font:700 clamp(14px,2.2vw,21px)/1.8 Vazir,sans-serif;text-align:right;text-decoration:none;direction:rtl;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);transition:opacity .25s,transform .25s}
+        .latest-slider.is-changing .latest-slider-title{opacity:0;transform:translateY(8px)}
+        .latest-slider-controls{display:flex;align-items:center;gap:7px;flex-shrink:0}
+        .latest-slider-arrow{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;padding:0;border:1px solid rgba(255,255,255,.3);border-radius:11px;background:rgba(20,20,20,.48);color:#fff;cursor:pointer;backdrop-filter:blur(10px);transition:background .2s,transform .2s}
+        .latest-slider-arrow:hover{background:var(--c-main);transform:translateY(-2px)}
+        .latest-slider-arrow .material-symbols-rounded{font-size:22px;line-height:1}
+        .latest-slider-dots{position:absolute;top:15px;left:16px;display:flex;gap:6px;z-index:2}
+        .latest-slider-dot{width:8px;height:8px;padding:0;border:0;border-radius:20px;background:rgba(255,255,255,.55);cursor:pointer;transition:width .25s,background .25s}
+        .latest-slider-dot[aria-current=true]{width:23px;background:#fff}
+        @media(max-width:600px){.latest-slider{height:clamp(190px,58vw,270px);margin-bottom:15px;border-radius:13px}.latest-slider-content{padding:14px 12px 13px;gap:8px}.latest-slider-title{max-width:calc(100% - 92px);padding:8px 10px;font-size:13px;line-height:1.7}.latest-slider-arrow{width:34px;height:34px;border-radius:9px}.latest-slider-dots{left:13px;top:13px}}
+        @media(prefers-reduced-motion:reduce){.latest-slider-image,.latest-slider-title,.latest-slider-dot,.latest-slider-arrow{transition:none!important}}
 </style>
 
     <script>
@@ -2232,7 +2099,7 @@
                 <div class="posts">
                     
                     <BLOGIX>
-                        <article id="post<-PostId->" class="post-article" data-aos="fade-up" data-aos-duration="600">
+                        <article id="post<-PostId->" class="post-article" data-slider-image="<-PostCoverUrl->" data-slider-title="<-PostTitle->" data-slider-link="<-PostLink->" data-aos="fade-up" data-aos-duration="600">
                             <div class="article-body post-card">
                                 
                                 <div class="post-top">
@@ -2715,92 +2582,26 @@
     </script>
 
 <script>
-    (function () {
-        function initLatestSlider() {
-            const slider = document.getElementById('latestSlider');
-            const image = document.getElementById('latestSliderImage');
-            const title = document.getElementById('latestSliderTitle');
-            const dots = document.getElementById('latestSliderDots');
-            const prev = document.getElementById('latestSliderPrev');
-            const next = document.getElementById('latestSliderNext');
-            const posts = Array.from(document.querySelectorAll('.posts .post-article')).slice(0, 3);
-            if (!slider || !image || !title || !dots || !posts.length) return;
-
-            const slides = posts.map(function (post) {
-                const cover = post.querySelector('.cover-wrapper img, img.post-cover-img, .PostCover img');
-                const heading = post.querySelector('.article-title-link');
-                if (!cover || !heading) return null;
-                const src = cover.getAttribute('data-src') || cover.getAttribute('data-lazy-src') || cover.getAttribute('src');
-                const href = heading.getAttribute('href');
-                const text = (heading.textContent || '').trim();
-                if (!src || !href || !text || src.indexOf('<-') === 0) return null;
-                return { image: src, href: href, title: text };
-            }).filter(Boolean);
-
-            if (!slides.length) return;
-            let current = 0;
-            let timer = null;
-            let transitionTimer = null;
-
-            function render(index, animate) {
-                current = (index + slides.length) % slides.length;
-                const slide = slides[current];
-                if (animate) {
-                    slider.classList.add('is-changing');
-                    window.clearTimeout(transitionTimer);
-                    transitionTimer = window.setTimeout(function () {
-                        image.style.backgroundImage = 'url("' + slide.image.replace(/["\\\\]/g, '\\\\$&') + '")';
-                        title.textContent = slide.title;
-                        title.href = slide.href;
-                        slider.classList.remove('is-changing');
-                    }, 220);
-                } else {
-                    image.style.backgroundImage = 'url("' + slide.image.replace(/["\\\\]/g, '\\\\$&') + '")';
-                    title.textContent = slide.title;
-                    title.href = slide.href;
-                }
-                Array.from(dots.children).forEach(function (dot, i) {
-                    dot.setAttribute('aria-current', i === current ? 'true' : 'false');
-                });
+    (function(){
+        function initLatestSlider(){
+            const slider=document.getElementById('latestSlider'),image=document.getElementById('latestSliderImage'),title=document.getElementById('latestSliderTitle'),dots=document.getElementById('latestSliderDots'),prev=document.getElementById('latestSliderPrev'),next=document.getElementById('latestSliderNext');
+            if(!slider||!image||!title||!dots||!prev||!next)return;
+            const slides=Array.from(document.querySelectorAll('.posts .post-article[data-slider-image]')).slice(0,3).map(p=>({image:p.getAttribute('data-slider-image'),title:p.getAttribute('data-slider-title'),href:p.getAttribute('data-slider-link')})).filter(x=>x.image&&x.title&&x.href&&!x.image.startsWith('<-'));
+            if(!slides.length)return;
+            let current=0,timer;
+            function show(n,animate){
+                current=(n+slides.length)%slides.length;
+                const s=slides[current];
+                if(animate){slider.classList.add('is-changing');setTimeout(update,220)}else update();
+                function update(){image.style.backgroundImage='url("'+s.image.replace(/["\\]/g,'\\$&')+'")';title.textContent=s.title;title.href=s.href;slider.classList.remove('is-changing');Array.from(dots.children).forEach((d,i)=>d.setAttribute('aria-current',i===current?'true':'false'))}
             }
-
-            slides.forEach(function (slide, i) {
-                const dot = document.createElement('button');
-                dot.type = 'button';
-                dot.className = 'latest-slider-dot';
-                dot.setAttribute('aria-label', 'نمایش اسلاید ' + (i + 1));
-                dot.setAttribute('aria-current', i === 0 ? 'true' : 'false');
-                dot.addEventListener('click', function () {
-                    render(i, true);
-                    restartTimer();
-                });
-                dots.appendChild(dot);
-            });
-
-            function restartTimer() {
-                window.clearInterval(timer);
-                if (slides.length > 1) {
-                    timer = window.setInterval(function () { render(current + 1, true); }, 5000);
-                }
-            }
-
-            prev.addEventListener('click', function () { render(current - 1, true); restartTimer(); });
-            next.addEventListener('click', function () { render(current + 1, true); restartTimer(); });
-            slider.addEventListener('mouseenter', function () { window.clearInterval(timer); });
-            slider.addEventListener('mouseleave', restartTimer);
-            slider.addEventListener('focusin', function () { window.clearInterval(timer); });
-            slider.addEventListener('focusout', restartTimer);
-
-            render(0, false);
-            slider.hidden = false;
-            restartTimer();
+            slides.forEach((s,i)=>{const d=document.createElement('button');d.type='button';d.className='latest-slider-dot';d.setAttribute('aria-label','نمایش اسلاید '+(i+1));d.addEventListener('click',()=>{show(i,true);restart()});dots.appendChild(d)});
+            function restart(){clearInterval(timer);if(slides.length>1)timer=setInterval(()=>show(current+1,true),5000)}
+            prev.addEventListener('click',()=>{show(current-1,true);restart()});next.addEventListener('click',()=>{show(current+1,true);restart()});
+            slider.addEventListener('mouseenter',()=>clearInterval(timer));slider.addEventListener('mouseleave',restart);slider.addEventListener('focusin',()=>clearInterval(timer));slider.addEventListener('focusout',restart);
+            show(0,false);slider.hidden=false;restart();
         }
-
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', initLatestSlider, { once: true });
-        } else {
-            initLatestSlider();
-        }
+        if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',initLatestSlider,{once:true});else initLatestSlider();
     })();
     </script>
 
