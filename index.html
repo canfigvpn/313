@@ -2,7 +2,6 @@
 <!--Name:FLOCH-->
 <!--Version:7.3-->
 
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -45,8 +44,7 @@
       gtag('js', new Date());
       gtag('config', 'G-CBT80W2C0P');
     </script>
-    
-    <!-- ✅ favicon یک‌بار برای هر سایز (48x48 تکراری حذف شد) -->
+
     <link rel="icon" href="https://rozup.ir/view/4366658/LOGO.webp" sizes="any">
     <link rel="icon" type="image/png" sizes="48x48" href="https://rozup.ir/view/4366658/LOGO.webp">
     <link rel="icon" type="image/png" sizes="192x192" href="https://rozup.ir/view/4366658/LOGO.webp">
@@ -58,7 +56,6 @@
     <link rel="stylesheet" href="https://rozup.ir/view/4274737/2.fancybox.5.0.css" />
     <link rel="stylesheet" href="https://rozup.ir/view/4274739/3.animate.min.4.1.1.css"/>
 
-    <!-- ✅ Plyr CSS از CDN معتبر jsDelivr -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.css" />
 
     <style>
@@ -94,21 +91,18 @@
             --plyr-color-main: var(--c-main);
         }
 
-        /* 
-           ✅ PLYR - استایل کامل مچ با هر دو تم (روشن و تیره)
-            */
         .plyr {
             --plyr-color-main: var(--c-main);
-            /* ویدیو */
+            
             --plyr-video-control-color: #ffffff;
             --plyr-video-control-color-hover: #ffffff;
             --plyr-video-control-background-hover: var(--c-main);
-            /* ✅ صدا (Audio) - متغیرهای اصلی برای تم */
+            
             --plyr-audio-controls-background: var(--c-bg-card-solid);
             --plyr-audio-control-color: var(--c-text);
             --plyr-audio-control-color-hover: #ffffff;
             --plyr-audio-control-background-hover: var(--c-main);
-            /* عمومی */
+            
             --plyr-control-icon-size: 18px;
             --plyr-range-thumb-height: 13px;
             --plyr-range-track-height: 5px;
@@ -139,7 +133,6 @@
             margin-bottom: -0.5em;
         }
 
-        /* ✅ دکمه دانلود */
         .plyr__control[data-plyr="download"] {
             color: inherit;
         }
@@ -148,11 +141,8 @@
             color: #ffffff !important;
         }
 
-        /* 
-           ✅ رفع مشکل تم تاریک در Plyr AUDIO (بخش موزیک)
-            */
 
-        /* پلیر صدا در حالت روشن - پیش‌فرض سفید */
+        
         .plyr--audio {
             background: var(--c-bg-card-solid);
             color: var(--c-text);
@@ -178,7 +168,6 @@
             color: var(--c-text);
         }
 
-        /* 🔥 حالت تاریک - پس‌زمینه و رنگ‌ها */
         html.dark .plyr--audio {
             background: var(--c-bg-card-solid) !important;
             color: var(--c-text) !important;
@@ -212,12 +201,10 @@
             color: var(--c-text) !important;
         }
 
-        /* نوار پیشرفت (buffer) در تم تاریک */
         html.dark .plyr--audio .plyr__progress__buffer {
             color: rgba(255, 255, 255, 0.15) !important;
         }
 
-        /* اسلایدر پیشرفت در تم تاریک */
         html.dark .plyr--audio input[type="range"] {
             color: var(--c-main);
         }
@@ -228,7 +215,6 @@
             background: var(--c-main) !important;
         }
 
-        /* منوی چرخ‌دنده در تم تاریک */
         html.dark .plyr--audio .plyr__menu__container {
             background: var(--c-bg-card-solid) !important;
             color: var(--c-text) !important;
@@ -245,7 +231,6 @@
             border-top-color: var(--c-bg-card-solid) !important;
         }
 
-        /* تولتیپ در تم تاریک */
         html.dark .plyr--audio .plyr__tooltip {
             background: var(--c-main) !important;
             color: #ffffff !important;
@@ -254,12 +239,10 @@
             border-top-color: var(--c-main) !important;
         }
 
-        /* پلیر ویدیو در تم تاریک هم پس‌زمینه تاریک */
         html.dark .plyr--video {
             background: #000 !important;
         }
 
-        /* استایل منو در هر دو تم */
         html.dark .plyr__menu__container {
             background: var(--c-bg-card-solid);
             color: var(--c-text);
@@ -500,7 +483,7 @@
             position: absolute;
             transition: opacity 0.3s ease;
         }
-        .search-icon svg, .close-icon svg {
+        .search-icon .material-symbols-rounded, .close-icon .material-symbols-rounded {
             width: 20px;
             height: 20px;
             fill: currentColor;
@@ -582,7 +565,7 @@
             color: var(--c-main);
             z-index: 2;
         }
-        .search-clear-btn svg { width: 20px; height: 20px; fill: currentColor; }
+        .search-clear-btn .material-symbols-rounded { width: 20px; height: 20px; fill: currentColor; }
         .search-dropdown-input:not(:placeholder-shown) ~ .search-clear-btn { display: block; }
 
         .live-search-results { 
@@ -668,7 +651,7 @@
         html.dark .drawer-menu-item {
             background: rgba(40, 40, 40, 0.8);
         }
-        .drawer-menu-item i, .drawer-menu-item svg {
+        .drawer-menu-item i, .drawer-menu-item .material-symbols-rounded {
             font-size: 20px;
             width: 22px;
             height: 22px;
@@ -1041,8 +1024,8 @@
             line-height: 1;
         }
 
-        .actions-row .info-box svg,
-        .actions-row .continue-btn svg {
+        .actions-row .info-box .material-symbols-rounded,
+        .actions-row .continue-btn .material-symbols-rounded {
             width: 16px;
             height: 16px;
             fill: currentColor;
@@ -1054,10 +1037,10 @@
             color: #ffffff !important;
             border-color: var(--c-main);
         }
-        .actions-row .info-box:hover svg,
+        .actions-row .info-box:hover .material-symbols-rounded,
         .actions-row .info-box:hover i,
         .actions-row .info-box:hover .material-symbols-rounded,
-        .actions-row .continue-btn:hover svg {
+        .actions-row .continue-btn:hover .material-symbols-rounded {
             color: #ffffff !important;
             fill: #ffffff !important;
             stroke: #ffffff !important;
@@ -1068,7 +1051,7 @@
             color: #ffffff;
             border-color: var(--c-main);
         }
-        .actions-row .share-btn svg {
+        .actions-row .share-btn .material-symbols-rounded {
             fill: #ffffff;
         }
         .actions-row .share-btn:hover {
@@ -1088,7 +1071,7 @@
             transform: translateY(-1px);
             box-shadow: 0 4px 12px rgba(var(--c-main-rgba), 0.4);
         }
-        .actions-row .continue-btn svg {
+        .actions-row .continue-btn .material-symbols-rounded {
             fill: none;
             stroke: currentColor;
         }
@@ -1371,7 +1354,7 @@
             background: var(--c-main);
             color: #ffffff;
         }
-        .copy-code-btn svg {
+        .copy-code-btn .material-symbols-rounded {
             width: 16px;
             height: 16px;
             fill: currentColor;
@@ -1528,7 +1511,6 @@
         }
         .theme-creator-box a:hover { color: #007bff; }
 
-        /* ابزارهای جستجو و تغییر تم در یک کادر مشترک */
         .header-actions {
             display: inline-flex;
             align-items: center;
@@ -1560,7 +1542,6 @@
             flex: 0 0 1px;
         }
 
-        /* بخش درباره ما در بالای معرفی سازنده */
         .about-us-inline {
             width: 100%;
             margin: 0 0 8px;
@@ -1588,7 +1569,6 @@
         .about-us-content > :first-child { margin-top: 0; }
         .about-us-content > :last-child { margin-bottom: 0; }
 
-        /* ساختار یکپارچه فوتر داخل کادر EF3.IR */
         .ef3-footer-box {
             text-align: right;
             padding: 18px 20px 14px;
@@ -1599,14 +1579,6 @@
             padding: 10px 0 0;
             border-top: 0;
             border-bottom: 0;
-        }
-        .footer-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0;
-            width: 100%;
-            text-align: right;
-            direction: rtl;
         }
         .footer-column {
             min-width: 0;
@@ -1651,13 +1623,6 @@
             transition: color .2s ease;
         }
         .footer-column a:hover { color: var(--c-main); }
-        .footer-contact {
-            border: 0;
-            padding: 8px 18px;
-        }
-        .footer-quick-links {
-            padding: 8px 18px;
-        }
         .ef3-footer-box .copyright-text {
             margin-top: 8px;
             padding-top: 0;
@@ -1666,19 +1631,7 @@
         }
         @media (max-width: 600px) {
             .ef3-footer-box { padding: 15px 12px 12px; }
-            .footer-grid {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
-                direction: rtl;
-                text-align: right;
-            }
             .footer-column { padding: 10px 8px; }
-            .footer-contact,
-            .footer-quick-links {
-                border: 0;
-                padding: 10px 8px;
-                text-align: right;
-                direction: rtl;
-            }
         }
 
         .pagination-container {
@@ -1699,7 +1652,7 @@
             flex: 1; justify-content: center;
         }
         .pagination-container a:hover { color: #fff; background: var(--c-main); }
-        .pagination-container svg { width: 18px; height: 18px; fill: currentColor; }
+        .pagination-container .material-symbols-rounded { width: 18px; height: 18px; fill: currentColor; }
 
         html { scroll-behavior: smooth; }
 
@@ -1729,7 +1682,7 @@
             box-shadow: 0 4px 12px rgba(var(--c-main-rgba), 0.4);
             padding: 0;
         }
-        #scrollBtn svg, #supportBtn svg {
+        #scrollBtn .material-symbols-rounded, #supportBtn .material-symbols-rounded {
             width: 18px;
             height: 18px;
             fill: currentColor;
@@ -1763,7 +1716,7 @@
             flex-shrink: 0;
             direction: ltr;
         }
-        .continue-btn .continue-icon-stack svg {
+        .continue-btn .continue-icon-stack .material-symbols-rounded {
             position: absolute;
             width: 17px !important;
             height: 17px !important;
@@ -1803,7 +1756,7 @@
         .actions-row .share-btn span {
             display: none !important;
         }
-        .actions-row .share-btn svg {
+        .actions-row .share-btn .material-symbols-rounded {
             width: 17px !important;
             height: 17px !important;
             margin: 0 !important;
@@ -1856,7 +1809,7 @@
                 padding: 0 !important;
                 border-radius: 8px !important;
             }
-            .actions-row .share-btn svg {
+            .actions-row .share-btn .material-symbols-rounded {
                 width: 15px !important;
                 height: 15px !important;
             }
@@ -1864,7 +1817,7 @@
                 width: 20px;
                 height: 16px;
             }
-            .continue-btn .continue-icon-stack svg {
+            .continue-btn .continue-icon-stack .material-symbols-rounded {
                 width: 15px !important;
                 height: 15px !important;
             }
@@ -1908,8 +1861,8 @@
             .actions-row .info-box .material-symbols-rounded {
                 font-size: 13px;
             }
-            .actions-row .info-box svg,
-            .actions-row .continue-btn svg {
+            .actions-row .info-box .material-symbols-rounded,
+            .actions-row .continue-btn .material-symbols-rounded {
                 width: 13px;
                 height: 13px;
             }
@@ -1939,7 +1892,6 @@
         }
     </style>
 
-    <!-- ✅ اسکریپت تم (تنها نسخه - از پرش تم جلوگیری می‌کند) -->
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -1976,16 +1928,16 @@
                 <div class="header-actions" aria-label="ابزارهای جستجو و تغییر تم">
                 <button class="menu-search-btn" id="menuSearchBtn" aria-label="جستجو" type="button">
                     <span class="search-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/></svg>
+                        <i class="material-symbols-rounded">search</i>
                     </span>
                     <span class="close-icon">
-                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                        <i class="material-symbols-rounded">close</i>
                     </span>
                 </button>
                 <span class="action-divider" aria-hidden="true"></span>
                 <button class="menu-theme-btn" id="menuThemeBtn" aria-label="تغییر تم" type="button">
-                    <svg class="icon-sun" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
-                    <svg class="icon-moon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+                    <i class="material-symbols-rounded">light_mode</i>
+                    <i class="material-symbols-rounded">dark_mode</i>
                 </button>
                 </div>
             </div>
@@ -1995,7 +1947,7 @@
             <div class="search-input-wrapper">
                 <input type="text" class="search-dropdown-input" id="searchDropdownInput" placeholder="جستجوی زنده..." autocomplete="off">
                 <button type="button" class="search-clear-btn" id="searchClearBtnDropdown" aria-label="پاک کردن">
-                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41L17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+                    <i class="material-symbols-rounded">close</i>
                 </button>
             </div>
             <div id="liveSearchResultsDropdown" class="live-search-results"></div>
@@ -2071,15 +2023,15 @@
                                 
                                 <div class="actions-row">
                                     <a href="javascript:sharePost('<-PostTitle->', '<-PostShortLink->');" class="info-box share-btn" aria-label="اشتراک‌گذاری" title="اشتراک‌گذاری">
-                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M18.7,16.14C17.84,16.14,17.09,16.45,16.52,16.92L8.63,12.76C8.7,12.51,8.74,12.28,8.74,12.05C8.74,11.8,8.7,11.56,8.63,11.34L16.44,7.21C17.02,7.72,17.81,8.02,18.7,8.02C20.52,8.02,22,6.69,22,5.01C22,3.35,20.52,2,18.7,2C16.85,2,15.36,3.35,15.36,5.01C15.36,5.26,15.4,5.48,15.47,5.72L7.66,9.82C7.07,9.34,6.29,9.02,5.41,9.02C3.58,9.02,2.1,10.38,2.1,12.05C2.1,13.72,3.58,15.06,5.41,15.06C6.29,15.06,7.07,14.74,7.66,14.24L15.55,18.41C15.48,18.64,15.45,18.85,15.45,19.07C15.45,20.69,16.92,22,18.7,22C20.48,22,21.91,20.69,21.91,19.07C21.91,17.44,20.48,16.14,18.7,16.14z"/></svg>
+                                        <i class="material-symbols-rounded">share</i>
                                         <span>اشتراک</span>
                                     </a>
 <BlogExtendedPost>
                                         <a href="<-PostLink->" class="continue-btn" title="<-PostTitle->">
                                             <span>ادامه مطالب</span>
                                             <span class="continue-icon-stack" aria-hidden="true">
-                                                <svg class="continue-icon-primary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-                                                <svg class="continue-icon-secondary" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
+                                                <i class="material-symbols-rounded continue-icon-primary">chevron_left</i>
+                                                <i class="material-symbols-rounded continue-icon-secondary">chevron_left</i>
                                             </span>
                                         </a>
                                     </BlogExtendedPost>
@@ -2091,8 +2043,8 @@
                     
                     <BlogNextAndPreviousBlock>
                         <div class="pagination-container" style="margin-top: 0px; margin-bottom: 50px;">
-                            <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg><span>صفحه قبل</span></a></BlogPreviousPageBlock>
-                            <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></a></BlogNextPageBlock>
+                            <BlogPreviousPageBlock><a href="<-BlogPreviousPageLink->" title="پست‌های قدیمی‌تر (صفحه قبل)" class="prev-page"><i class="material-symbols-rounded">chevron_right</i><span>صفحه قبل</span></a></BlogPreviousPageBlock>
+                            <BlogNextPageBlock><a href="<-BlogNextPageLink->" title="پست‌های جدیدتر (صفحه بعد)" class="next-page"><span>صفحه بعد</span><i class="material-symbols-rounded">chevron_left</i></a></BlogNextPageBlock>
                         </div>
                     </BlogNextAndPreviousBlock>
 
@@ -2121,7 +2073,6 @@
                         </BlogPreviousItemsBlock>
                     </div>
 
-                    <!-- بالا 2 -->
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
 
                     <div class="theme-creator-box ef3-footer-box" style="margin-bottom: 20px;">
@@ -2131,29 +2082,6 @@
                                 <-BlogAbout->
                             </div>
                         </section>
-                        <div class="footer-grid">
-                            <nav class="footer-column footer-quick-links" aria-label="دسترسی سریع">
-                                <h3><i class="material-symbols-rounded" aria-hidden="true">apps</i> دسترسی سریع</h3>
-                                <ul>
-                                    <li><a href="#posts">خرید بلیت</a></li>
-                                    <li><a href="#posts">اجراهای جدید</a></li>
-                                    <li><a href="#posts">آرشیو اجراها</a></li>
-                                    <li><a href="#posts">مجله فرهنگی</a></li>
-                                    <li><a href="#footer">سالن های نمایش</a></li>
-                                </ul>
-                            </nav>
-
-                            <section class="footer-column footer-contact" id="footer-contact">
-                                <h3><i class="material-symbols-rounded" aria-hidden="true">contact_support</i> ارتباط با ما</h3>
-                                <ul>
-                                    <li>تهران خیابان شریعتی پلاک ۳۱۳، خانه ی هنر مرتجی</li>
-                                    <li><a href="tel:02188776655">۰۲۱-۸۸۷۷۶۶۵۵</a></li>
-                                    <li><a href="mailto:info@mortaja313.ir">info@mortaja313.ir</a></li>
-                                    <li>هر روز از ۱۰ تا ۲۲</li>
-                                </ul>
-                            </section>
-                        </div>
-
                         <div class="creator-text">
                             ساخته شده توسط <a href="https://www.ef3.ir" target="_blank" rel="noopener noreferrer">EF3.IR</a>
                         </div>
@@ -2167,10 +2095,10 @@
 
     <div class="floating-actions-container">
         <button id="scrollBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'});" aria-label="رفتن به بالا" title="بازگشت به بالا" type="button">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/></svg>
+            <i class="material-symbols-rounded">keyboard_arrow_up</i>
         </button>
         <a href="https://daramet.com/Floki" target="_blank" rel="noopener" id="supportBtn" title="حمایت مالی">
-            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor"><path d="M12 21.35l-1.45-1.32C5.4 15.36,2 12.28,2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+            <i class="material-symbols-rounded">favorite</i>
         </a>
     </div>
 
@@ -2180,7 +2108,6 @@
     <script src="https://rozup.ir/view/4274754/4.fancybox.umd.5.0.js"></script>
     <script src="https://rozup.ir/view/4274749/5.lozad.min.1.16.0.js"></script>
 
-    <!-- ✅ Plyr JS از CDN معتبر jsDelivr -->
     <script src="https://cdn.jsdelivr.net/npm/plyr@3.7.8/dist/plyr.polyfilled.min.js"></script>
 
     <script type="application/ld+json">
@@ -2199,8 +2126,6 @@
     </script>
 
     <script>
-        // DOM & EVENTS — jQuery 3.7.1
-        // رفتار و ساختار صفحه حفظ شده و فقط عملیات DOM به jQuery سپرده شده است.
 
         const $menuHamburgerBtn = $('#menuHamburgerBtn');
         const $menuDrawer = $('#menuDrawer');
@@ -2255,7 +2180,6 @@
             }
         });
 
-        // THEME TOGGLE
         $menuThemeBtn.on('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
@@ -2271,7 +2195,6 @@
             $(this).hide();
         });
 
-        // LIVE SEARCH
         let searchTimeout = null;
         $searchDropdownInput.on('input', function() {
             const query = $(this).val().trim();
@@ -2331,13 +2254,11 @@
             }, 250);
         });
 
-        // TICKET PURCHASE LINK
         const $promoLink = $('#promoLink');
         if ($promoLink.length) {
             $promoLink.text('خرید بلیط').attr('href', 'https://blogix.ir/@floki3/chat');
         }
 
-        // SHARE
         function sharePost(title, url) {
             if (navigator.share) {
                 navigator.share({ title: title, text: title, url: url }).catch(function(err) {
@@ -2348,7 +2269,6 @@
             }
         }
 
-        // TITLE FONT SIZE
         function adjustTitleFontSize() {
             $('.article-title-link').each(function() {
                 const $el = $(this);
@@ -2364,9 +2284,8 @@
             });
         }
 
-        // COPY CODE
         function addCopyButtonsToCodeBlocks() {
-            const copyIconSvg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z"/></svg>';
+            const copyIconSvg = '<i class="material-symbols-rounded">content_copy</i>';
             $('.article-content pre').each(function() {
                 const $pre = $(this);
                 if ($pre.find('.copy-code-btn').length) return;
@@ -2390,7 +2309,7 @@
                     }
 
                     navigator.clipboard.writeText(textToCopy).then(function() {
-                        $button.addClass('copied').html('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z"/></svg>');
+                        $button.addClass('copied').html('<i class="material-symbols-rounded">check</i>');
 
                         setTimeout(function() {
                             $button.removeClass('copied').html(copyIconSvg);
@@ -2402,7 +2321,6 @@
             });
         }
 
-        // PLYR
         const plyrInstances = new WeakMap();
 
         function initPlyrPlayers() {
@@ -2469,7 +2387,6 @@
             });
         }
 
-        // FANCYBOX — تصاویر داخل متن پست با گالری قابل بزرگ‌نمایی
         function prepareFancyboxImages(scope) {
             const $scope = scope ? $(scope) : $(document);
             $scope.find('.article-content img').addBack('.article-content img').each(function() {
@@ -2480,7 +2397,6 @@
             });
         }
 
-        // CONTINUE BUTTON: مخفی در صفحه کامل پست
         function hideContinueOnFullPost() {
             const currentPath = window.location.pathname;
             $('.continue-btn').each(function() {
@@ -2496,7 +2412,6 @@
             });
         }
 
-        // INIT
         $(function() {
             if (typeof AOS !== 'undefined') {
                 AOS.init({ once: true, mirror: false });
