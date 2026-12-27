@@ -631,7 +631,7 @@
   if(delta<0&&current===0){current=total;render(current,false);}
   current+=delta;
   if(reduceMotion){render(current,false);completeImmediately();return;}
-  animating=true;render(current,true);
+  renderAnimated(current);
   schedule();
  }
  track.addEventListener('transitionend',event=>{
