@@ -147,6 +147,55 @@
   }
 }
 </style>
+<style id="slider-and-action-alignment-fix">
+.hero-slider[hidden],
+.hero-slider{display:none}
+.hero-slider{overflow:hidden}
+.hero-slider .slider-track{
+ display:flex;
+ height:100%;
+ will-change:transform;
+ backface-visibility:hidden;
+ transform:translate3d(0,0,0);
+ transition:transform 750ms cubic-bezier(.22,.75,.25,1);
+}
+.hero-slider .slider-slide{
+ flex:0 0 100%;
+ min-width:100%;
+ height:100%;
+ backface-visibility:hidden;
+}
+.hero-slider .slider-slide img{
+ display:block;
+}
+.actions-row .share-btn,
+.actions-row .post-view-meta{
+ display:flex !important;
+ align-items:center !important;
+ justify-content:center !important;
+ box-sizing:border-box !important;
+ text-align:center !important;
+}
+.actions-row .share-btn{
+ line-height:1 !important;
+}
+.actions-row .share-btn .material-symbols-rounded{
+ display:flex !important;
+ align-items:center !important;
+ justify-content:center !important;
+ width:100% !important;
+ height:100% !important;
+ line-height:1 !important;
+ margin:0 !important;
+}
+.actions-row .post-view-meta{
+ line-height:1 !important;
+ padding:0 !important;
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-slider .slider-track{transition-duration:1ms !important}
+}
+</style>
 </head>
 <body class="posts">  
 
@@ -502,31 +551,85 @@
 
 
 (function buildSlider(){
- const articles=document.querySelectorAll('.post-article'),track=document.getElementById('sliderTrack'),maxSlides=5;
- const slides=[];
- for(let i=0;i<articles.length&&slides.length<maxSlides;i++){
-  const card=articles[i],cover=card.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img'),title=card.querySelector('.article-title-link'),src=cover&&(cover.getAttribute('src')||cover.getAttribute('data-src')||cover.getAttribute('data-lazy-src'));
-  if(title)slides.push({title:title.textContent,link:title.href,cover:src||null});
+ const slider=document.getElementById('heroSlider');
+ const track=document.getElementById('sliderTrack');
+ if(!slider||!track)return;
+
+ const path=window.location.pathname.replace(/\\/+$/,'')||'/';
+ const isHomePage=path==='/';
+ if(!isHomePage){
+  slider.hidden=true;
+  slider.style.display='none';
+  return;
  }
- if(!slides.length){document.getElementById('heroSlider').style.display='none';return}
- track.innerHTML=slides.map((s,i)=>{
-  const originalTitle=Array.from(s.title.trim());
-  const titleLength=originalTitle.length;
-  const displayTitle=originalTitle.length>55?originalTitle.slice(0,55).join('')+'...':originalTitle.join('');
-  const caption='slide-caption-top'+(s.cover?' has-image':'')+(titleLength>27&&titleLength<=55?' long-title':'');
-  const title='<div class="'+caption+'"><a href="'+s.link+'">'+displayTitle+'</a></div>';
-  return '<div class="slider-slide" data-index="'+i+'">'+title+(s.cover?'<a href="'+s.link+'"><img src="'+s.cover+'" alt="'+displayTitle+'"></a>':'')+'</div>';
- }).join('');
+
+ const articles=document.querySelectorAll('.post-article');
+ const slides=[];
+ for(let i=0;i<articles.length&&slides.length<5;i++){
+  const card=articles[i];
+  const cover=card.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img');
+  const title=card.querySelector('.article-title-link');
+  const src=cover&&(cover.getAttribute('src')||cover.getAttribute('data-src')||cover.getAttribute('data-lazy-src'));
+  if(title){
+   slides.push({
+    title:(title.textContent||'').trim(),
+    link:title.href,
+    cover:src||null
+   });
+  }
+ }
+
+ if(!slides.length){
+  slider.hidden=true;
+  slider.style.display='none';
+  return;
+ }
+
+ const createSlide=(item,index)=>{
+  const slide=document.createElement('div');
+  slide.className='slider-slide';
+  slide.dataset.index=String(index);
+
+  const titleText=Array.from(item.title);
+  const displayTitle=titleText.length>55?titleText.slice(0,55).join('')+'...':item.title;
+  const caption=document.createElement('div');
+  caption.className='slide-caption-top'+(item.cover?' has-image':'')+(titleText.length>27&&titleText.length<=55?' long-title':'');
+  const titleLink=document.createElement('a');
+  titleLink.href=item.link;
+  titleLink.textContent=displayTitle;
+  caption.appendChild(titleLink);
+  slide.appendChild(caption);
+
+  if(item.cover){
+   const imageLink=document.createElement('a');
+   imageLink.href=item.link;
+   const image=document.createElement('img');
+   image.src=item.cover;
+   image.alt=displayTitle;
+   image.decoding='async';
+   image.draggable=false;
+   imageLink.appendChild(image);
+   slide.appendChild(imageLink);
+  }
+  return slide;
+ };
+
+ track.replaceChildren();
+ const fragment=document.createDocumentFragment();
+ if(slides.length>1)fragment.appendChild(createSlide(slides[slides.length-1],-1));
+ slides.forEach((item,index)=>fragment.appendChild(createSlide(item,index)));
+ if(slides.length>1)fragment.appendChild(createSlide(slides[0],slides.length));
+ track.appendChild(fragment);
+
+ slider.hidden=false;
+ slider.style.display='block';
+
  function fitSliderTitles(){
-  track.querySelectorAll('.slide-caption-top').forEach(caption=>{
-   const link=caption.querySelector('a');
-   if(!link)return;
+  track.querySelectorAll('.slide-caption-top a').forEach(link=>{
    link.style.fontSize='';
    if(Array.from(link.textContent).length<=27)return;
-   const baseSize=parseFloat(getComputedStyle(link).fontSize)||15.2;
-   let size=baseSize;
+   let size=parseFloat(getComputedStyle(link).fontSize)||15.2;
    const minSize=12;
-   link.style.fontSize=size+'px';
    while(link.scrollWidth>link.clientWidth+1&&size>minSize){
     size=Math.max(minSize,size-0.5);
     link.style.fontSize=size+'px';
@@ -535,12 +638,106 @@
  }
  requestAnimationFrame(fitSliderTitles);
  window.addEventListener('resize',fitSliderTitles,{passive:true});
- let current=0;const total=slides.length;
- function goToSlide(index){if(index<0)index=total-1;if(index>=total)index=0;current=index;track.style.transform='translateX('+(current*100)+'%)'}
- document.getElementById('nextSlide').addEventListener('click',()=>goToSlide(current+1));
- document.getElementById('prevSlide').addEventListener('click',()=>goToSlide(current-1));
- setInterval(()=>goToSlide(current+1),4000);
-})();;
+
+ if(slides.length<2){
+  track.style.transform='translate3d(0,0,0)';
+  slider.querySelectorAll('.slider-arrow').forEach(button=>button.disabled=true);
+  return;
+ }
+
+ let current=1;
+ let timer=null;
+ let paused=document.hidden;
+ let transitioning=false;
+ const duration=750;
+ const total=slides.length;
+
+ track.style.transition='none';
+ track.style.transform='translate3d(100%,0,0)';
+ void track.offsetWidth;
+ track.style.transition='';
+
+ function render(withAnimation=true){
+  track.style.transition=withAnimation?'transform '+duration+'ms cubic-bezier(.22,.75,.25,1)':'none';
+  track.style.transform='translate3d('+(current*100)+'%,0,0)';
+  transitioning=withAnimation;
+ }
+
+ function normalizeAfterTransition(){
+  if(current===0){
+   current=total;
+   render(false);
+  }else if(current===total+1){
+   current=1;
+   render(false);
+  }
+  transitioning=false;
+ }
+
+ track.addEventListener('transitionend',event=>{
+  if(event.target!==track||event.propertyName!=='transform')return;
+  normalizeAfterTransition();
+ });
+
+ function stopTimer(){
+  if(timer!==null){
+   clearTimeout(timer);
+   timer=null;
+  }
+ }
+
+ function scheduleNext(){
+  stopTimer();
+  if(paused||document.hidden||total<2)return;
+  timer=window.setTimeout(()=>{
+   timer=null;
+   if(paused||document.hidden)return;
+   if(!transitioning){
+    current++;
+    render(true);
+   }
+   scheduleNext();
+  },4000);
+ }
+
+ function goToSlide(direction){
+  if(total<2)return;
+  stopTimer();
+  if(transitioning)return;
+  current+=direction;
+  render(true);
+  scheduleNext();
+ }
+
+ document.getElementById('nextSlide')?.addEventListener('click',()=>goToSlide(1));
+ document.getElementById('prevSlide')?.addEventListener('click',()=>goToSlide(-1));
+
+ slider.addEventListener('mouseenter',()=>{
+  paused=true;
+  stopTimer();
+ });
+ slider.addEventListener('mouseleave',()=>{
+  paused=false;
+  scheduleNext();
+ });
+ slider.addEventListener('focusin',()=>{
+  paused=true;
+  stopTimer();
+ });
+ slider.addEventListener('focusout',event=>{
+  if(!slider.contains(event.relatedTarget)){
+   paused=false;
+   scheduleNext();
+  }
+ });
+ document.addEventListener('visibilitychange',()=>{
+  paused=document.hidden;
+  if(paused)stopTimer();
+  else scheduleNext();
+ });
+
+ scheduleNext();
+})();;;
 
 
         function sharePost(title, url) {
