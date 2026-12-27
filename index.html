@@ -604,7 +604,7 @@
  }
  requestAnimationFrame(fitSliderTitles);
  window.addEventListener('resize',fitSliderTitles,{passive:true});
- let current=0,timer=null,animating=false,paused=false;
+ let current=0,timer=null,transitionGuard=null,animating=false,paused=false;
  const duration=850,interval=4800,reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
  track.style.transitionDuration=duration+'ms';
  function render(index,animate=true){
@@ -612,12 +612,14 @@
   track.style.transform='translateX('+(index*100)+'%)';
   if(!animate){track.offsetHeight;track.style.transition='';}
  }
- function completeImmediately(){if(current===total){current=0;render(0,false);}animating=false;schedule();}
+ function finishTransition(){clearTimeout(transitionGuard);if(current===total){current=0;render(0,false);}animating=false;schedule();}
+ function completeImmediately(){finishTransition();}
+ function renderAnimated(index){animating=true;render(index,true);clearTimeout(transitionGuard);transitionGuard=setTimeout(finishTransition,duration+250);}
  function advance(){
   if(total<2||animating)return;
   current++;
   if(reduceMotion){render(current,false);completeImmediately();return;}
-  animating=true;render(current,true);
+  renderAnimated(current);
  }
  function schedule(){
   clearTimeout(timer);
@@ -634,8 +636,7 @@
  }
  track.addEventListener('transitionend',event=>{
   if(event.target!==track||event.propertyName!=='transform')return;
-  if(current===total){current=0;render(0,false);}
-  animating=false;schedule();
+  finishTransition();
  });
  document.getElementById('nextSlide')?.addEventListener('click',()=>move(1));
  document.getElementById('prevSlide')?.addEventListener('click',()=>move(-1));
