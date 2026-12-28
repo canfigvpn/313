@@ -159,6 +159,43 @@
 .post-card .share-btn .material-symbols-rounded,.post-card .view-badge .material-symbols-rounded{display:inline-flex;align-items:center;justify-content:center;line-height:1}
 @media(prefers-reduced-motion:reduce){.hero-slider .swiper-slide img,.hero-slider .slide-caption-top{transition:none!important;animation:none!important}}
 </style>
+
+<style id="center-post-action-content">
+/* Center share icon and view count precisely inside their own boxes */
+.actions-row .share-btn,
+.actions-row .post-view-meta {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  vertical-align: middle !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+}
+.actions-row .share-btn {
+  flex-direction: row !important;
+}
+.actions-row .share-btn > .material-symbols-rounded,
+.actions-row .share-btn > i {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+}
+.actions-row .post-view-meta {
+  flex-direction: row !important;
+  white-space: nowrap !important;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+</style>
+
 </head>
 <body class="posts">  
 
