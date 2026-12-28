@@ -555,7 +555,7 @@
   progress.querySelectorAll('.slider-progress-item').forEach((item,index)=>{
    const fill=item.querySelector('.slider-progress-fill');
    item.classList.toggle('is-active',index===selected);
-   item.classList.toggle('is-complete',index!==selected&&((index-selected+slides.length)%slides.length)<slides.length/2);
+   item.classList.toggle('is-complete',index<selected);
    item.setAttribute('aria-current',index===selected?'true':'false');
    if(index===selected){
     fill.style.animation='none';
