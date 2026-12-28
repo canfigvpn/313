@@ -566,6 +566,11 @@
  }
  function goTo(direction){
   if(count<2||locked||!pageVisible||!inViewport)return;
+  if(!duration){
+   position=1+((position-1+direction+count)%count);
+   setPosition(false);
+   return;
+  }
   locked=true;
   position+=direction;
   setPosition(true);
