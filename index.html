@@ -555,7 +555,7 @@
   return;
  }
  const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
- const autoplay=EmblaCarouselAutoplay({delay:5000,playOnInit:false,stopOnInteraction:false,stopOnMouseEnter:false,stopOnFocusIn:false});
+ const autoplay=EmblaCarouselAutoplay({delay:7000,playOnInit:false,stopOnInteraction:false,stopOnMouseEnter:false,stopOnFocusIn:false});
  const fade=EmblaCarouselFade();
  const embla=EmblaCarousel(viewport,{loop:true,direction:'rtl',align:'center',containScroll:false},[autoplay,fade]);
  function updateProgress(){
