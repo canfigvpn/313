@@ -506,7 +506,13 @@
 
 
 (function buildSlider(){
- const articles=document.querySelectorAll('.post-article'),track=document.getElementById('sliderTrack'),viewport=document.getElementById('sliderViewport'),root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress'),maxSlides=5;
+ const root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress');
+ if(window.location.pathname!=='/'){
+  root.style.display='none';
+  progress.style.display='none';
+  return;
+ }
+ const articles=document.querySelectorAll('.post-article'),track=document.getElementById('sliderTrack'),viewport=document.getElementById('sliderViewport'),maxSlides=5;
  const slides=[];
  for(let i=0;i<articles.length&&slides.length<maxSlides;i++){
   const card=articles[i],cover=card.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img'),title=card.querySelector('.article-title-link'),src=cover&&(cover.getAttribute('src')||cover.getAttribute('data-src')||cover.getAttribute('data-lazy-src'));
