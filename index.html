@@ -553,8 +553,7 @@
   speed:reduceMotion.matches?0:1100,
   parallax:true,
   watchSlidesProgress:true,
-  autoplay:{delay:5000,disableOnInteraction:false,pauseOnMouseEnter:false},
-  on:{init:updateProgress,slideChangeTransitionStart:updateProgress}
+  autoplay:{delay:5000,disableOnInteraction:false,pauseOnMouseEnter:false}
  });
  function updateProgress(){
   const selected=swiper.realIndex;
@@ -570,6 +569,8 @@
    }
   });
  }
+ swiper.on('slideChangeTransitionStart',updateProgress);
+ updateProgress();
  function syncAutoplay(){
   const paused=document.hidden||reduceMotion.matches;
   progress.classList.toggle('is-paused',paused);
