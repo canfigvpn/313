@@ -523,10 +523,59 @@
 
 
 (function buildSlider(){
- const root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress');
- if(window.location.pathname!=='/'){
+ const root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress'),isHomePage=window.location.pathname==='/'&&!new URLSearchParams(window.location.search).has('page');
+ if(!isHomePage){
   root.style.display='none';
   progress.style.display='none';
+  const pageParam=new URLSearchParams(window.location.search).get('page');
+  if(pageParam){
+   (async function shiftOlderPosts(){
+    const currentArticles=Array.from(document.querySelectorAll('.post-article'));
+    if(!currentArticles.length)return;
+    const host=currentArticles[0].parentElement;
+    if(!host)return;
+    const targetCount=currentArticles.length,knownLinks=new Set();
+    currentArticles.forEach(card=>{
+     const a=card.querySelector('.article-title-link');
+     if(a)knownLinks.add(a.href);
+     card.style.display='none';
+     card.setAttribute('aria-hidden','true');
+    });
+    let olderLink=document.querySelector('.prev-page'),nextUrl=olderLink?olderLink.href:'';
+    const visited=new Set([window.location.href]);
+    let added=0;
+    while(added<targetCount&&nextUrl){
+     const absoluteUrl=new URL(nextUrl,window.location.href).href;
+     if(visited.has(absoluteUrl))break;
+     visited.add(absoluteUrl);
+     let doc;
+     try{
+      const response=await fetch(absoluteUrl,{credentials:'same-origin'});
+      if(!response.ok)break;
+      doc=new DOMParser().parseFromString(await response.text(),'text/html');
+     }catch(error){console.warn('Loading shifted posts failed:',error);break}
+     const pageArticles=Array.from(doc.querySelectorAll('.post-article'));
+     if(!pageArticles.length)break;
+     for(const article of pageArticles){
+      if(added>=targetCount)break;
+      const title=article.querySelector('.article-title-link'),link=title&&title.href;
+      if(!title||!link||knownLinks.has(link))continue;
+      knownLinks.add(link);
+      const copy=document.importNode(article,true);
+      copy.style.display='';
+      copy.removeAttribute('aria-hidden');
+      host.appendChild(copy);
+      added++;
+     }
+     const older=doc.querySelector('.prev-page');
+     nextUrl=older?older.href:'';
+    }
+    if(typeof adjustTitleFontSize==='function')adjustTitleFontSize();
+    if(typeof prepareFancyboxImages==='function')prepareFancyboxImages(host);
+    if(typeof initPlyrPlayers==='function')initPlyrPlayers();
+    if(window.AOS&&typeof AOS.refresh==='function')AOS.refresh();
+   })();
+  }
   return;
  }
  const articles=Array.from(document.querySelectorAll('.post-article')),track=document.getElementById('sliderTrack'),viewport=document.getElementById('sliderViewport'),maxSlides=5,slides=[];
