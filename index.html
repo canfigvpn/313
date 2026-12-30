@@ -523,108 +523,24 @@
 
 
 (function buildSlider(){
- const root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress'),isHomePage=window.location.pathname==='/'&&!new URLSearchParams(window.location.search).has('page');
- if(!isHomePage){
+ const root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress');
+ if(window.location.pathname!=='/'){
   root.style.display='none';
   progress.style.display='none';
-  const pageParam=new URLSearchParams(window.location.search).get('page');
-  if(pageParam){
-   (async function shiftOlderPosts(){
-    const currentArticles=Array.from(document.querySelectorAll('.post-article'));
-    if(!currentArticles.length)return;
-    const host=currentArticles[0].parentElement;
-    if(!host)return;
-    const targetCount=currentArticles.length,knownLinks=new Set();
-    currentArticles.forEach(card=>{
-     const a=card.querySelector('.article-title-link');
-     if(a)knownLinks.add(a.href);
-     card.style.display='none';
-     card.setAttribute('aria-hidden','true');
-    });
-    let olderLink=document.querySelector('.prev-page'),nextUrl=olderLink?olderLink.href:'';
-    const visited=new Set([window.location.href]);
-    let added=0;
-    while(added<targetCount&&nextUrl){
-     const absoluteUrl=new URL(nextUrl,window.location.href).href;
-     if(visited.has(absoluteUrl))break;
-     visited.add(absoluteUrl);
-     let doc;
-     try{
-      const response=await fetch(absoluteUrl,{credentials:'same-origin'});
-      if(!response.ok)break;
-      doc=new DOMParser().parseFromString(await response.text(),'text/html');
-     }catch(error){console.warn('Loading shifted posts failed:',error);break}
-     const pageArticles=Array.from(doc.querySelectorAll('.post-article'));
-     if(!pageArticles.length)break;
-     for(const article of pageArticles){
-      if(added>=targetCount)break;
-      const title=article.querySelector('.article-title-link'),link=title&&title.href;
-      if(!title||!link||knownLinks.has(link))continue;
-      knownLinks.add(link);
-      const copy=document.importNode(article,true);
-      copy.style.display='';
-      copy.removeAttribute('aria-hidden');
-      host.appendChild(copy);
-      added++;
-     }
-     const older=doc.querySelector('.prev-page');
-     nextUrl=older?older.href:'';
-    }
-    if(typeof adjustTitleFontSize==='function')adjustTitleFontSize();
-    if(typeof prepareFancyboxImages==='function')prepareFancyboxImages(host);
-    if(typeof initPlyrPlayers==='function')initPlyrPlayers();
-    if(window.AOS&&typeof AOS.refresh==='function')AOS.refresh();
-   })();
-  }
   return;
  }
- const articles=Array.from(document.querySelectorAll('.post-article')),track=document.getElementById('sliderTrack'),viewport=document.getElementById('sliderViewport'),maxSlides=5,slides=[];
+ const articles=document.querySelectorAll('.post-article'),track=document.getElementById('sliderTrack'),viewport=document.getElementById('sliderViewport'),maxSlides=5;
+ const slides=[];
  for(let i=0;i<articles.length&&slides.length<maxSlides;i++){
   const card=articles[i],cover=card.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img'),title=card.querySelector('.article-title-link'),src=cover&&(cover.getAttribute('src')||cover.getAttribute('data-src')||cover.getAttribute('data-lazy-src'));
-  if(title)slides.push({title:title.textContent,link:title.href,cover:src||null,card:card});
+  if(title)slides.push({title:title.textContent,link:title.href,cover:src||null});
  }
  if(!slides.length){root.style.display='none';progress.style.display='none';return}
- slides.forEach(s=>{s.card.style.display='none';s.card.setAttribute('aria-hidden','true')});
- async function fillPostList(){
-  const targetCount=5,host=slides[0].card.parentElement;
-  let visibleCount=articles.filter(card=>!slides.some(s=>s.card===card)).length;
-  if(visibleCount>=targetCount||!host)return;
-  let nextLink=document.querySelector('.prev-page'),nextUrl=nextLink?nextLink.href:'',visited=new Set([window.location.href]),knownLinks=new Set();
-  articles.forEach(card=>{const a=card.querySelector('.article-title-link');if(a)knownLinks.add(a.href)});
-  while(visibleCount<targetCount&&nextUrl){
-   const absoluteUrl=new URL(nextUrl,window.location.href).href;
-   if(visited.has(absoluteUrl))break;
-   visited.add(absoluteUrl);
-   let response,doc;
-   try{
-    response=await fetch(absoluteUrl,{credentials:'same-origin'});
-    if(!response.ok)break;
-    doc=new DOMParser().parseFromString(await response.text(),'text/html');
-   }catch(error){console.warn('Loading additional homepage posts failed:',error);break}
-   const pageArticles=Array.from(doc.querySelectorAll('.post-article'));
-   if(!pageArticles.length)break;
-   for(const article of pageArticles){
-    if(visibleCount>=targetCount)break;
-    const title=article.querySelector('.article-title-link'),link=title&&title.href;
-    if(!title||!link||knownLinks.has(link))continue;
-    knownLinks.add(link);
-    const copy=document.importNode(article,true);
-    copy.style.display='';
-    copy.removeAttribute('aria-hidden');
-    host.appendChild(copy);
-    visibleCount++;
-   }
-   const older=doc.querySelector('.prev-page');
-   nextUrl=older?older.href:'';
-  }
-  if(typeof adjustTitleFontSize==='function')adjustTitleFontSize();
-  if(typeof prepareFancyboxImages==='function')prepareFancyboxImages(host);
-  if(typeof initPlyrPlayers==='function')initPlyrPlayers();
-  if(window.AOS&&typeof AOS.refresh==='function')AOS.refresh();
- }
- fillPostList();
  track.innerHTML=slides.map((s,i)=>{
-  const originalTitle=Array.from(s.title.trim()),titleLength=originalTitle.length,displayTitle=originalTitle.length>55?originalTitle.slice(0,55).join('')+'...':originalTitle.join(''),caption='slide-caption-top'+(s.cover?' has-image':'')+(titleLength>27&&titleLength<=55?' long-title':'');
+  const originalTitle=Array.from(s.title.trim());
+  const titleLength=originalTitle.length;
+  const displayTitle=originalTitle.length>55?originalTitle.slice(0,55).join('')+'...':originalTitle.join('');
+  const caption='slide-caption-top'+(s.cover?' has-image':'')+(titleLength>27&&titleLength<=55?' long-title':'');
   const title='<div class="'+caption+'"><a href="'+s.link+'">'+displayTitle+'</a></div>';
   return '<div class="slider-slide" data-index="'+i+'">'+title+(s.cover?'<a href="'+s.link+'"><img src="'+s.cover+'" alt="'+displayTitle+'"></a>':'')+'</div>';
  }).join('');
@@ -655,9 +571,12 @@
   console.error('Embla Carousel, Autoplay or Fade plugin failed to load.');
   return;
  }
- const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)'),autoplayDelay=6000;
+ const reduceMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+ const autoplayDelay=6000;
  progress.style.setProperty('--slider-progress-duration',autoplayDelay+'ms');
- const autoplay=EmblaCarouselAutoplay({delay:autoplayDelay,playOnInit:false,stopOnInteraction:false,stopOnMouseEnter:false,stopOnFocusIn:false}),fade=EmblaCarouselFade(),embla=EmblaCarousel(viewport,{loop:true,direction:'rtl',align:'center',containScroll:false,duration:50},[autoplay,fade]);
+ const autoplay=EmblaCarouselAutoplay({delay:autoplayDelay,playOnInit:false,stopOnInteraction:false,stopOnMouseEnter:false,stopOnFocusIn:false});
+ const fade=EmblaCarouselFade();
+ const embla=EmblaCarousel(viewport,{loop:true,direction:'rtl',align:'center',containScroll:false,duration:50},[autoplay,fade]);
  function updateProgress(){
   const selected=embla.selectedScrollSnap();
   progress.querySelectorAll('.slider-progress-item').forEach((item,index)=>{
@@ -665,7 +584,11 @@
    item.classList.toggle('is-active',index===selected);
    item.classList.toggle('is-complete',index<selected);
    item.setAttribute('aria-current',index===selected?'true':'false');
-   if(index===selected){fill.style.animation='none';void fill.offsetWidth;fill.style.animation=''}
+   if(index===selected){
+    fill.style.animation='none';
+    void fill.offsetWidth;
+    fill.style.animation='';
+   }
   });
  }
  function syncAutoplay(){
@@ -673,7 +596,8 @@
   if(!plugin)return;
   const paused=document.hidden||reduceMotion.matches;
   progress.classList.toggle('is-paused',paused);
-  if(paused)plugin.stop();else plugin.play();
+  if(paused)plugin.stop();
+  else plugin.play();
  }
  embla.on('select',updateProgress);
  embla.on('reInit',()=>{fitSliderTitles();updateProgress()});
