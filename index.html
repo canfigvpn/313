@@ -533,9 +533,10 @@
  const slides=[];
  for(let i=0;i<articles.length&&slides.length<maxSlides;i++){
   const card=articles[i],cover=card.querySelector('.cover-wrapper .post-cover-img, .cover-wrapper .PostCover img'),title=card.querySelector('.article-title-link'),src=cover&&(cover.getAttribute('src')||cover.getAttribute('data-src')||cover.getAttribute('data-lazy-src'));
-  if(title)slides.push({title:title.textContent,link:title.href,cover:src||null});
+  if(title)slides.push({title:title.textContent,link:title.href,cover:src||null,card:card});
  }
  if(!slides.length){root.style.display='none';progress.style.display='none';return}
+ slides.forEach(s=>{s.card.style.display='none';s.card.setAttribute('aria-hidden','true')});
  track.innerHTML=slides.map((s,i)=>{
   const originalTitle=Array.from(s.title.trim());
   const titleLength=originalTitle.length;
