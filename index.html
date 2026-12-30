@@ -302,16 +302,10 @@
                                 </ul>
                             </div>
                         </BlogMostVisitedBlock>
-<BlogPreviousItemsBlock>
-                            <div class="stat-box" data-aos="fade-up" data-aos-duration="500">
-                                <h3><i class="material-symbols-rounded">history</i> آخرین پست‌ها</h3>
-                                <ul>
-                                    <BlogPreviousItems items="5">
-                                        <li><a href="<-PostLink->"><-PostTitle-></a> <span class="stat-badge">مشاهده</span></li>
-                                    </BlogPreviousItems>
-                                </ul>
-                            </div>
-                        </BlogPreviousItemsBlock>
+<div class="stat-box" id="latestPostsBox" data-aos="fade-up" data-aos-duration="500">
+                            <h3><i class="material-symbols-rounded">history</i> آخرین پست‌ها</h3>
+                            <ul id="latestPostsList"><li class="latest-post-status">در حال بارگذاری مطالب...</li></ul>
+                        </div>
                     </div>
 
                     <div id="adx-3487" data-wid="c8d883a3-2b0e-47a5-bdfc-4ad8649146a1"></div>
@@ -507,9 +501,9 @@
 
 (function buildSlider(){
  const root=document.getElementById('heroSlider'),progress=document.getElementById('sliderProgress');
- if(window.location.pathname!=='/'){
-  root.style.display='none';
-  progress.style.display='none';
+ if(!root||!progress||window.location.pathname!=='/'||new URLSearchParams(window.location.search).has('page')){
+  if(root)root.style.display='none';
+  if(progress)progress.style.display='none';
   return;
  }
  const articles=document.querySelectorAll('.post-article'),track=document.getElementById('sliderTrack'),viewport=document.getElementById('sliderViewport'),maxSlides=5;
@@ -591,6 +585,56 @@
  syncAutoplay();
 })();
 
+
+        function loadLatestPosts() {
+            const list = document.getElementById('latestPostsList');
+            if (!list) return;
+
+            $.ajax({
+                url: '/rss',
+                method: 'GET',
+                dataType: 'xml',
+                cache: false
+            }).done(function(xml) {
+                const items = Array.from(xml.querySelectorAll('item')).slice(0, 5);
+                list.replaceChildren();
+
+                if (!items.length) {
+                    list.innerHTML = '<li class="latest-post-status">مطلبی برای نمایش پیدا نشد.</li>';
+                    return;
+                }
+
+                items.forEach(function(item) {
+                    const title = (item.querySelector('title')?.textContent || '').trim();
+                    const link = (item.querySelector('link')?.textContent || '').trim();
+                    if (!title || !link) return;
+
+                    let url;
+                    try {
+                        url = new URL(link, window.location.origin);
+                        if (!['http:', 'https:'].includes(url.protocol)) return;
+                    } catch (error) {
+                        return;
+                    }
+
+                    const li = document.createElement('li');
+                    const anchor = document.createElement('a');
+                    anchor.href = url.href;
+                    anchor.textContent = title;
+                    const badge = document.createElement('span');
+                    badge.className = 'stat-badge';
+                    badge.textContent = 'مشاهده';
+                    li.append(anchor, document.createTextNode(' '), badge);
+                    list.appendChild(li);
+                });
+
+                if (!list.children.length) {
+                    list.innerHTML = '<li class="latest-post-status">مطلبی برای نمایش پیدا نشد.</li>';
+                }
+            }).fail(function() {
+                list.innerHTML = '<li class="latest-post-status">دریافت آخرین مطالب با خطا مواجه شد.</li>';
+            });
+        }
 
         function sharePost(title, url) {
             if (navigator.share) {
@@ -786,6 +830,7 @@
             initPlyrPlayers();
             adjustTitleFontSize();
             hideContinueOnFullPost();
+            loadLatestPosts();
 
             const articleContent = $('.article-content').get(0);
             if (articleContent && typeof MutationObserver !== 'undefined') {
